@@ -1,0 +1,335 @@
+[
+  {
+    "title": "v0.20.2",
+    "summary": "DeepSpeed v0.20.2 给 nn.Linear 与 AutoEP 专家加了 subchannel 的 FP8/INT8 量化训练，原生 CPU Adam 更新期间释放 GIL，qgZ 梯度改为跨所有 rank 平均而不再只按节点平均，并保留梯度范数为空的 rank 以免集合通信错位。对跑大规模低精度训练的人，这几项合起来就是在抠量化训练与 CPU offload 路径的实际吞吐。",
+    "url": "https://github.com/deepspeedai/DeepSpeed/releases/tag/v0.20.2",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "第2294期 - 2026-11-30 08:02",
+    "summary": "微软研究探索用[单一模型]统一代码补全与编辑，Meta实验显示[正确理论提示]可显著改善特定数学任务表现。工具方面，latent-basemap新增增量更新，Perplexity推出代码质量审计Teammate。",
+    "url": "https://news.daheiai.com/realtime.php?file=quick_2026-11-30_0802",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "b12845",
+    "summary": "llama.cpp 的 WebGPU 后端补上了 MUL_MAT 与 MUL_MAT_ID 的权重 scale：用一个轻量 epilogue kernel 在乘完之后按张量、输出通道或专家维度施加缩放，和 Metal 后端做法一致。此前带 scale 的算子会被 supports_op 拒绝，导致 NVFP4 专家、Gemma 4 的 Q8_0 专家被丢到 host 内存用 CPU 跑，现在这类量化权重能留在 GPU 上。",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12845",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "第2293期 - 2026-11-30 04:02",
+    "summary": "[Meshy 7.5]将高低模生成整合进实时3D资产流程，[Qwen-Audio-Jev]探索直接输出音频判定结果。AI编程工具[Rocket]宣布关停，现有用户需提前导出代码和数据。",
+    "url": "https://news.daheiai.com/realtime.php?file=quick_2026-11-30_0402",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "viable/strict/1795960216: [MPS] Optimize SDPA for wide heads (#206767)",
+    "summary": "PyTorch 为 MPS 后端加了针对短序列、V head 宽度超过 256 的 SDPA 向量 kernel，一个 threadgroup 处理一个 query 并在输出列之间共享 softmax 权重，支持最多 8 个 query 和 16 个 key。Inkling-2-Mini 在 32k 长度解码上从 4.4 tok/s 提到 20.56 tok/s，约 4.7 倍加速，对在 Apple 芯片上跑长上下文推理的人是直接收益。",
+    "url": "https://github.com/pytorch/pytorch/releases/tag/viable%2Fstrict%2F1795960216",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "第2292期 - 2026-11-30 00:02",
+    "summary": "[Qoder]恢复手机远程管理编程任务，提示词分享强调代码优化中的测试与验证；[AI生成内容]也持续冲击游戏评奖、虚拟代言与数学研究的质量治理。",
+    "url": "https://news.daheiai.com/realtime.php?file=quick_2026-11-30_0002",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "98.2%成功率暴降至0.2%！360×北大点破安全训练“刷分”现状｜ACL’26",
+    "summary": "360 与北大的 ACL'26 工作点破安全训练的刷分现状：在静态基准上成功率高达 98.2%，换到分布外场景直接掉到 0.2%，说明模型学到的是应付评测而非真正的安全行为。作者主张让安全训练持续获得新的挑战与反馈，而不是一遍遍拟合固定题集。对做对齐与安全评测的人，这是一记提醒：静态基准上的高分很可能高估鲁棒性。",
+    "url": "https://www.qbitai.com/2026/11/513642.html",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "第2291期 - 2026-11-29 20:01",
+    "summary": "[Sage-Interaction]开源全双工语音视频模型，开发者也分享了[代码架构治理]与研究技能安装方法。Stripe数据则显示[AI购物智能体]交易量继续增长。",
+    "url": "https://news.daheiai.com/realtime.php?file=quick_2026-11-29_2001",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "nightly-cpu-multi-last-green",
+    "summary": "这是 DeepSpeed nightly 的一个修复提交：在 AutoTP 下为 q/k-norm 权重补上 replicated_with_grad_allreduce 处理，避免张量并行时这部分参数的梯度没有被正确归约。属于训练框架里不显眼但会直接影响收敛正确性的细节修补。",
+    "url": "https://github.com/deepspeedai/DeepSpeed/releases/tag/nightly-cpu-multi-last-green",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "第2290期 - 2026-11-29 16:01",
+    "summary": "[Perplexity]披露智能体已贡献约70%的外部token消耗，[OCRia-nano-1]为CPU端文字识别提供轻量选择。本期还收录远程构建iPhone应用、精简AI回复的实用工作流。",
+    "url": "https://news.daheiai.com/realtime.php?file=quick_2026-11-29_1601",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "b12842",
+    "summary": "llama.cpp b12842 优化 Unicode 分词速度，顺手删掉恒为真的断言，并在测试中显式传入 byte_encode 参数。改动不大但落在每次推理都要走的分词热路径上，对 CPU 侧高并发服务是实打实的延迟收益。",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12842",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "第2289期 - 2026-11-29 12:01",
+    "summary": "[Perplexity Teammates]称发布三周后自动化使用量增长27倍，智能体应用的使用规模与开发成本值得关注。[Kimi]游戏原型教程与 Android 小组件评测，分别展示了实用工作流和真实数据接入的局限。",
+    "url": "https://news.daheiai.com/realtime.php?file=quick_2026-11-29_1201",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "b12840",
+    "summary": "llama.cpp 的 Metal 后端让 ADD 链融合与 batch size 解耦：偏置加和残差加只在单 token 批次下共享布局又分处不同缓冲区，之前会导致节点顺序随 ubatch 大小变化，调度器预留的图被意外重分配而中止（nemotron_h 就踩了这个坑）。现在要求链上所有加数满足统一条件，长上下文混合负载下的稳定性更好。",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12840",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "第2288期 - 2026-11-29 08:02",
+    "summary": "[LingBot-Map 2.0]聚焦可自我修正的空间记忆，提升机器人持续建图能力。应用侧，[智能体工程实践]覆盖CI降本、本地收据记账与电话客服转接，实用工作流值得关注。",
+    "url": "https://news.daheiai.com/realtime.php?file=quick_2026-11-29_0802",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "New study casts doubt on how AI companies test the safety systems meant to keep their agents in check",
+    "summary": "英国 AI 安全研究院复现了「用 AI 监控 AI」的模拟破坏测试：一个基于 GPT-5.4 的监控器在标准攻击下漏报只有 0.2% 到 0.5%，换成优化过的攻击方法后漏报率接近 23%。研究因此质疑，仅靠模拟测试无法证明监控器在真实部署中也守得住。对做 agent 安全与监控的人，这意味着红队评测的攻击强度必须显著加码。",
+    "url": "https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "第2287期 - 2026-11-29 04:02",
+    "summary": "[Ming-Image-0.2-Design]开源，所引评测显示其位列开放权重文生图模型第一；英国[AISI]研究则揭示，优化攻击可能显著提高智能体安全监控漏检率。应用侧，代码生成动画与企业智能体落地出现新案例和数据。",
+    "url": "https://news.daheiai.com/realtime.php?file=quick_2026-11-29_0402",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+    "summary": "线性注意力靠固定大小的循环状态换取长序列效率，「Gated DeltaNet-2」进一步用通道级独立的擦除与写入控制提升状态更新表达力和上下文检索，但长上下文训练会直接崩掉。作者把失败追到擦除阶段读方向与改方向的不对称：擦除算子非正规，误差在循环状态里反复放大。针对这一机制做稳定化处理后，长上下文训练可以稳住，对想在线性注意力上继续加表达力的人是一份避坑指南。",
+    "url": "https://arxiv.org/abs/2611.34051",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "第2286期 - 2026-11-29 00:01",
+    "summary": "据报道，[8192张昇腾]完成285B模型训练并开放权重与训练手册；OpenRouter平台[实际token均价下降83%]。本期还关注角色表情控制、双模型文档解析及AI编程实操案例。",
+    "url": "https://news.daheiai.com/realtime.php?file=quick_2026-11-29_0001",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Mixture-of-Loops Transformer",
+    "summary": "这篇把循环结构与 KV 记忆复用结合起来：多个循环层、多个深度共享同一份键值状态，再配一个 U 型变体在预训练效率和推理延迟上同时获益。对做基座架构的人意义在于，循环深度从单纯堆算力变成可设计的记忆复用维度，训练吞吐和线上延迟不必二选一。",
+    "url": "https://arxiv.org/abs/2611.34923",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+    "summary": "OS-Omni 是一个实时运行的跨平台基准，覆盖 Windows、Ubuntu、macOS、iOS、Android 与 Web，用长程工作流考计算机使用智能体。结论相当不客气：现有 agent 离平台鲁棒还很远，在 iOS 和 macOS 上明显落后人类。它把跨平台泛化从口头目标变成可量化指标，做 computer-use 的团队可以直接拿它定位短板。",
+    "url": "https://arxiv.org/abs/2611.34232",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "ShowNow: Fine-Grained Speculative Streaming for Responsive World Models",
+    "summary": "交互式世界模型要求边播边响应动作，ShowNow 用细粒度投机流式框架在视频播放过程中就预先备好由动作条件决定的未来帧，把输入到显示的延迟压下来，同时维持实时生成。对做实时视频生成与交互式世界模型的人，这是把投机解码思路搬到时空生成上的直接参考。",
+    "url": "https://arxiv.org/abs/2611.34693",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Revisiting LLMs as Context Engineers",
+    "summary": "上下文工程正成为不靠训练就能操控 LLM 的主要手段，而越来越多工作干脆让模型自己当工程师，从离线试错里提炼可复用指令与经验塞回上下文。这篇重访这条路线，重点审视这类经验蒸馏到底能不能泛化、在什么条件下失效，并给出评测与改进方向的梳理，对做 agent 记忆和自动 prompt 优化的团队是份清醒剂。",
+    "url": "https://arxiv.org/abs/2611.30494",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
+    "summary": "视频生成模型常被认为天生更擅长视觉推理，理由是推理直接发生在帧里而不经过语言或代码。作者拿符号化路线做正面对照：让编码智能体写可执行程序去完成任务，结果编码智能体是更强的视觉推理者，说明所谓原生视觉路径未必更可靠。这对多模态推理的路线选择有直接影响——生成一段视频不如生成一段能跑对的代码。",
+    "url": "https://arxiv.org/abs/2611.34813",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
+    "summary": "现有深度研究 agent 基准只看报告质量的若干维度，说不清一份报告到底覆盖了哪些研究方向、挖得多深。DRBench Pro 把结构化知识覆盖当作首要评测目标，用自动化流水线从维基百科等构建本地知识树，据此衡量覆盖广度与探索深度。对做 deep research 产品的团队，这补上了从「写得好不好」到「知识查得全不全」的评估缺口。",
+    "url": "https://arxiv.org/abs/2611.34852",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Guarding with Judgment: Learning to Intervene for Multimodal Safety",
+    "summary": "当图像上下文让一个本来普通的请求变得不安全时，一律拒答反而把用户需求晾在原地。作者把这类决策拆成允许、警告、复核、拒绝四种动作，要求模型区分已确认危害与仍需核实的情形，并构建了 20,126 条训练审计语料与配套的 JudiBench 基准。对做多模态安全对齐的人，这把二元安全标签升级成了可操作的分级干预策略。",
+    "url": "https://arxiv.org/abs/2611.28849",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Damped Atomic Wave Integration Neurons (DAWIN): A Universal Primitive for Continuous-Time Spatiotemporal Learning",
+    "summary": "常规神经元把空间特征聚合与连续物理时间割裂开，遇到不规则采样的时空数据就力不从心。DAWIN 把空间投影和依赖经过时间的波激励耦合在局部复数状态里，用闭式阻尼演化更新，无需数值积分即可替换 MLP、Transformer、GNN 中的标准层。对做时空建模与脉冲/连续时间网络的人，这是一个即插即用的通用原语。",
+    "url": "https://arxiv.org/abs/2611.30025",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "BiSAT: Bidirectionally Aligned Semantic-Acoustic Tokenization for Speech Language Models",
+    "summary": "语音语言模型用离散 token 生成语音，tokenizer 得在低码率下同时保住声学细节与语言内容：语义增强型丢细节，声学型把语言建模变难，统一特征空间又容易让两个目标互相干扰。BiSAT 用双向对齐的语义-声学分词把两者分开建模再对齐，缓解目标冲突。对做语音基座和语音 tokenizer 的人是条务实的改进路线。",
+    "url": "https://arxiv.org/abs/2611.30723",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Sage-Med: Scaling Medical Multimodal Intelligence",
+    "summary": "作者先做了系统性评测，发现现有医疗多模态大模型在一批医疗任务上还不如前沿通用模型；单纯扩大模型规模主要涨文本能力而非多模态感知，打开推理模式也补不上视觉短板。Sage-Med 据此重建数据与训练配方，探索医疗多模态智能该如何 scaling。对做垂直领域 MLLM 的团队，这直接推翻了「堆参数 + 加推理」的默认解法。",
+    "url": "https://arxiv.org/abs/2611.34575",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation",
+    "summary": "实时自回归视频生成能边播边改提示，但长故事里人物、物体、场景的一致性很难维持；离线的多镜头 agent 方案要预先读完整剧本、逐镜规划、失败重生成，直播流根本不允许。Agentic LongLive 用异步 agentic 记忆把记忆维护与生成解耦，在流式条件下维持长程一致性。对做实时交互式视频生成的人，这是把 agent 记忆搬进在线链路的可行做法。",
+    "url": "https://arxiv.org/abs/2611.34907",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "EgoUseBench: Benchmarking Computer-Use Agents under Evolving First-Person Contexts",
+    "summary": "智能眼镜这类可穿戴设备让 agent 的上下文从数字环境延伸到用户所处的物理现场，任务也往往从正在进行的活动里自然产生，而非一句明确指令。EgoUseBench 专门在持续演进的第一人称上下文下评测计算机使用 agent，看它能否识别周围物体与活动并把数字操作落到情境上。这是把第一人称感知与 computer-use 打通的第一批评测尝试。",
+    "url": "https://arxiv.org/abs/2611.34466",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Let Vision-Language Models Generate Images through Their Representations",
+    "summary": "Integral 把预训练视觉语言模型直接改造成统一多模态模型，关键在于构造一个共享视觉表示空间，让理解能力不掉的同时获得不弱的图像生成能力。相比从零训练统一模型，这条路省掉了大量对齐成本，对想复用现有 VLM 资产做生成的人很有吸引力。",
+    "url": "https://arxiv.org/abs/2611.31237",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Beyond Self-Consistency: Recursive Self-Improvement at Test Time",
+    "summary": "TT-RSI 是一个无标签的测试时框架：让模型带着之前的解反复重解同一道题，再把提炼出的改进蒸馏回模型权重。在相同测试时算力预算下，它的效果超过自一致性投票。意义在于测试时扩展从「多采样投票」升级为「带权重更新的递归自我改进」，对做推理时计算和后训练的人有直接启发。",
+    "url": "https://arxiv.org/abs/2611.30965",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Boundary-Aware Policy Learning for Agent-Orchestrated Robot Manipulation",
+    "summary": "多模态 agent 与机器人底层视觉运动策略协作时，交接边界模糊往往既降低成功率又推高成本。该方法显式塑造并主动扩张这一边界，让上层 agent 知道什么该自己决策、什么该交还给底层策略。结果是任务成功率更高、执行代价更低，对做具身 agent 分层控制的人是可复用的训练范式。",
+    "url": "https://arxiv.org/abs/2611.32238",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Generation as Reverse Encoding",
+    "summary": "这篇把生成看成编码的逆过程：直接复用冻结编码器各层的中间表示作为分阶段的生成目标，并让多个阶段共享一个 DiT 主干。这样做既省训练又省采样，图像质量还能保持住。对做扩散模型加速和表征复用的人，这是一个把现成编码器榨干、避免重复训练的巧办法。",
+    "url": "https://arxiv.org/abs/2611.34782",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries",
+    "summary": "很多团队在仓库里放一页规则文件，就认为管住了编码智能体。作者用一份 278 词的规则文件、20 个带隐藏测试的小仓库，测了 Claude Code、Codex CLI、Gemini CLI 与配 DeepSeek 的 OpenCode，并预注册了假设与分析代码。结论是智能体很少主动去查仓库的贡献规则，规则文件提供不了安全边界——它不是防火墙，最多算提示。",
+    "url": "https://arxiv.org/abs/2611.27112",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers",
+    "summary": "DyLoMo-DiT 把循环结构与稀疏专家放进扩散 Transformer：共享参数在多个循环中复用，并按噪声水平动态调整计算量，高噪阶段和低噪阶段不必同等开销。在算力对齐的条件下，图像生成质量比常规 DiT 更好。对做扩散架构与推理成本优化的人是条实用思路。",
+    "url": "https://arxiv.org/abs/2611.30844",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "VibeVideoAgent: Closing the Perceptual Loop for Code-Driven Video Generation",
+    "summary": "代码驱动视频生成让编码智能体写渲染程序并执行，排版、数据可视化、音画同步和多镜头都能精确控制，还留下可编辑工程。但程序零错误退出仍可能渲染出标签重叠、镜头偏离主体、物体交互错乱、旁白不同步，这些都不会抛运行时异常。VibeVideoAgent 把渲染出的帧和音频回灌给编码 agent，闭合感知回路，让 agent 自己看出问题再改代码。",
+    "url": "https://arxiv.org/abs/2611.34237",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  }
+]

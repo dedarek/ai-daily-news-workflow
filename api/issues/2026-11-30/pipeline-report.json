@@ -1,0 +1,13 @@
+{
+  "issue_date": "2026-11-30",
+  "content_date": "2026-11-30",
+  "tts_mode": "text-only",
+  "article_count": 12,
+  "candidate_count": 37,
+  "podcast_turns": 21,
+  "voice_turns": 0,
+  "html_bytes": 24657,
+  "podcast_bytes": 0,
+  "video_bytes": 0,
+  "digest_summary": "今日新闻主线指向AI基础设施效率优化与代理系统可靠性验证。一方面，微软统一代码模型、MoLT架构及DeepSpeed更新聚焦降低训练推理成本，OpenRouter均价大跌印证算力成本下行趋势。另一方面，英国AI安全研究院与360研究揭示现有监控及静态基准在对抗攻击下失效，OS-Omni显示代理跨平台能力不足。这表明行业正从单纯追求模型能力转向解决工程落地中的稳定性、安全边界及真实场景鲁棒性瓶颈。"
+}
