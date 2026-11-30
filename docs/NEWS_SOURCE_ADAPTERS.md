@@ -6,7 +6,8 @@
 |---|---|---|
 | `hex2077` | `scripts/news_sources/hex2077.py` | 内容日期等于日报日期 |
 | `satori` | `scripts/news_sources/satori.py` | “生成于”的日期等于日报日期，整版视为当天日报 |
-| `daheiai` | `scripts/news_sources/daheiai.py` | RSS 最新条目的北京时间日期等于日报日期 |
+| `the_decoder` | `scripts/news_sources/rss_single.py` | 单篇文章 RSS，仅收录日报日期及前一日（北京时间）独立报道，自动过滤合集帖 |
+| `techcrunch_ai` | `scripts/news_sources/rss_single.py` | 单篇文章 RSS，仅收录日报日期及前一日（北京时间）独立报道，自动过滤合集帖 |
 
 站点参数位于 `skill/references/news-sources.json`。公共层 `collector.py` 只负责并发、轮询合并、URL 规范化、标题相似去重和健康汇总，不包含任何站点 DOM 或时间规则。
 

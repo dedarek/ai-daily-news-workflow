@@ -12,12 +12,14 @@ from typing import Any
 from .base import SourceAdapter, SourceArticle, SourceResult, canonical_url
 from .daheiai import DaheiAIAdapter
 from .hex2077 import Hex2077Adapter
+from .rss_single import SingleArticleRSSAdapter
 from .satori import SatoriAdapter
 
 
 ADAPTERS: dict[str, type[SourceAdapter]] = {
     Hex2077Adapter.adapter_name: Hex2077Adapter,
     SatoriAdapter.adapter_name: SatoriAdapter,
+    SingleArticleRSSAdapter.adapter_name: SingleArticleRSSAdapter,
     DaheiAIAdapter.adapter_name: DaheiAIAdapter,
 }
 
