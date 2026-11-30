@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "endpoint": "http://8.137.39.142:8011/mock/receive",
+  "auth": {
+    "enabled": true,
+    "header": "Authorization",
+    "scheme": "Bearer",
+    "token": "tsd-tic"
+  },
+  "artifact_dir": "review-dist",
+  "timeout_seconds": 120,
+  "files": [
+    {
+      "path": "articles-{date}.json",
+      "field": "jsons"
+    },
+    {
+      "path": "daily-news-podcast-{date}.mp3",
+      "field": "docs",
+      "optional": true
+    }
+  ]
+}

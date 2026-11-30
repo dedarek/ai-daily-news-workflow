@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from datetime import date, datetime
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / 'scripts'))
+
+from run_live_pipeline import (  # noqa: E402
+    Article,
+    duration,
+    generate_video_api_media,
+    generate_podcast_dialogue,
+    llm_api_key,
+    moss_dialogue_input,
+)
+
+
+def read_articles_source(source: str) -> tuple[object, str]:
+    if source.startswith(('http://', 'https://')):
+        request = Request(source, headers={'User-Agent': 'ai-daily-news-workflow/1.0'})
+        with urlopen(request, timeout=60) as response:
+            return json.loads(response.read().decode('utf-8')), source
+
+    path = Path(source)
+    if not path.is_absolute():
+        path = (REPO_ROOT / path).resolve()
+    return json.loads(path.read_text(encoding='utf-8')), str(path)
+
+
+def load_articles(source: str) -> tuple[list[Article], str]:
+    raw, resolved_source = read_articles_source(source)
+    if isinstance(raw, dict):
+        raw = raw.get('articles') or raw.get('items') or raw.get('data')
+    if not isinstance(raw, list):
+        raise RuntimeError(f'{resolved_source} must contain a JSON array or an object with articles/items/data')
+
+    articles: list[Article] = []
+    for index, item in enumerate(raw, start=1):
+        if not isinstance(item, dict):
+            raise RuntimeError(f'article #{index} is not an object')
+        title = str(item.get('title', '')).strip()
+        summary = str(item.get('summary') or item.get('body') or item.get('source_summary') or '').strip()
+        url = str(item.get('url') or item.get('source_url') or '').strip()
+        section = str(item.get('section') or item.get('category') or '💼 行业动态').strip()
+        review = str(item.get('review') or item.get('comment') or '').strip()
+        if not title or not summary:
+            raise RuntimeError(f'article #{index} missing title or summary/body')
+        articles.append(Article(title=title, summary=summary, url=url, section=section, review=review))
+    if len(articles) < 5:
+        raise RuntimeError(f'need at least 5 articles for podcast generation, got {len(articles)}')
+    return articles, resolved_source
+
+
+def safe_duration(path: Path) -> float:
+    try:
+        return round(duration(path), 2)
+    except Exception as exc:
+        print(f'warning: failed to probe audio duration: {exc}', file=sys.stderr)
+        return 0.0
+
+
+def write_podcast_text(path: Path, dialogue: list[dict[str, str]]) -> None:
+    lines = [f'[{turn["speaker"]}] {turn["text"]}' for turn in dialogue]
+    path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description='Generate podcast dialogue and audio from an existing articles JSON file')
+    parser.add_argument('--date', default=date.today().isoformat())
+    parser.add_argument('--articles', required=True, help='Path or URL to articles-YYYY-MM-DD.json or news-data-YYYY-MM-DD.json')
+    parser.add_argument('--output-dir', default='tmp/podcast-test')
+    parser.add_argument('--skip-audio', action='store_true', help='Only generate podcast script JSON/TXT, do not call video API')
+    args = parser.parse_args()
+
+    datetime.strptime(args.date, '%Y-%m-%d')
+    output_dir = (REPO_ROOT / args.output_dir).resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    articles, articles_source = load_articles(args.articles)
+    api_key = llm_api_key()
+    if not api_key:
+        raise RuntimeError('LENOVO_LLM_API_KEY is required to generate podcast dialogue')
+
+    dialogue, podcast_metadata = generate_podcast_dialogue(articles, api_key)
+
+    script_json_path = output_dir / f'podcast-script-{args.date}.json'
+    script_txt_path = output_dir / f'podcast-script-{args.date}.txt'
+    moss_input_path = output_dir / f'podcast-moss-input-{args.date}.txt'
+    audio_path = output_dir / f'daily-news-podcast-{args.date}.mp3'
+    video_path = output_dir / f'daily-news-video-{args.date}.mp4'
+    voice_path = output_dir / f'voice-{args.date}.json'
+    report_path = output_dir / f'podcast-only-report-{args.date}.json'
+
+    script_json_path.write_text(
+        json.dumps(
+            {
+                'issue_date': args.date,
+                'source_articles_file': articles_source,
+                'speakers': {
+                    'S1': {'name': '老陈', 'role': '资深AI从业者'},
+                    'S2': {'name': '小满', 'role': '产品与应用视角'},
+                },
+                'dialogue': dialogue,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding='utf-8',
+    )
+    write_podcast_text(script_txt_path, dialogue)
+    moss_input_path.write_text(moss_dialogue_input(dialogue), encoding='utf-8')
+
+    tts_mode = 'skipped'
+    podcast_bytes = 0
+    podcast_duration = 0.0
+    voice_manifest: dict | None = None
+    video_api_metadata: dict | None = None
+    if not args.skip_audio:
+        voice_manifest, video_api_metadata = generate_video_api_media(
+            script_txt_path,
+            audio_path,
+            video_path,
+            voice_path,
+            args.date,
+            dialogue,
+        )
+        tts_mode = 'video-api-audio-video'
+        podcast_bytes = audio_path.stat().st_size
+        podcast_duration = safe_duration(audio_path)
+
+    report = {
+        'mode': 'podcast-only',
+        'issue_date': args.date,
+        'source_articles_file': articles_source,
+        'article_count': len(articles),
+        'podcast_turns': len(dialogue),
+        'podcast_script_json': str(script_json_path),
+        'podcast_script_txt': str(script_txt_path),
+        'podcast_moss_input': str(moss_input_path),
+        'podcast_audio': str(audio_path) if audio_path.exists() else None,
+        'podcast_video': str(video_path) if video_path.exists() else None,
+        'voice_json': str(voice_path) if voice_path.exists() else None,
+        'voice_turns': len(voice_manifest['turns']) if voice_manifest else 0,
+        'podcast_bytes': podcast_bytes,
+        'podcast_duration_seconds': podcast_duration,
+        'llm': podcast_metadata,
+        'tts_mode': tts_mode,
+        'tts_synthesis_mode': 'external_video_api' if not args.skip_audio else None,
+        'voice_timing_source': 'estimated_text_weight' if not args.skip_audio else None,
+        'tts_model': None,
+        'tts_speed': None,
+        'tts_reference_files': None,
+        'video_api': video_api_metadata,
+    }
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

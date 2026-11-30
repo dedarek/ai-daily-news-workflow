@@ -1,0 +1,190 @@
+name: AI Daily News Afternoon Review
+
+on:
+  workflow_dispatch:
+    inputs:
+      send_email:
+        description: "Send the reviewed issue to the afternoon audience"
+        required: true
+        type: boolean
+        default: true
+      send_files:
+        description: "Run file upload before optional email delivery"
+        required: true
+        type: boolean
+        default: false
+  schedule:
+    # 北京时间(UTC+8)每天(含周末);依赖 morning 已发布(内置等待+幂等)
+    - cron: "0 3 * * *"  # 13:00 北京
+
+concurrency:
+  group: ai-daily-news-private-delivery
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  review-and-send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TZ: Asia/Shanghai
+      CONTENT_BASE_URL: https://${{ github.repository_owner }}.github.io/ai-daily-news-workflow
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Resolve issue date
+        id: issue
+        run: echo "date=$(TZ=Asia/Shanghai date +%F)" >> "$GITHUB_OUTPUT"
+
+      - name: Check out published content
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: published-site
+
+      - name: Check published morning issue
+        env:
+          AI_DAILY_SMTP_USER: ${{ secrets.AI_DAILY_SMTP_USER }}
+          AI_DAILY_SMTP_PASSWORD: ${{ secrets.AI_DAILY_SMTP_PASSWORD }}
+          AI_DAILY_RECIPIENTS_JSON: ${{ secrets.AI_DAILY_RECIPIENTS_JSON }}
+        run: |
+          ISSUE_URL="$CONTENT_BASE_URL/api/issues/${{ steps.issue.outputs.date }}/manifest.json"
+          STATUS=$(curl -L -s -o /tmp/morning-manifest.json -w "%{http_code}" "$ISSUE_URL")
+          if [ "$STATUS" != "200" ]; then
+            REASON="Morning issue manifest is missing or unreachable: status=$STATUS"
+            echo "::error::$REASON"
+            python3 scripts/send_admin_alert.py \
+              --date "${{ steps.issue.outputs.date }}" \
+              --phase afternoon \
+              --reason "$REASON" \
+              --issue-url "$ISSUE_URL" > "$RUNNER_TEMP/news-alert.log" 2>&1 || echo "::warning::Failed to send admin alert"
+            exit 1
+          fi
+          if ! READY_OUTPUT=$(python3 scripts/check_manifest_ready.py /tmp/morning-manifest.json 2>&1); then
+            REASON="Morning issue manifest is not ready: $READY_OUTPUT"
+            echo "::error::$REASON"
+            python3 scripts/send_admin_alert.py \
+              --date "${{ steps.issue.outputs.date }}" \
+              --phase afternoon \
+              --reason "$REASON" \
+              --issue-url "$ISSUE_URL" > "$RUNNER_TEMP/news-alert.log" 2>&1 || echo "::warning::Failed to send admin alert"
+            exit 1
+          fi
+          echo "Morning issue is published: $ISSUE_URL"
+          exit 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download and independently review published issue
+        env:
+          OPENCODE_GO_TIMEOUT_SECONDS: "600"
+          LLM_STREAM: "true"
+          LENOVO_LLM_API_KEY: ${{ secrets.LENOVO_LLM_API_KEY || secrets.AI_DAILY_LENOVO_LLM_API_KEY }}
+          LENOVO_LLM_BASE_URL: ${{ secrets.LENOVO_LLM_BASE_URL || vars.LENOVO_LLM_BASE_URL }}
+        run: |
+          test -n "$LENOVO_LLM_API_KEY" || { echo "::error::Missing GitHub Actions secret LENOVO_LLM_API_KEY"; exit 1; }
+          { python3 scripts/prepare_review_delivery.py \
+            --date "${{ steps.issue.outputs.date }}" \
+            --base-url "$CONTENT_BASE_URL" \
+            --output-dir review-dist \
+            --review-warn-only; } > "$RUNNER_TEMP/news-private.log" 2>&1 || { echo '::error::Newsletter step failed; raw diagnostics withheld'; exit 1; }
+
+      - name: Alert admins when afternoon review blocks delivery
+        if: ${{ failure() }}
+        env:
+          AI_DAILY_SMTP_USER: ${{ secrets.AI_DAILY_SMTP_USER }}
+          AI_DAILY_SMTP_PASSWORD: ${{ secrets.AI_DAILY_SMTP_PASSWORD }}
+          AI_DAILY_RECIPIENTS_JSON: ${{ secrets.AI_DAILY_RECIPIENTS_JSON }}
+        run: |
+          REASON="Afternoon review failed before delivery."
+          REPORT="review-dist/quality-review-${{ steps.issue.outputs.date }}.json"
+          if [ -f "$REPORT" ]; then
+            REASON="Afternoon quality review blocked delivery."
+          fi
+          python3 scripts/send_admin_alert.py \
+            --date "${{ steps.issue.outputs.date }}" \
+            --phase afternoon \
+            --reason "$REASON" \
+            --issue-url "$CONTENT_BASE_URL/api/issues/${{ steps.issue.outputs.date }}/manifest.json" > "$RUNNER_TEMP/news-alert.log" 2>&1 || echo "::warning::Failed to send admin alert"
+
+      - name: Run deterministic quality gate again
+        run: |
+          python3 skill/scripts/check_and_distribute.py \
+            --date "${{ steps.issue.outputs.date }}" \
+            --artifact-dir review-dist \
+            --dry-run
+
+      - name: Verify recipient delivery plan
+        env:
+          AI_DAILY_SMTP_USER: ${{ secrets.AI_DAILY_SMTP_USER }}
+          AI_DAILY_SMTP_PASSWORD: ${{ secrets.AI_DAILY_SMTP_PASSWORD }}
+          AI_DAILY_EMAIL_ATTACH_VIDEO: ${{ vars.AI_DAILY_AFTERNOON_ATTACH_VIDEO || 'true' }}
+          AI_DAILY_RECIPIENTS_JSON: ${{ secrets.AI_DAILY_RECIPIENTS_JSON }}
+        run: |
+          { python3 skill/scripts/send_all.py \
+            --date "${{ steps.issue.outputs.date }}" \
+            --artifact-dir review-dist \
+            --phase afternoon \
+            --dry-run; } > "$RUNNER_TEMP/news-private.log" 2>&1 || { echo '::error::Newsletter step failed; raw diagnostics withheld'; exit 1; }
+
+      - name: 文件上传
+        if: ${{ github.event_name == 'schedule' || inputs.send_files }}
+        env:
+          AI_DAILY_PRE_SEND_API_URL: ${{ secrets.AI_DAILY_PRE_SEND_API_URL || vars.AI_DAILY_PRE_SEND_API_URL }}
+        run: |
+          set +e
+          python3 scripts/upload_delivery_artifacts.py \
+            --date "${{ steps.issue.outputs.date }}" > "$RUNNER_TEMP/news-upload.log" 2>&1
+          STATUS=$?
+          set -e
+          if [ "$STATUS" -ne 0 ]; then
+            echo "::warning::File upload failed with exit code $STATUS; continuing to email delivery"
+            {
+              echo "### 文件上传"
+              echo
+              echo "- Status: warning"
+              echo "- Exit code: $STATUS"
+              echo "- Delivery continues: yes"
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            {
+              echo "### 文件上传"
+              echo
+              echo "- Status: success"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Send reviewed issue
+        if: ${{ github.event_name == 'schedule' || inputs.send_email }}
+        env:
+          AI_DAILY_SMTP_USER: ${{ secrets.AI_DAILY_SMTP_USER }}
+          AI_DAILY_SMTP_PASSWORD: ${{ secrets.AI_DAILY_SMTP_PASSWORD }}
+          AI_DAILY_EMAIL_ATTACH_VIDEO: ${{ vars.AI_DAILY_AFTERNOON_ATTACH_VIDEO || 'true' }}
+          AI_DAILY_RECIPIENTS_JSON: ${{ secrets.AI_DAILY_RECIPIENTS_JSON }}
+        run: |
+          { python3 skill/scripts/send_all.py \
+            --date "${{ steps.issue.outputs.date }}" \
+            --artifact-dir review-dist \
+            --phase afternoon; } > "$RUNNER_TEMP/news-private.log" 2>&1 || { echo '::error::Newsletter step failed; raw diagnostics withheld'; exit 1; }
+
+      - name: Write workflow summary
+        if: always()
+        run: |
+          AUDIENCE=$(python3 -c "import json, pathlib; print(json.loads(pathlib.Path('skill/references/send-email-config.json').read_text(encoding='utf-8'))['phases']['afternoon']['audience'])")
+          {
+            echo "## AI Daily News afternoon review"
+            echo
+            echo "- Date: ${{ steps.issue.outputs.date }}"
+            echo "- Phase: \`afternoon\`"
+            echo "- Audience: \`$AUDIENCE\`"
+            echo "- File upload requested: ${{ github.event_name == 'schedule' || inputs.send_files }}"
+            echo "- Email requested: ${{ github.event_name == 'schedule' || inputs.send_email }}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
