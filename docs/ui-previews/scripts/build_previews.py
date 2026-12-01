@@ -167,9 +167,9 @@ def parse_sample(path: Path) -> dict:
     editorial = json.loads((OUT_DIR / 'data' / f'{path.stem}-editorial.json').read_text(encoding='utf-8'))
     display_date = html.unescape(re.search(r'<p style="color:rgba\(255,255,255,0\.85\)[^>]*>(.*?)</p>', raw, re.S).group(1)).strip()
     image_map = {
-        'techcrunch.com': ('assets/real-kyber.jpg', '图源：TechCrunch 原文配图'),
-        '2606.16122': ('assets/real-grounding.jpg', '图源：arXiv 论文 Figure 1'),
-        'kilocode': ('assets/real-kilocode.jpg', '图源：GitHub 仓库卡片'),
+        'techcrunch.com': 'assets/real-kyber.jpg',
+        '2606.16122': 'assets/real-grounding.jpg',
+        'kilocode': 'assets/real-kilocode.jpg',
     }
     sections = []
     parts = re.split(r'<h2[^>]*>(.*?)</h2>', raw, flags=re.S)[1:]
@@ -190,11 +190,7 @@ def parse_sample(path: Path) -> dict:
                 entry = editorial[url]
                 if entry.get('section', sec_title) != sec_title:
                     continue
-                img_src, img_cap = None, ''
-                for k, v in image_map.items():
-                    if k in url:
-                        img_src, img_cap = v
-                        break
+                img_src = next((src for match, src in image_map.items() if match in url), None)
                 items.append({
                     'title': html.unescape(tm.group(2)).strip(),
                     'url': url,
@@ -203,7 +199,7 @@ def parse_sample(path: Path) -> dict:
                     'highlights': entry.get('highlights', entry.get('highlight')),
                     'review': html.unescape(rm.group(1)).strip() if rm else '',
                     'image': img_src,
-                    'caption': img_cap,
+                    'caption': entry.get('caption', ''),
                 })
         sections.append({'title': sec_title, 'items': items})
     return {'issue_date': path.stem, 'display_date': display_date, 'sections': sections}
@@ -265,7 +261,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
             f'<td class="summary-label" width="111" valign="top" style="box-sizing:border-box;width:111px;padding:6px 0;border-right:1px solid #E5E7EB;{b_bottom}white-space:nowrap;font-family:{FONT_STACK};font-size:11px;font-weight:700;line-height:1.5;">'
             f'<span style="color:#6B7280;">{idx + 1:02d}</span>'
             f'<span aria-hidden="true" style="display:inline-block;width:16px;height:3px;background-color:{mod_color};vertical-align:middle;margin-left:6px;"></span><br>'
-            f'<span style="font-size:12px;color:#111827;">{html.escape(section_name)}</span>'
+            f'<span style="font-size:14px;color:#111827;">{html.escape(section_name)}</span>'
             f'</td>\n'
             f'<td class="summary-copy" valign="top" style="padding:6px 0 6px 20px;background-color:#FFFFFF;{b_bottom}font-size:14px;line-height:1.55;color:#4B5563;font-family:{FONT_STACK};">'
             f'{brief_copy(stories)}'
@@ -279,7 +275,6 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
 
     sec_html_parts = []
     num = 0
-    fig_no = 0
     for sec in active_secs:
         icon, _, original_name = section_label(sec['title']).partition(' ')
         en_code, section_name, accent, _, sep_bg, sep_border = SWISS_PALETTE.get(
@@ -298,22 +293,21 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
             r = html.escape(item['review'])
             d = html.escape(item['domain'])
             img_src = item.get('image') if with_images else None
-            cap = html.escape(item.get('caption') or '')
+            cap = html.escape((item.get('caption') or '').strip())
             is_last_in_sec = idx == len(sec['items']) - 1
 
             img_block = ''
             if img_src:
-                fig_no += 1
+                caption_row = (f'<tr><td style="padding:5px 10px;background-color:#F3F4F6;border-top:1px solid #111827;'
+                               f'font-size:11px;color:#4B5563;font-family:{FONT_STACK};">{cap}</td></tr>') if cap else ''
                 img_block = f'''
         <table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 14px;border:1px solid #111827;background-color:#F8FAFC;">
           <tr><td style="font-family:{FONT_STACK};">
             <a href="{u}" style="text-decoration:none;">
-              <img src="{html.escape(img_src, quote=True)}" alt="{cap}" width="502" style="display:block;width:100%;max-width:502px;height:auto;border:0;" />
+              <img src="{html.escape(img_src, quote=True)}" alt="{cap or t}" width="502" style="display:block;width:100%;max-width:502px;height:auto;border:0;" />
             </a>
           </td></tr>
-          <tr><td style="padding:5px 10px;background-color:#F3F4F6;border-top:1px solid #111827;font-size:11px;color:#4B5563;font-family:{FONT_STACK};">
-            <span style="font-family:{MONO_STACK};font-size:11px;font-weight:700;color:#111827;">▲ FIG.{fig_no:02d} //</span> {cap}
-          </td></tr>
+{caption_row}
         </table>'''
 
             review_block = f'''<table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #111827;border-bottom:1px solid #111827;background-color:#FBFBFB;">
@@ -526,7 +520,7 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
             r = html.escape(item['review'])
             d = html.escape(item['domain'])
             img_src = item.get('image') if with_images else None
-            cap = html.escape(item.get('caption') or '')
+            cap = html.escape(item.get('caption') or item['title'])
 
             if is_focus:
                 hero_banner = f'''
@@ -776,7 +770,6 @@ def build_run_preview(report_path: Path, image_urls: list[str]) -> Path:
         image_url = article.get('image_url')
         image = local_images.get(image_url) if local_images else image_url
         sections.setdefault(article['section'], []).append(dict(article, domain=domain, image=image,
-                                                  caption=f'原文配图 · {domain}',
                                                   highlights=article.get('highlights') or article.get('highlight')))
     data = {'issue_date': issue_date, 'digest_summary': report['digest_summary'], 'brief': report.get('brief'),
             'sections': [{'title': name, 'items': items} for name, items in sections.items() if items]}
