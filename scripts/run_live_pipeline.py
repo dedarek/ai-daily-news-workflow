@@ -826,14 +826,14 @@ def validated_brief(items: object, section: str, article_ids: set[int]) -> list[
     return brief
 
 
-def generate_digest_summary(
+def generate_section_briefs(
     *,
     endpoint: str,
     models: list[str],
     api_key: str,
     system_prompt: str,
     articles: list[Article],
-) -> tuple[dict, list[dict], dict]:
+) -> tuple[list[dict], list[dict]]:
     groups = {}
     for article_id, article in enumerate(articles, 1):
         groups.setdefault(article.section, []).append({'article_id': article_id, 'title': article.title, 'body': article.summary})
@@ -853,6 +853,14 @@ def generate_digest_summary(
                 if attempt:
                     raise
                 prompt += f'\n上次输出未通过校验：{error}。请重新输出本栏 JSON。'
+    return brief, calls
+
+
+def generate_digest_summary(
+    *, endpoint: str, models: list[str], api_key: str, system_prompt: str, articles: list[Article],
+) -> tuple[dict, list[dict], dict]:
+    options = dict(endpoint=endpoint, models=models, api_key=api_key, system_prompt=system_prompt)
+    brief, calls = generate_section_briefs(articles=articles, **options)
     prompt = render_prompt_from_file(NEWS_PROMPTS_FILE, 'digest_summary_user', articles_json=json.dumps(brief, ensure_ascii=False))
     result, usage, model = request_deepseek_json(**options, user_prompt=prompt, task_name='digest_summary')
     summary = clean_text(result.get('summary') or '') or ' '.join(item['headline'] for item in brief)
