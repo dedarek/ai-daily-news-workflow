@@ -11,6 +11,7 @@ import re
 import shutil
 import ssl
 import subprocess
+import sys
 import time
 import uuid
 import zipfile
@@ -42,7 +43,16 @@ STATE_PATH = REPO_ROOT / 'state' / 'recent-news.json'
 NEWS_SOURCES_FILE = SKILL_DIR / 'references' / 'news-sources.json'
 SOURCE_ROOT = 'https://hex2077.dev/docs'
 FORBIDDEN_URL_PARTS = ('hex2077.dev', 'aibase.com', 'hubtoday', 'wappoc_appmsgcaptcha')
-SECTION_ORDER = ['🔥 今日焦点', '🚀 产品发布', '💼 行业动态', '💡 前沿研究', '🔓 开源热榜', '🤖 Agent & 工具']
+def configured_sections() -> list[str]:
+    rules = (SKILL_DIR / 'references' / 'content-rules.md').read_text(encoding='utf-8')
+    heading = re.search(r'^### 栏目顺序[^\n]*\n(.+?)(?=^### |\Z)', rules, re.M | re.S)
+    sections = re.findall(r'^\d+\. ([^（\n]+)', heading[1], re.M) if heading else []
+    if not sections:
+        raise ValueError('content-rules.md 缺少栏目顺序')
+    return [section.strip() for section in sections]
+
+
+SECTION_ORDER = configured_sections()
 SECTION_BY_NAME = {section.split(' ', 1)[-1]: section for section in SECTION_ORDER}
 DEFAULT_LLM_BASE_URL = 'https://aicloud-app.lenovo.com.cn/qwen38-27b/v1'
 DEFAULT_LLM_MODELS = 'qwen38-27b'
@@ -797,6 +807,27 @@ def llm_config() -> tuple[str, list[str]]:
     return endpoint, [DEFAULT_LLM_MODELS]
 
 
+def validated_brief(items: object, articles: list[Article]) -> list[dict]:
+    if not isinstance(items, list) or not items:
+        raise ValueError('brief 需要包含本期有稿栏目的速览')
+    brief = []
+    selected = set()
+    for item in items:
+        article_id = item.get('article_id') if isinstance(item, dict) else None
+        if type(article_id) is not int or not 1 <= article_id <= len(articles) or article_id in selected:
+            raise ValueError('brief contains a repeated or unknown article_id')
+        headline, detail = item.get('headline'), item.get('detail')
+        if not all(isinstance(text, str) and text.strip() for text in (headline, detail)):
+            raise ValueError('brief needs both a headline and a detail')
+        selected.add(article_id)
+        brief.append({'article_id': article_id, 'section': articles[article_id - 1].section,
+                      'headline': headline.strip(), 'detail': detail.strip()})
+    missing = {article.section for article in articles} - {item['section'] for item in brief}
+    if missing:
+        raise ValueError('brief 缺少本期栏目：' + '、'.join(sorted(missing)))
+    return brief
+
+
 def generate_digest_summary(
     *,
     endpoint: str,
@@ -804,24 +835,27 @@ def generate_digest_summary(
     api_key: str,
     system_prompt: str,
     articles: list[Article],
-) -> tuple[str, dict, str]:
+) -> tuple[dict, dict, str]:
     prompt = render_prompt_from_file(
         NEWS_PROMPTS_FILE,
         'digest_summary_user',
-        articles_json=json.dumps([asdict(item) for item in articles], ensure_ascii=False),
+        sections_json=json.dumps(list(dict.fromkeys(item.section for item in articles)), ensure_ascii=False),
+        articles_json=json.dumps([{'article_id': index, 'section': item.section, 'title': item.title,
+                                   'body': item.summary} for index, item in enumerate(articles, 1)], ensure_ascii=False),
     )
-    result, usage, model = request_deepseek_json(
-        endpoint=endpoint,
-        models=models,
-        api_key=api_key,
-        system_prompt=system_prompt,
-        user_prompt=prompt,
-        task_name='digest_summary',
-    )
-    summary = clean_text(str(result.get('summary', '')))
-    if not summary:
-        summary = '今天的AI动态集中在模型能力、产品落地与开源生态的持续演进，企业应用和开发者工具仍是主要竞争焦点。'
-    return summary, usage, model
+    for attempt in range(2):
+        result, usage, model = request_deepseek_json(
+            endpoint=endpoint, models=models, api_key=api_key, system_prompt=system_prompt,
+            user_prompt=prompt, task_name='digest_summary',
+        )
+        try:
+            brief = validated_brief(result.get('brief'), articles)
+            return {'digest_summary': clean_text(result.get('summary') or '') or ' '.join(item['headline'] for item in brief),
+                    'brief': brief}, usage, model
+        except ValueError as error:
+            if attempt:
+                raise
+            prompt += f'\n上次输出未通过校验：{error}。请重新输出完整 JSON。'
 
 
 def review_cross_day_duplicates(
@@ -950,7 +984,7 @@ def call_deepseek(
     candidate_articles: list[Article],
     api_key: str,
     issue_date: str,
-) -> tuple[list[Article], list[dict[str, str]], str, dict]:
+) -> tuple[list[Article], list[dict[str, str]], dict, dict]:
     endpoint, models = llm_config()
     system_prompt = prompt_template_from_file(NEWS_PROMPTS_FILE, 'editorial_system')
     recent_sent = load_recent_titles_for_selection(issue_date)
@@ -1230,7 +1264,7 @@ def call_deepseek(
     if incomplete:
         raise RuntimeError(f'LLM did not select a valid body highlight for: {incomplete}')
 
-    digest_summary, digest_usage, digest_model = generate_digest_summary(
+    digest, digest_usage, digest_model = generate_digest_summary(
         endpoint=endpoint,
         models=models,
         api_key=api_key,
@@ -1295,7 +1329,7 @@ def call_deepseek(
             'podcast_harness': podcast_metadata.get('harness'),
         },
     }
-    return articles, dialogue, digest_summary, metadata
+    return articles, dialogue, digest, metadata
 
 
 def build_podcast_prompt(articles: list[Article], repair_instruction: str = '') -> str:
@@ -1641,6 +1675,7 @@ def render_html(
     articles: list[Article],
     output_path: Path,
     digest_summary: str,
+    brief: list[dict] | None = None,
 ) -> None:
     dt = datetime.strptime(issue_date, '%Y-%m-%d')
     weekdays = '一二三四五六日'
@@ -1667,11 +1702,19 @@ def render_html(
         f'<p style="color:rgba(255,255,255,0.85);margin:8px 0 0 0;font-size:13px;font-family:{FONT_STACK};">{display_date}</p>',
         '</td></tr>',
         f'<tr><td class="issue-section" style="padding:22px 36px 18px;font-family:{FONT_STACK};">',
-        f'<p style="color:#374151;font-size:14px;line-height:1.9;margin:0;font-family:{FONT_STACK};">{html.escape(digest_summary)}</p>',
-        '</td></tr>',
     ]
-    for section in SECTION_ORDER:
-        section_articles = grouped.get(section) or []
+    if brief:
+        parts.append(f'<h2 style="font-size:16px;margin:0 0 8px;">30 秒速览 [{len(brief):02d}]</h2>')
+        for index, item in enumerate(brief, 1):
+            parts.append(
+                f'<p data-role="brief-item" style="color:#374151;font-size:14px;line-height:1.65;margin:0 0 6px;font-family:{FONT_STACK};">'
+                f'<span style="color:#64748b;font-size:12px;">{index:02d} {html.escape(item["section"].split(" ", 1)[-1])}</span> '
+                f'<strong>{html.escape(item["headline"])}</strong> · {html.escape(item["detail"])}</p>'
+            )
+    else:
+        parts.append(f'<p style="color:#374151;font-size:14px;line-height:1.9;margin:0;font-family:{FONT_STACK};">{html.escape(digest_summary)}</p>')
+    parts.append('</td></tr>')
+    for section, section_articles in grouped.items():
         if not section_articles:
             continue
         parts.extend([
@@ -2537,7 +2580,7 @@ def main() -> int:
     api_key = llm_api_key()
     if not api_key:
         raise RuntimeError('LENOVO_LLM_API_KEY is required; refusing to generate a non-LLM issue')
-    articles, dialogue, digest_summary, llm_metadata = call_deepseek(candidates, api_key, args.date)
+    articles, dialogue, digest, llm_metadata = call_deepseek(candidates, api_key, args.date)
     html_path = output_dir / f'ai-daily-news-html-{args.date}.html'
     podcast_path = output_dir / f'ai-daily-news-podcast-{args.date}.mp3'
     video_path = output_dir / f'ai-daily-news-video-{args.date}.mp4'
@@ -2548,7 +2591,7 @@ def main() -> int:
     moss_input_path = output_dir / f'podcast-moss-input-{args.date}.txt'
     voice_path = output_dir / f'voice-{args.date}.json'
     dialogue = apply_tts_warmup(dialogue)
-    render_html(args.date, content_date, articles, html_path, digest_summary)
+    render_html(args.date, content_date, articles, html_path, **digest)
     candidate_data_path.write_text(
         json.dumps([asdict(a) for a in candidates], ensure_ascii=False, indent=2),
         encoding='utf-8',
@@ -2611,7 +2654,7 @@ def main() -> int:
         'candidate_count': len(candidates),
         'candidate_data_file': candidate_data_path.name,
         'llm': llm_metadata,
-        'digest_summary': digest_summary,
+        **digest,
         'podcast_turns': len(dialogue),
         'podcast_script_file': podcast_script_path.name,
         'podcast_script_text_file': podcast_script_text_path.name,
@@ -2634,6 +2677,8 @@ def main() -> int:
     (output_dir / f'pipeline-report-{args.date}.json').write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8'
     )
+    subprocess.run([sys.executable, str(REPO_ROOT / 'docs/ui-previews/scripts/build_previews.py'),
+                    '--run-report', str(output_dir / f'pipeline-report-{args.date}.json')], check=True)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0
 

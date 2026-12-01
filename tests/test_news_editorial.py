@@ -11,6 +11,29 @@ from news_sources.collector import merge_round_robin
 
 
 class EditorialTests(unittest.TestCase):
+    def test_brief_covers_actual_sections_and_retries_missing_or_repeated_stories(self):
+        sections = [*pipeline.SECTION_ORDER[:7], '本期新增栏目', '本期新增栏目']
+        articles = [pipeline.Article(str(index), '正文', f'https://example.org/{index}', section)
+                    for index, section in enumerate(sections, 1)]
+        rows = [{'article_id': index, 'headline': f'标题{index}', 'detail': '补充事实'}
+                for index in range(1, len(articles) + 1)]
+        with patch.object(pipeline, 'request_deepseek_json', side_effect=[
+            ({'summary': '导语', 'brief': rows[:6]}, {}, 'test'),
+            ({'summary': '导语', 'brief': rows}, {}, 'test')]) as model:
+            digest, _, _ = pipeline.generate_digest_summary(endpoint='', models=['test'], api_key='',
+                                                            system_prompt='', articles=articles)
+        self.assertIn('brief 缺少本期栏目', model.call_args.kwargs['user_prompt'])
+        self.assertEqual([item['section'] for item in digest['brief']], sections)
+        for bad in [rows + rows[:1], [{'article_id': 0}], [{'article_id': 1, 'headline': '标题'}]]:
+            with self.assertRaises(ValueError):
+                pipeline.validated_brief(bad, articles)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'issue.html'
+            pipeline.render_html('2026-12-01', '2026-12-01', articles, path, **digest)
+            markup = path.read_text(encoding='utf-8')
+            self.assertEqual(markup.count('data-role="brief-item"'), len(rows))
+            self.assertEqual(markup.count('<p data-role="news-body"'), len(articles))
+
     def test_source_image_survives_short_source_text_and_is_escaped_in_email(self):
         source = pipeline.Article('一张图', '来源摘要', 'https://example.org/news/item', pipeline.SECTION_ORDER[0])
         with patch.object(pipeline, 'urlopen') as fetch:
@@ -51,7 +74,7 @@ class EditorialTests(unittest.TestCase):
         with (patch.object(pipeline, 'load_recent_titles_for_selection', return_value={}),
               patch.object(pipeline, 'request_deepseek_json', side_effect=respond),
               patch.object(pipeline, 'enrich_articles_with_source_text', side_effect=lambda articles: articles),
-              patch.object(pipeline, 'generate_digest_summary', return_value=('摘要', {}, 'test')) as digest,
+              patch.object(pipeline, 'generate_digest_summary', return_value=({'digest_summary': '摘要', 'brief': []}, {}, 'test')) as digest,
               patch.object(pipeline, 'generate_podcast_dialogue', return_value=([], {})) as podcast):
             articles, _, _, _ = pipeline.call_deepseek(candidates, 'test', '2026-06-21')
         self.assertEqual([(item.url, item.highlight) for item in articles],

@@ -1,2 +1,3 @@
 deepagents>=0.6.12,<0.7
+-r docs/ui-previews/requirements.txt
 langchain-openai>=1.1.12,<2

@@ -217,13 +217,14 @@ def parse_sample(path: Path) -> dict:
     return {'issue_date': path.stem, 'display_date': display_date, 'sections': sections}
 
 
-def swiss_section_header(code: str, title: str, count: int, accent: str, background: str = '#F8FAFC') -> str:
+def swiss_section_header(code: str, title: str, count: int | None, accent: str, background: str = '#F8FAFC') -> str:
+    badge = f'[{count:02d}]' if count is not None else ''
     return f'''
 <tr><td style="padding:0;border-top:2px solid #111827;border-bottom:1px solid #111827;background-color:{background};">
   <table width="100%" cellpadding="0" cellspacing="0"><tr class="section-heading">
     <td class="section-code" width="141" style="box-sizing:border-box;width:141px;padding:10px 12px 10px 30px;background-color:{accent};color:#FFFFFF;font-family:{MONO_STACK};font-size:11px;font-weight:700;letter-spacing:1.2px;">/{code}</td>
     <td class="section-title" style="padding:10px 20px;font-family:{FONT_STACK};"><h2 style="margin:0;font-size:16px;font-weight:700;color:#111827;font-family:{FONT_STACK};">{html.escape(title)}</h2></td>
-    <td class="section-count" align="right" style="padding:10px 30px 10px 0;font-family:{MONO_STACK};font-size:11px;color:#6B7280;">[{count:02d}]</td>
+    <td class="section-count" align="right" style="padding:10px 30px 10px 0;font-family:{MONO_STACK};font-size:11px;color:#6B7280;">{badge}</td>
   </tr></table>
 </td></tr>'''
 
@@ -244,7 +245,7 @@ def swiss_calendar_line(issue_date: str) -> str:
     return f"周{'一二三四五六日'[weekday]} · 农历{lunar.getMonthInChinese()}月{lunar.getDayInChinese()} · {occasion}"
 
 
-def build_plan_1_aligned(data: dict, with_images: bool = True, *, summary_bullets=SUMMARY_BULLETS) -> str:
+def build_plan_1_aligned(data: dict, with_images: bool = True, *, summary_bullets) -> str:
     """方案 1（原汁原味还原 + 精修版 · 瑞士先锋网格志 Swiss Architectural Grid）：
     1. 完整恢复建筑级 2px 直角黑线网格、暖纸灰背景、AI SIGNAL INDEX + 朱红大数字撞色报头、/CODE 栏目横幅、左栏大数字+域名锚点轨、引语式锐评与深黑页脚；
     2. 中文和拉丁字符共用中文优先字体栈，等宽字体用于英文标签；
@@ -258,7 +259,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True, *, summary_bullet
 
     bullet_rows = []
     for idx, (sec_key, headline, desc) in enumerate(summary_bullets):
-        _, section_name, mod_color, _, _, _ = SWISS_PALETTE[sec_key]
+        _, section_name, mod_color, _, _, _ = SWISS_PALETTE.get(sec_key, ('NEWS', sec_key, '#374151', '', '', ''))
         b_bottom = 'border-bottom:1px solid #E5E7EB;' if idx < len(summary_bullets) - 1 else ''
         # 注意内部闭合使用 </td>\n</tr> 避免触发流水线 insert_after_summary 对字面量 </td></tr> 的提前匹配
         bullet_rows.append(
@@ -266,7 +267,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True, *, summary_bullet
             f'<td class="summary-label" width="111" valign="top" style="box-sizing:border-box;width:111px;padding:6px 0;border-right:1px solid #E5E7EB;{b_bottom}white-space:nowrap;font-family:{FONT_STACK};font-size:11px;font-weight:700;line-height:1.5;">'
             f'<span style="color:#6B7280;">{idx + 1:02d}</span>'
             f'<span aria-hidden="true" style="display:inline-block;width:16px;height:3px;background-color:{mod_color};vertical-align:middle;margin-left:6px;"></span><br>'
-            f'<span style="font-size:12px;color:#111827;">{section_name}</span>'
+            f'<span style="font-size:12px;color:#111827;">{html.escape(section_name)}</span>'
             f'</td>\n'
             f'<td class="summary-copy" valign="top" style="padding:6px 0 6px 20px;background-color:#FFFFFF;{b_bottom}font-size:14px;line-height:1.55;color:#4B5563;font-family:{FONT_STACK};">'
             f'<strong style="color:#111827;font-weight:700;">{html.escape(headline)}</strong>'
@@ -445,7 +446,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True, *, summary_bullet
     </table>
   </td></tr>
 
-{swiss_section_header('BRIEF', '30 秒速览', len(bullet_rows), '#374151')}
+{swiss_section_header('BRIEF', '30 秒速览', len(summary_bullets), '#374151') if summary_bullets else swiss_section_header('INTRO', '本期导语', None, '#374151')}
   <tr><td style="padding:22px 36px 18px;padding:12px 30px 10px;background-color:#FFFFFF;">
     <table width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;background-color:#FFFFFF;">
       {''.join(bullet_rows)}
@@ -679,6 +680,8 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
 
 
 def build_index() -> str:
+    latest = max((OUT_DIR / 'issues').glob('????-??-??-img.html'), default=None)
+    first_page = f'issues/{latest.name}' if latest else 'plan-1-swiss-grid-img.html'
     return '''<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -724,7 +727,8 @@ def build_index() -> str:
   <div class="bar">
     <div style="font-weight:700;font-size:15px;">✨ AI 日报改版预览台（原版瑞士网格已恢复 + 真实配图 + 重点高亮）</div>
     <div class="tabs">
-      <button class="tab active" data-src="plan-1-swiss-grid-img.html" data-desc="方案 1【瑞士先锋网格志 · 带图版】：黑线网格、朱红报头、分栏编号和原文配图。淡黄底标出正文重点。">⭐ 方案 1（瑞士先锋网格 · 带图）</button>
+      <button class="tab active" data-src="__FIRST_PAGE__" data-desc="最新带图日报。">最新日报</button>
+      <button class="tab" data-src="plan-1-swiss-grid-img.html" data-desc="瑞士先锋网格带图样刊。">方案 1（瑞士先锋网格 · 带图）</button>
       <button class="tab" data-src="plan-2-signal-pulse-img.html" data-desc="方案 2【清爽光谱 · 带图版】：顶部栏目色条、4 条导读和等宽原文配图。淡黄底标出正文重点。">⭐ 方案 2（清爽光谱 · 带图）</button>
       <button class="tab" data-src="plan-1-swiss-grid.html" data-desc="方案 1【瑞士先锋网格志 · 纯文版】：无配图时的瑞士网格排版对照。">方案 1（纯文版）</button>
       <button class="tab" data-src="plan-2-signal-pulse.html" data-desc="方案 2【清爽光谱 · 纯文版】：无配图时的严整排版对照。">方案 2（纯文版）</button>
@@ -737,11 +741,11 @@ def build_index() -> str:
     </div>
   </div>
   <div class="desc-bar">
-    <span id="descText"><strong>本版改进：</strong>方案 1【瑞士先锋网格志 · 带图版】：黑线网格、朱红报头、分栏编号和原文配图。淡黄底标出正文重点。</span>
+    <span id="descText">最新带图日报</span>
     <span>纯 Table 邮件安全 · Outlook 直发兼容</span>
   </div>
   <div class="stage">
-    <iframe id="frame" class="vp-mail" src="plan-1-swiss-grid-img.html"></iframe>
+    <iframe id="frame" class="vp-mail" src="__FIRST_PAGE__"></iframe>
   </div>
   <script>
     const frame = document.getElementById('frame');
@@ -763,7 +767,7 @@ def build_index() -> str:
     });
   </script>
 </body>
-</html>'''
+</html>'''.replace('__FIRST_PAGE__', html.escape(first_page, quote=True))
 
 
 def save_preview_image(url: str, issue_dir: Path) -> str:
@@ -786,7 +790,9 @@ def save_preview_image(url: str, issue_dir: Path) -> str:
 def build_run_preview(report_path: Path, image_urls: list[str]) -> Path:
     report = json.loads(report_path.read_text(encoding='utf-8'))
     issue_date = date.fromisoformat(report['issue_date']).isoformat()
-    articles_file = report_path.with_name(f'articles-{issue_date}.json')
+    articles_file = report_path.with_name(f'news-data-{issue_date}.json')
+    if not articles_file.exists():
+        articles_file = report_path.with_name(f'articles-{issue_date}.json')
     articles = json.loads(articles_file.read_text(encoding='utf-8'))
     if set(image_urls) - {item.get('image_url') for item in articles}:
         raise ValueError('Selected image does not belong to this issue')
@@ -796,15 +802,17 @@ def build_run_preview(report_path: Path, image_urls: list[str]) -> Path:
         domain = urlparse(article['url']).netloc.removeprefix('www.')
         image_url = article.get('image_url')
         image = local_images.get(image_url) if local_images else image_url
-        sections[article['section']].append(dict(article, domain=domain, image=image,
+        sections.setdefault(article['section'], []).append(dict(article, domain=domain, image=image,
                                                   caption=f'原文配图 · {domain}',
                                                   highlights=article.get('highlights') or article.get('highlight')))
     data = {'issue_date': issue_date, 'digest_summary': report['digest_summary'],
             'sections': [{'title': name, 'items': items} for name, items in sections.items() if items]}
     output = OUT_DIR / 'issues' / f'{issue_date}-img.html'
     output.parent.mkdir(exist_ok=True)
-    page = build_plan_1_aligned(data, summary_bullets=())
+    bullets = [(item['section'], item['headline'], item['detail']) for item in report.get('brief', [])]
+    page = build_plan_1_aligned(data, summary_bullets=bullets)
     output.write_text('\n'.join(line.rstrip() for line in page.splitlines()) + '\n', encoding='utf-8')
+    (OUT_DIR / 'index.html').write_text(build_index(), encoding='utf-8')
     return output
 
 
@@ -824,8 +832,8 @@ if __name__ == '__main__':
         if p.exists():
             p.unlink()
     shutil.copy2(SAMPLE_PATH, OUT_DIR / 'baseline-current.html')
-    (OUT_DIR / 'plan-1-swiss-grid-img.html').write_text(build_plan_1_aligned(data, True), encoding='utf-8')
-    (OUT_DIR / 'plan-1-swiss-grid.html').write_text(build_plan_1_aligned(data, False), encoding='utf-8')
+    (OUT_DIR / 'plan-1-swiss-grid-img.html').write_text(build_plan_1_aligned(data, True, summary_bullets=SUMMARY_BULLETS), encoding='utf-8')
+    (OUT_DIR / 'plan-1-swiss-grid.html').write_text(build_plan_1_aligned(data, False, summary_bullets=SUMMARY_BULLETS), encoding='utf-8')
     (OUT_DIR / 'plan-2-signal-pulse-img.html').write_text(build_plan_2_aligned(data, True), encoding='utf-8')
     (OUT_DIR / 'plan-2-signal-pulse.html').write_text(build_plan_2_aligned(data, False), encoding='utf-8')
     (OUT_DIR / 'index.html').write_text(build_index(), encoding='utf-8')

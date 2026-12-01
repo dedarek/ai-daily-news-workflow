@@ -26,14 +26,25 @@ def match(value, pattern):
     return value if isinstance(value, str) and pattern.fullmatch(value) else None
 
 
+def publishable_text(value):
+    return isinstance(value, str) and len(value) <= 12000 and not re.search(
+        r'@|https?://|\b(?:token|password|base_url)\s*[:=]', value, re.I)
+
+
 def public_report(report, date):
     out = {'issue_date': date, 'content_date': match(report.get('content_date'), DATE),
            'tts_mode': enum(report.get('tts_mode'), TTS)}
     out.update({key: report[key] for key in NUMS if type(report.get(key)) in (int, float)})
     summary = report.get('digest_summary')
-    if isinstance(summary, str) and len(summary) <= 12000 and not re.search(
-            r'@|https?://|\b(?:token|password|base_url)\s*[:=]', summary, re.I):
+    if publishable_text(summary):
         out['digest_summary'] = summary
+    brief = report.get('brief')
+    fields = ('section', 'headline', 'detail')
+    if isinstance(brief, list) and brief and all(
+        isinstance(item, dict) and type(item.get('article_id')) is int
+        and all(publishable_text(item.get(key)) for key in fields) for item in brief
+    ):
+        out['brief'] = [{key: item[key] for key in ('article_id', *fields)} for item in brief]
     return out
 
 
