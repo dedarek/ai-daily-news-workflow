@@ -1782,7 +1782,7 @@ def render_html(
     parts.extend([
         f'<tr><td style="padding:20px 36px;text-align:center;background-color:#f8fafc;font-family:{FONT_STACK};">',
         f'<p style="font-size:12px;color:#9ca3af;margin:0;line-height:1.6;font-family:{FONT_STACK};">',
-        '技术创新中心',
+        '技术创新中心 · <a href="mailto:TIC@lenovo.com" style="color:inherit;">TIC@lenovo.com</a>',
         '</p>',
         '</td></tr>',
         '</table>',

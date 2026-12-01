@@ -448,7 +448,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
 
   <!-- 页脚 -->
   <tr><td align="center" style="padding:20px 30px;background-color:#F8FAFC;color:#4B5563;border-top:2px solid #111827;font:12px/1.8 {FONT_STACK};">
-    技术创新中心
+    技术创新中心 · <a href="mailto:TIC@lenovo.com" style="color:inherit;">TIC@lenovo.com</a>
   </td></tr>
 
 </table>
@@ -651,7 +651,7 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
   <!-- 页脚 -->
   <tr><td style="padding:22px 36px;background-color:#FFFFFF;border-top:1px solid #E2E8F0;text-align:center;font-family:{FONT_STACK};">
     <p style="font-size:12px;color:#64748B;line-height:1.8;margin:0;font-family:{FONT_STACK};">
-      技术创新中心
+      技术创新中心 · <a href="mailto:TIC@lenovo.com" style="color:inherit;">TIC@lenovo.com</a>
     </p>
   </td></tr>
 

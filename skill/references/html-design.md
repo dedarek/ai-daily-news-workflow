@@ -54,7 +54,7 @@
 
 ## Footer 内容
 - 必须居中：`text-align: center`
-- 只写 `技术创新中心`。
+- 署名为 `技术创新中心 · TIC@lenovo.com`，邮箱链接到 `mailto:TIC@lenovo.com`。
 
 ## 配色与字体规范
 | 元素 | 颜色 | 字号 | 字重 |

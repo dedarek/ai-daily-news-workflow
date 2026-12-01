@@ -148,7 +148,7 @@ class EditorialTests(unittest.TestCase):
                 self.assertIn('&lt;模型&gt;', markup)
                 if expected:
                     self.assertIn('>A&amp;B</strong>', markup)
-                self.assertIn('>技术创新中心</p>', markup)
+                self.assertIn('>技术创新中心 · <a href="mailto:TIC@lenovo.com"', markup)
         for invalid in [None, ['重点'], '字' * 29, '字']:
             self.assertEqual(pipeline.validated_highlights('字' * 50, invalid), [])
 
