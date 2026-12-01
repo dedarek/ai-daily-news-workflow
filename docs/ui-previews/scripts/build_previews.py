@@ -10,6 +10,7 @@ import sys
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
+from lunar_python import Solar
 from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -23,7 +24,8 @@ ASSET_DIR = OUT_DIR / 'assets'
 MONO_STACK = "'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
 NUM_STACK = "'Helvetica Neue',Arial,sans-serif"
 
-SAMPLE_CALENDAR = {'2026-06-21': ('农历五月初七', '夏至')}
+WORKDAY_NOTES = ('给老代码补个测试', '把报错读完', '跑通一个小原型', '给变量起个好名字', '删掉一段死代码', '试试新工具')
+WEEKEND_NOTES = ('出门走走', '逛公园', '约朋友吃饭', '睡个懒觉', '去看场电影')
 
 SUMMARY_BULLETS = [
     ('🔥 今日焦点', 'Midjourney 押注 60 秒全身超声扫描仪', '跳出文生图内卷，切入无辐射体检硬件与稀缺真实医疗数据入口。'),
@@ -223,6 +225,17 @@ def swiss_section_header(code: str, title: str, count: int, accent: str, backgro
 </td></tr>'''
 
 
+def swiss_calendar_line(issue_date: str) -> str:
+    day = date.fromisoformat(issue_date)
+    weekday = day.weekday()
+    lunar = Solar.fromYmd(day.year, day.month, day.day).getLunar()
+    occasion = lunar.getJieQi() or '、'.join(lunar.getFestivals())
+    if not occasion:
+        notes = WORKDAY_NOTES if weekday < 5 else WEEKEND_NOTES
+        occasion = '今日宜' + notes[(day.isocalendar().week + weekday) % len(notes)]
+    return f"周{'一二三四五六日'[weekday]} · 农历{lunar.getMonthInChinese()}月{lunar.getDayInChinese()} · {occasion}"
+
+
 def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
     """方案 1（原汁原味还原 + 精修版 · 瑞士先锋网格志 Swiss Architectural Grid）：
     1. 完整恢复建筑级 2px 直角黑线网格、暖纸灰背景、AI SIGNAL INDEX + 朱红大数字撞色报头、/CODE 栏目横幅、左栏大数字+域名锚点轨、引语式锐评与深黑页脚；
@@ -233,9 +246,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
     active_secs = [s for s in data['sections'] if s['items']]
     total = sum(len(s['items']) for s in active_secs)
 
-    issue_date = data['issue_date']
-    weekday = '周' + '一二三四五六日'[date.fromisoformat(issue_date).weekday()]
-    calendar_line = ' · '.join((weekday, *SAMPLE_CALENDAR.get(issue_date, ())))
+    calendar_line = swiss_calendar_line(data['issue_date'])
 
     bullet_rows = []
     for idx, (sec_key, headline, desc) in enumerate(SUMMARY_BULLETS):
