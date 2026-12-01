@@ -9,10 +9,10 @@
     "highlight": "股价一度下跌约 18%"
   },
   "https://www.reuters.com/technology/norway-imposes-near-ban-ai-elementary-school-2026-06-19/": {
-    "highlight": "面向小学阶段的原则接近“普遍禁止”"
+    "highlights": ["面向小学阶段的原则接近“普遍禁止”", "只能在特定教学目标下有限使用"]
   },
   "https://arxiv.org/abs/2606.16122": {
-    "highlight": "追平或超过同家族 27B 模型"
+    "highlights": ["穿插点或框的显式标注", "部分空间任务甚至追平或超过同家族 27B 模型"]
   },
   "https://arxiv.org/abs/2606.20274": {
     "highlight": "“开放世界鲁棒性 + 运动学可行性”"

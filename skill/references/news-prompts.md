@@ -73,7 +73,7 @@ Edit text between markers. Keep placeholder names unchanged.
 
 <!-- prompt:editorial_batch_user:start -->
 编辑以下新闻。只输出JSON：
-{"articles":[{"url":"输入的原始URL","title":"...","body":"...","highlight":"正文中的连续原文","review":"..."}]}
+{"articles":[{"url":"输入的原始URL","title":"...","body":"...","highlights":["正文中的连续原文"],"review":"..."}]}
 
 规则：
 - 每个输入 URL 原样返回一次，保持输入顺序，不输出栏目。
@@ -82,7 +82,8 @@ Edit text between markers. Keep placeholder names unchanged.
 - body是这条新闻的陈述性总结，建议用中文写80-220字、至少3句；事实不足时以准确为先，不要为了字数编造或重复。source_text_status为fetched时优先使用source_text中的原始正文事实；为fallback时，source_text只是聚合摘要回退内容，不能当作原始全文；source_summary只作为补充线索。用自己的话重写，不照搬原文，不补写泛泛背景。
 - review是“AI锐评”，用于对这条新闻做简洁凝练的总结与简要评价；必须基于事实，指出影响、风险、限制或判断；不写“值得关注”“意义重大”等空话。
 - review写1-2句。
-- 每篇只选一处 highlight，从最终 body 逐字摘取 2–28 个连续字符。优先选择最有信息量的事实、关键数字（含比较对象）或适用限制，避免泛泛判断。正文和高亮都用纯文本。
+- 每篇至少标出一处最值得读者记住的事实。通常一处就够；如果漏掉另一个独立结果、比较对象或适用条件会让读者误读，再加一处。按信息需要决定数量，同一个意思只标一次，避免逐句划线。
+- highlights 按正文顺序逐字摘取短语，每处 2–28 个连续字符，彼此不重叠。选多处时，合计不超过正文的四分之一。优先保留数字的对象和结论的限定词。正文和高亮都用纯文本。
 - 禁止模板句和空话，例如“这项动态围绕”“值得关注的不是”“后续观察重点”“带来的连锁变化”。
 - 不得提及聚合源名称。
 
@@ -91,8 +92,8 @@ Edit text between markers. Keep placeholder names unchanged.
 <!-- prompt:editorial_batch_user:end -->
 
 <!-- prompt:highlight_repair_user:start -->
-请为下面每篇已经定稿的正文选择唯一一处重点。按 URL 对应，逐字截取 body 中 2–28 个连续字符，选择一条关键事实、含比较对象的数字或重要限制。保持原文措辞，不加省略号、引号、HTML 或 Markdown 标记，不改正文。
-只输出 {"highlights":[{"url":"输入的原始URL","highlight":"连续原文"}]}。
+为下面每篇定稿至少选一处关键事实。通常一处就够；仅当另一个独立结果或适用条件会改变读者的理解时再补。按正文顺序逐字摘取，每处 2–28 个连续字符，互不重复、不重叠。多处合计不超过正文的四分之一。保持正文不变。
+只输出 {"highlights":[{"url":"输入的原始URL","highlights":["连续原文"]}]}。
 {articles_json}
 <!-- prompt:highlight_repair_user:end -->
 

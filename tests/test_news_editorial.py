@@ -65,7 +65,7 @@ class EditorialTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 pipeline.merge_issue_groups(selected, groups)
 
-    def test_only_one_verbatim_phrase_is_rendered_and_escaped(self):
+    def test_verbatim_highlights_are_rendered_and_escaped(self):
         body = '比较 A&B 与 <模型>，A&B 更快。'
         article = pipeline.Article('标题', body, 'https://example.org/a', pipeline.SECTION_ORDER[0])
         with tempfile.TemporaryDirectory() as directory:
@@ -79,4 +79,17 @@ class EditorialTests(unittest.TestCase):
                 if expected:
                     self.assertIn('>A&amp;B</mark>', markup)
         for invalid in [None, ['重点'], '字' * 29, '字']:
-            self.assertEqual(pipeline.validated_highlight('字' * 50, invalid), '')
+            self.assertEqual(pipeline.validated_highlights('字' * 50, invalid), [])
+
+    def test_multiple_highlights_keep_reading_order_and_reject_overmarking(self):
+        body = '方法是使用 A&B，结论仅限于<样本>。' + '正文的其他部分。' * 4
+        article = pipeline.Article('标题', body, 'https://example.org/a', pipeline.SECTION_ORDER[0])
+        article.set_highlights({'highlights': ['<样本>', 'A&B']})
+        self.assertEqual(article.highlights, ['A&B', '<样本>'])
+        self.assertEqual(article.highlight, 'A&B')
+        markup = pipeline.render_highlights(body, article.highlights, '')
+        self.assertEqual(markup.count('<mark '), 2)
+        self.assertIn('>A&amp;B</mark>，结论仅限于<mark style="">&lt;样本&gt;</mark>', markup)
+        for phrases in [['结论仅限', '仅限于'], ['A&B', 'A&B'], ['A&B', '不是原文']]:
+            self.assertEqual(pipeline.validated_highlights(body, phrases), [])
+        self.assertEqual(pipeline.validated_highlights('甲乙，丙丁。', ['甲乙', '丙丁']), [])

@@ -14,7 +14,7 @@ import subprocess
 import time
 import uuid
 import zipfile
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, dataclass, field, replace
 from datetime import date, datetime, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
@@ -29,6 +29,7 @@ from news_dedup import (
     recent_sent_articles,
 )
 from news_sources import collect_news_sources
+from news_highlights import render_highlights, validated_highlights
 from news_sources.base import canonical_url
 from prompt_loader import prompt_template as prompt_template_from_file
 from prompt_loader import render_prompt as render_prompt_from_file
@@ -84,6 +85,11 @@ class Article:
     source_text: str = ''
     source_text_status: str = ''
     highlight: str = ''
+    highlights: list[str] = field(default_factory=list)
+
+    def set_highlights(self, item: dict) -> None:
+        self.highlights = validated_highlights(self.summary, item.get('highlights', item.get('highlight')))
+        self.highlight = self.highlights[0] if self.highlights else ''
 
 
 class DailyPageParser(HTMLParser):
@@ -894,14 +900,6 @@ def review_cross_day_duplicates(
     return duplicates, usage, model
 
 
-def validated_highlight(body: str, value: object) -> str:
-    if isinstance(value, str):
-        phrase = value.strip()
-        if 2 <= len(phrase) <= 28 and phrase in body:
-            return phrase
-    return ''
-
-
 def merge_issue_groups(selected: list[tuple[Article, str]], groups: object) -> list[tuple[Article, str]]:
     if not isinstance(groups, list):
         raise ValueError('groups must be a list')
@@ -1158,8 +1156,8 @@ def call_deepseek(
                 url=source.url,
                 section=section,
                 review=review,
-                highlight=validated_highlight(body, item.get('highlight')),
             )
+            article.set_highlights(item)
             if article.title and article.summary and article.review:
                 articles.append(article)
             else:
@@ -1183,7 +1181,7 @@ def call_deepseek(
         for item in repairs if isinstance(repairs, list) else []:
             if isinstance(item, dict) and isinstance(item.get('url'), str) and item['url'] in missing:
                 article = missing[item['url']]
-                article.highlight = validated_highlight(article.summary, item.get('highlight'))
+                article.set_highlights(item)
     incomplete = [article.url for article in articles if not article.highlight]
     if incomplete:
         raise RuntimeError(f'LLM did not select a valid body highlight for: {incomplete}')
@@ -1639,11 +1637,8 @@ def render_html(
         ])
         for article in section_articles:
             escaped_url = html.escape(article.url, quote=True)
-            body_html = html.escape(article.summary)
-            if validated_highlight(article.summary, article.highlight):
-                before, phrase, after = article.summary.partition(article.highlight.strip())
-                body_html = (html.escape(before) + '<mark style="background-color:#FEF9C3;color:#111827;">'
-                             + html.escape(phrase) + '</mark>' + html.escape(after))
+            body_html = render_highlights(article.summary, article.highlights or article.highlight,
+                                          'background-color:#FEF9C3;color:#111827;')
             review = f'AI锐评：{html.escape(article.review)}'
             is_focus = section == '🔥 今日焦点'
             card_style = (

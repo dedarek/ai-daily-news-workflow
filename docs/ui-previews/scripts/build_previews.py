@@ -6,11 +6,15 @@ import json
 import math
 import re
 import shutil
+import sys
 from pathlib import Path
 from urllib.parse import urlparse
 from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO_ROOT / 'scripts'))
+from news_highlights import render_highlights
+
 SAMPLE_PATH = REPO_ROOT / 'skill' / 'samples' / '2026-06-21.html'
 OUT_DIR = REPO_ROOT / 'docs' / 'ui-previews'
 ASSET_DIR = OUT_DIR / 'assets'
@@ -153,10 +157,10 @@ def make_aligned_banners() -> None:
 
 
 def highlight_body(item: dict, style_str: str) -> str:
-    before, phrase, after = item['summary'].partition(item['highlight'])
-    if not phrase:
+    markup = render_highlights(item['summary'], item['highlights'], style_str)
+    if '<mark ' not in markup:
         raise ValueError(f'Highlight missing from preview body: {item["url"]}')
-    return html.escape(before) + f'<mark style="{style_str}">{html.escape(phrase)}</mark>' + html.escape(after)
+    return markup
 
 
 def parse_sample(path: Path) -> dict:
@@ -197,7 +201,7 @@ def parse_sample(path: Path) -> dict:
                     'url': url,
                     'domain': urlparse(url).netloc.replace('www.', ''),
                     'summary': entry.get('summary') or html.unescape(bm.group(1)).strip(),
-                    'highlight': entry['highlight'],
+                    'highlights': entry.get('highlights', entry.get('highlight')),
                     'review': html.unescape(rm.group(1)).strip() if rm else '',
                     'image': img_src,
                     'caption': img_cap,

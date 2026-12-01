@@ -33,13 +33,14 @@ Array of article objects:
   "title": "string",
   "summary": "string",
   "highlight": "verbatim substring of summary",
+  "highlights": ["verbatim substring of summary"],
   "url": "https://...",
   "section": "string",
   "review": "string"
 }
 ```
 
-New issues carry one model-selected `highlight` per article (2–28 characters). Render its first occurrence in `summary`. Older issues without the field render as plain text.
+`highlights` contains the model-selected excerpts in reading order. Each excerpt spans 2–28 characters. When there are multiple excerpts, their combined length is at most one quarter of the body. Render each excerpt's first occurrence. `highlight` carries the first excerpt for older clients. Older issues can have just `highlight` or plain text.
 
 ## `podcast-script-YYYY-MM-DD.json`
 
