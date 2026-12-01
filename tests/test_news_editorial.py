@@ -74,10 +74,10 @@ class EditorialTests(unittest.TestCase):
                 article.highlight = phrase
                 pipeline.render_html('2026-06-21', '2026-06-21', [article], output, '摘要')
                 markup = output.read_text(encoding='utf-8')
-                self.assertEqual(markup.count('<mark '), expected)
+                self.assertEqual(markup.count('<strong style="font-weight:700;color:#111827;">'), expected)
                 self.assertIn('&lt;模型&gt;', markup)
                 if expected:
-                    self.assertIn('>A&amp;B</mark>', markup)
+                    self.assertIn('>A&amp;B</strong>', markup)
         for invalid in [None, ['重点'], '字' * 29, '字']:
             self.assertEqual(pipeline.validated_highlights('字' * 50, invalid), [])
 
@@ -87,9 +87,9 @@ class EditorialTests(unittest.TestCase):
         article.set_highlights({'highlights': ['<样本>', 'A&B']})
         self.assertEqual(article.highlights, ['A&B', '<样本>'])
         self.assertEqual(article.highlight, 'A&B')
-        markup = pipeline.render_highlights(body, article.highlights, '')
-        self.assertEqual(markup.count('<mark '), 2)
-        self.assertIn('>A&amp;B</mark>，结论仅限于<mark style="">&lt;样本&gt;</mark>', markup)
+        markup = pipeline.render_highlights(body, article.highlights)
+        self.assertEqual(markup.count('<strong '), 2)
+        self.assertIn('>A&amp;B</strong>，结论仅限于<strong style="font-weight:700;color:#111827;">&lt;样本&gt;</strong>', markup)
         for phrases in [['结论仅限', '仅限于'], ['A&B', 'A&B'], ['A&B', '不是原文']]:
             self.assertEqual(pipeline.validated_highlights(body, phrases), [])
         self.assertEqual(pipeline.validated_highlights('甲乙，丙丁。', ['甲乙', '丙丁']), [])

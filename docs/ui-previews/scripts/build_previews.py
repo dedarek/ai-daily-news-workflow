@@ -13,15 +13,14 @@ from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / 'scripts'))
-from news_highlights import render_highlights
+from news_highlights import FONT_STACK, render_highlights
 
 SAMPLE_PATH = REPO_ROOT / 'skill' / 'samples' / '2026-06-21.html'
 OUT_DIR = REPO_ROOT / 'docs' / 'ui-previews'
 ASSET_DIR = OUT_DIR / 'assets'
 
-FONT_STACK = "-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei UI','Microsoft YaHei','Helvetica Neue',Arial,sans-serif"
 MONO_STACK = "'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
-NUM_STACK = "'Segoe UI','Helvetica Neue',Arial,sans-serif"
+NUM_STACK = "'Helvetica Neue',Arial,sans-serif"
 
 SUMMARY_BULLETS = [
     ('🔥 今日焦点', 'Midjourney 押注 60 秒全身超声扫描仪', '跳出文生图内卷，切入无辐射体检硬件与稀缺真实医疗数据入口。'),
@@ -156,9 +155,9 @@ def make_aligned_banners() -> None:
     img.save(ASSET_DIR / 'wide-kilocode.jpg', quality=90)
 
 
-def highlight_body(item: dict, style_str: str) -> str:
-    markup = render_highlights(item['summary'], item['highlights'], style_str)
-    if '<mark ' not in markup:
+def highlight_body(item: dict) -> str:
+    markup = render_highlights(item['summary'], item['highlights'])
+    if '<strong ' not in markup:
         raise ValueError(f'Highlight missing from preview body: {item["url"]}')
     return markup
 
@@ -213,9 +212,9 @@ def parse_sample(path: Path) -> dict:
 def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
     """方案 1（原汁原味还原 + 精修版 · 瑞士先锋网格志 Swiss Architectural Grid）：
     1. 完整恢复建筑级 2px 直角黑线网格、暖纸灰背景、AI SIGNAL INDEX + 朱红大数字撞色报头、/CODE 栏目横幅、左栏大数字+域名锚点轨、头条社论引语式锐评与深黑页脚；
-    2. 修复字体：用 Segoe UI / Helvetica Neue 几何无衬线替代变形的 Impact，中文字重控制在 700 避免伪粗体发虚，等宽字体仅排英文代码；
+    2. 中文和拉丁字符共用中文优先字体栈，等宽字体用于英文标签；
     3. 全局摘要 [00] OVERVIEW 保持无圆角硬黑线通栏舱位，内部做成 4 行瑞士网格结构化解码；
-    4. 左栏锁死 92px 垂直网格线纹丝不动，右栏有图时嵌直角硬黑框等宽配图 + FIG 图注，正文暖琥珀荧光签划重点。
+    4. 左栏锁死 92px 垂直网格线纹丝不动，右栏有图时嵌直角硬黑框等宽配图 + FIG 图注，正文以粗体标出重点。
     """
     active_secs = [s for s in data['sections'] if s['items']]
     total = sum(len(s['items']) for s in active_secs)
@@ -226,10 +225,10 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
         en_code, cn_short, color, _, _, _ = SWISS_PALETTE.get(s['title'], ('NEWS', '资讯', '#111827', '#F3F4F6', '#F1F5F9', '#CBD5E1'))
         b_right = 'border-right:1px solid #111827;' if i < len(top_secs) - 1 else ''
         stat_cells.append(
-            f'<td width="25%" style="padding:10px 12px;border-top:1px solid #111827;{b_right}background-color:#FFFFFF;">'
-            f'<div style="font-family:{MONO_STACK};font-size:10px;color:#6B7280;letter-spacing:0.8px;">{en_code}</div>'
-            f'<div style="margin-top:2px;font-size:16px;font-weight:800;color:{color};">'
-            f'{len(s["items"]):02d} <span style="font-family:{FONT_STACK};font-size:11px;font-weight:600;color:#111827;">{cn_short}</span></div>'
+            f'<td width="25%" style="padding:10px 12px;border-top:1px solid #111827;{b_right}background-color:#FFFFFF;font-family:{FONT_STACK};">'
+            f'<div style="font-size:11px;color:#6B7280;letter-spacing:0.8px;">{en_code}</div>'
+            f'<div style="margin-top:2px;font-size:16px;font-weight:700;color:{color};">'
+            f'{len(s["items"]):02d} <span style="font-family:{FONT_STACK};font-size:11px;font-weight:700;color:#111827;">{cn_short}</span></div>'
             f'</td>'
         )
 
@@ -240,19 +239,18 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
         # 注意内部闭合使用 </td>\n</tr> 避免触发流水线 insert_after_summary 对字面量 </td></tr> 的提前匹配
         bullet_rows.append(
             f'<tr>'
-            f'<td width="84" valign="top" style="padding:8px 10px;background-color:#F8FAFC;border-right:1px solid #E5E7EB;{b_bottom}white-space:nowrap;">'
-            f'<span style="font-family:{MONO_STACK};font-size:11px;font-weight:700;color:#6B7280;">0{idx + 1}</span>'
+            f'<td width="84" valign="top" style="padding:8px 10px;background-color:#F8FAFC;border-right:1px solid #E5E7EB;{b_bottom}white-space:nowrap;font-family:{FONT_STACK};">'
+            f'<span style="font-family:{FONT_STACK};font-size:11px;font-weight:700;color:#6B7280;">0{idx + 1}</span>'
             f'<span style="display:inline-block;width:6px;height:6px;background-color:{mod_color};vertical-align:middle;margin:0 5px 1px 6px;"></span>'
-            f'<span style="font-size:11.5px;font-weight:700;color:#111827;">{cn_mod}</span>'
+            f'<span style="font-size:11px;font-weight:700;color:#111827;">{cn_mod}</span>'
             f'</td>\n'
-            f'<td valign="top" style="padding:8px 14px;background-color:#FFFFFF;{b_bottom}font-size:13.5px;line-height:1.72;color:#4B5563;">'
+            f'<td valign="top" style="padding:8px 14px;background-color:#FFFFFF;{b_bottom}font-size:14px;line-height:1.72;color:#4B5563;font-family:{FONT_STACK};">'
             f'<strong style="color:#111827;font-weight:700;">{headline}</strong>'
             f'<span style="color:#9CA3AF;"> · </span>{desc}'
             f'</td>\n'
             f'</tr>'
         )
 
-    hl_style = 'background-color:#FEF9C3;color:#111827;'
     sec_html_parts = []
     num = 0
     fig_no = 0
@@ -269,10 +267,10 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
       <td width="118" style="padding:10px 16px;background-color:{accent};color:#FFFFFF;font-family:{MONO_STACK};font-size:11px;font-weight:700;letter-spacing:1.2px;">
         /{en_code}
       </td>
-      <td style="padding:10px 20px;">
-        <h2 style="margin:0;font-size:15.5px;font-weight:800;color:#111827;letter-spacing:0.3px;">{html.escape(sec["title"])}</h2>
+      <td style="padding:10px 20px;font-family:{FONT_STACK};">
+        <h2 style="margin:0;font-size:16px;font-weight:700;color:#111827;font-family:{FONT_STACK};">{html.escape(sec["title"])}</h2>
       </td>
-      <td align="right" style="padding:10px 20px;font-family:{MONO_STACK};font-size:11.5px;color:#6B7280;">
+      <td align="right" style="padding:10px 20px;font-family:{MONO_STACK};font-size:11px;color:#6B7280;">
         [{len(sec["items"]):02d}]
       </td>
     </tr>
@@ -283,7 +281,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
             num += 1
             u = html.escape(item['url'], quote=True)
             t = html.escape(item['title'])
-            b_rich = highlight_body(item, hl_style)
+            b_rich = highlight_body(item)
             r = html.escape(item['review'])
             d = html.escape(item['domain'])
             img_src = item.get('image') if with_images else None
@@ -295,13 +293,13 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
                 fig_no += 1
                 img_block = f'''
         <table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 14px;border:1px solid #111827;background-color:#F8FAFC;">
-          <tr><td>
+          <tr><td style="font-family:{FONT_STACK};">
             <a href="{u}" style="text-decoration:none;">
               <img src="{img_src}" alt="{cap}" width="502" style="display:block;width:100%;max-width:502px;height:auto;border:0;" />
             </a>
           </td></tr>
-          <tr><td style="padding:5px 10px;background-color:#F3F4F6;border-top:1px solid #111827;font-size:11px;color:#4B5563;">
-            <span style="font-family:{MONO_STACK};font-weight:700;color:#111827;">▲ FIG.{fig_no:02d} //</span> {cap}
+          <tr><td style="padding:5px 10px;background-color:#F3F4F6;border-top:1px solid #111827;font-size:11px;color:#4B5563;font-family:{FONT_STACK};">
+            <span style="font-family:{MONO_STACK};font-size:11px;font-weight:700;color:#111827;">▲ FIG.{fig_no:02d} //</span> {cap}
           </td></tr>
         </table>'''
 
@@ -311,27 +309,27 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
   <table width="100%" cellpadding="0" cellspacing="0">
     <tr>
       <td valign="top" width="92" style="width:92px;padding-right:18px;border-right:1px solid #E5E7EB;">
-        <table width="92" cellpadding="0" cellspacing="0" style="table-layout:fixed;width:92px;"><tr><td>
-          <div style="font-family:Impact,'Arial Black',sans-serif;font-size:38px;font-weight:900;line-height:1;color:#FF3B30;">01</div>
-          <div style="margin-top:8px;display:inline-block;padding:2px 6px;background-color:#111827;color:#FFFFFF;font-family:{MONO_STACK};font-size:10px;font-weight:700;letter-spacing:0.6px;">COVER</div>
-          <div style="margin-top:10px;font-family:{MONO_STACK};font-size:11px;color:#6B7280;word-break:break-all;line-height:1.4;">{d}</div>
+        <table width="92" cellpadding="0" cellspacing="0" style="table-layout:fixed;width:92px;"><tr><td style="font-family:{FONT_STACK};">
+          <div style="font-family:{NUM_STACK};font-size:38px;font-weight:700;line-height:1;color:#FF3B30;">01</div>
+          <div style="margin-top:8px;display:inline-block;padding:2px 6px;background-color:#111827;color:#FFFFFF;font-family:{MONO_STACK};font-size:11px;font-weight:700;letter-spacing:0.6px;">COVER</div>
+          <div style="margin-top:10px;font-family:{FONT_STACK};font-size:11px;color:#6B7280;word-break:break-all;line-height:1.4;">{d}</div>
         </td></tr></table>
       </td>
-      <td valign="top" style="padding-left:20px;">
-        <h3 style="margin:0 0 12px;font-size:20px;font-weight:800;line-height:1.42;letter-spacing:-0.2px;">
+      <td valign="top" style="padding-left:20px;font-family:{FONT_STACK};">
+        <h3 style="margin:0 0 12px;font-size:20px;font-weight:700;line-height:1.42;font-family:{FONT_STACK};">
           <a href="{u}" style="color:#111827;text-decoration:none;">{t}</a>
         </h3>
         {img_block}
-        <p data-role="news-body" style="margin:0 0 16px;font-size:14px;line-height:1.92;color:#374151;">{b_rich}</p>
+        <p data-role="news-body" style="margin:0 0 16px;font-size:14px;line-height:1.92;color:#374151;font-family:{FONT_STACK};">{b_rich}</p>
         <table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #111827;border-bottom:1px solid #111827;background-color:#FAFAFA;">
           <tr>
-            <td width="34" valign="top" style="padding:10px 0 10px 12px;font-family:Georgia,serif;font-size:28px;line-height:1;color:#FF3B30;font-weight:700;">“</td>
-            <td style="padding:10px 14px 10px 2px;">
-              <p style="margin:0;font-size:13px;line-height:1.78;color:#111827;font-weight:600;">AI锐评：{r}</p>
+            <td width="34" valign="top" style="padding:10px 0 10px 12px;font-family:{FONT_STACK};font-size:28px;line-height:1;color:#FF3B30;font-weight:700;">“</td>
+            <td style="padding:10px 14px 10px 2px;font-family:{FONT_STACK};">
+              <p style="margin:0;font-size:13px;line-height:1.78;color:#111827;font-weight:700;font-family:{FONT_STACK};">AI锐评：{r}</p>
             </td>
           </tr>
         </table>
-        <p style="margin:10px 0 0;font-family:{MONO_STACK};font-size:11px;color:#9CA3AF;">
+        <p style="margin:10px 0 0;font-family:{FONT_STACK};font-size:11px;color:#9CA3AF;">
           ↗ <a href="{u}" style="color:#0052FF;text-decoration:none;word-break:break-all;">{u}</a>
         </p>
       </td>
@@ -344,26 +342,26 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
   <table width="100%" cellpadding="0" cellspacing="0">
     <tr>
       <td valign="top" width="92" style="width:92px;padding-right:18px;border-right:1px solid #F1F5F9;">
-        <table width="92" cellpadding="0" cellspacing="0" style="table-layout:fixed;width:92px;"><tr><td>
-          <div style="font-family:{MONO_STACK};font-size:22px;font-weight:800;line-height:1.1;color:#111827;">{num:02d}</div>
+        <table width="92" cellpadding="0" cellspacing="0" style="table-layout:fixed;width:92px;"><tr><td style="font-family:{FONT_STACK};">
+          <div style="font-family:{NUM_STACK};font-size:20px;font-weight:700;line-height:1.1;color:#111827;">{num:02d}</div>
           <div style="margin-top:6px;width:20px;height:3px;background-color:{accent};font-size:0;line-height:0;">&nbsp;</div>
-          <div style="margin-top:8px;font-family:{MONO_STACK};font-size:10.5px;color:#6B7280;word-break:break-all;line-height:1.4;">{d}</div>
+          <div style="margin-top:8px;font-family:{FONT_STACK};font-size:11px;color:#6B7280;word-break:break-all;line-height:1.4;">{d}</div>
         </td></tr></table>
       </td>
-      <td valign="top" style="padding-left:20px;">
-        <h3 style="margin:0 0 9px;font-size:16.5px;font-weight:800;line-height:1.48;">
+      <td valign="top" style="padding-left:20px;font-family:{FONT_STACK};">
+        <h3 style="margin:0 0 9px;font-size:17px;font-weight:700;line-height:1.48;font-family:{FONT_STACK};">
           <a href="{u}" style="color:#111827;text-decoration:none;">{t}</a>
         </h3>
         {img_block}
-        <p data-role="news-body" style="margin:0 0 12px;font-size:13.8px;line-height:1.9;color:#4B5563;">{b_rich}</p>
+        <p data-role="news-body" style="margin:0 0 12px;font-size:14px;line-height:1.9;color:#4B5563;font-family:{FONT_STACK};">{b_rich}</p>
         <table width="100%" cellpadding="0" cellspacing="0" style="background-color:{soft_bg};border-left:3px solid {accent};">
-          <tr><td style="padding:8px 12px;">
-            <p style="margin:0;font-size:12.5px;line-height:1.75;color:#1F2937;">
-              <strong style="color:{accent};font-weight:700;">AI锐评 <span style="font-family:{MONO_STACK};">//</span></strong> {r}
+          <tr><td style="padding:8px 12px;font-family:{FONT_STACK};">
+            <p style="margin:0;font-size:13px;line-height:1.75;color:#1F2937;font-family:{FONT_STACK};">
+              <strong style="color:{accent};font-weight:700;">AI锐评 //</strong> {r}
             </p>
           </td></tr>
         </table>
-        <p style="margin:8px 0 0;font-family:{MONO_STACK};font-size:11px;color:#9CA3AF;">
+        <p style="margin:8px 0 0;font-family:{FONT_STACK};font-size:11px;color:#9CA3AF;">
           ↗ <a href="{u}" style="color:#6B7280;text-decoration:none;word-break:break-all;">{u}</a>
         </p>
       </td>
@@ -392,7 +390,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
   td[width="92"] div[style*="height:3px"] {{ display: none; }}
   td[width="130"] {{ width: 64px; padding: 8px !important; }}
   td[width="118"] {{ width: auto; padding: 8px !important; }}
-  p[data-role="news-body"] {{ font-size: 15px !important; line-height: 1.75 !important; }}
+  p[data-role="news-body"] {{ line-height: 1.75 !important; }}
 }}
 </style>
 </head>
@@ -408,21 +406,21 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
         <td style="padding:8px 20px;font-family:{MONO_STACK};font-size:11px;font-weight:700;letter-spacing:1px;color:#111827;">
           ISSUE // {data['issue_date']}
         </td>
-        <td align="right" style="padding:8px 20px;font-family:{MONO_STACK};font-size:11px;color:#111827;">
+        <td align="right" style="padding:8px 20px;font-family:{FONT_STACK};font-size:11px;color:#111827;">
           LENOVO TIC · INTELLIGENCE DISPATCH
         </td>
       </tr>
     </table>
     <table width="100%" cellpadding="0" cellspacing="0">
       <tr>
-        <td style="padding:26px 30px 22px;">
+        <td style="padding:26px 30px 22px;font-family:{FONT_STACK};">
           <div style="display:inline-block;background-color:#0052FF;color:#FFFFFF;font-family:{MONO_STACK};font-size:11px;font-weight:700;padding:3px 8px;letter-spacing:1px;margin-bottom:10px;">AI SIGNAL INDEX</div>
-          <h1 style="margin:0;font-size:32px;font-weight:900;letter-spacing:-0.8px;line-height:1.15;color:#111827;">每日 AI 热点新闻</h1>
-          <p style="margin:8px 0 0;font-size:13px;color:#4B5563;">{html.escape(data['display_date'])} &nbsp;/&nbsp; 全网高信噪比情报严选（共 {total} 条）</p>
+          <h1 style="margin:0;font-size:32px;font-weight:700;line-height:1.15;color:#111827;font-family:{FONT_STACK};">每日 AI 热点新闻</h1>
+          <p style="margin:8px 0 0;font-size:13px;color:#4B5563;font-family:{FONT_STACK};">{html.escape(data['display_date'])} &nbsp;/&nbsp; 全网高信噪比情报严选（共 {total} 条）</p>
         </td>
-        <td width="130" align="center" valign="middle" style="border-left:1px solid #111827;background-color:#FF3B30;color:#FFFFFF;padding:16px;">
-          <div style="font-family:Impact,'Arial Black',sans-serif;font-size:42px;line-height:1;font-weight:900;">{total}</div>
-          <div style="font-family:{MONO_STACK};font-size:10px;letter-spacing:1px;margin-top:4px;">SIGNALS TODAY</div>
+        <td width="130" align="center" valign="middle" style="border-left:1px solid #111827;background-color:#FF3B30;color:#FFFFFF;padding:16px;font-family:{FONT_STACK};">
+          <div style="font-family:{NUM_STACK};font-size:42px;line-height:1;font-weight:700;">{total}</div>
+          <div style="font-size:11px;letter-spacing:1px;margin-top:4px;">SIGNALS TODAY</div>
         </td>
       </tr>
     </table>
@@ -433,10 +431,10 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
   <tr><td style="padding:22px 36px 18px;padding-left:30px;padding-right:30px;background-color:#F8FAFC;border-top:2px solid #111827;">
     <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:10px;">
       <tr>
-        <td style="font-size:12px;font-weight:700;color:#111827;letter-spacing:0.4px;">
-          <span style="display:inline-block;background-color:#111827;color:#FFFFFF;font-family:{MONO_STACK};font-size:10.5px;padding:2px 6px;margin-right:7px;letter-spacing:0.8px;">[00] OVERVIEW</span>全局态势解码（30 秒速览）
+        <td style="font-size:12px;font-weight:700;color:#111827;font-family:{FONT_STACK};">
+          <span style="display:inline-block;background-color:#111827;color:#FFFFFF;font-family:{MONO_STACK};font-size:11px;padding:2px 6px;margin-right:7px;letter-spacing:0.8px;">[00] OVERVIEW</span>全局态势解码（30 秒速览）
         </td>
-        <td align="right" style="font-family:{MONO_STACK};font-size:10.5px;color:#6B7280;letter-spacing:0.6px;">
+        <td align="right" style="font-family:{FONT_STACK};font-size:11px;color:#6B7280;letter-spacing:0.6px;">
           0{len(SUMMARY_BULLETS)} KEY SIGNALS
         </td>
       </tr>
@@ -452,11 +450,11 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
   <tr><td style="padding:20px 30px;background-color:#F8FAFC;color:#4B5563;border-top:2px solid #111827;">
     <table width="100%" cellpadding="0" cellspacing="0">
       <tr>
-        <td style="font-size:12px;line-height:1.8;color:#4B5563;">
-          联系我们：<a href="mailto:yangyc13@lenovo.com" style="color:#0052FF;text-decoration:none;font-weight:600;">yangyc13@lenovo.com</a>
-          &nbsp;｜&nbsp; 技术创新中心：<a href="mailto:-TIC@lenovo.com" style="color:#0052FF;text-decoration:none;font-weight:600;">-TIC@lenovo.com</a>
+        <td style="font-size:12px;line-height:1.8;color:#4B5563;font-family:{FONT_STACK};">
+          联系我们：<a href="mailto:yangyc13@lenovo.com" style="color:#0052FF;text-decoration:none;font-weight:700;">yangyc13@lenovo.com</a>
+          &nbsp;｜&nbsp; 技术创新中心：<a href="mailto:-TIC@lenovo.com" style="color:#0052FF;text-decoration:none;font-weight:700;">-TIC@lenovo.com</a>
         </td>
-        <td align="right" style="font-family:{MONO_STACK};font-size:11px;color:#6B7280;">END OF DISPATCH ■</td>
+        <td align="right" style="font-family:{FONT_STACK};font-size:11px;color:#6B7280;">END OF DISPATCH ■</td>
       </tr>
     </table>
   </td></tr>
@@ -473,7 +471,7 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
     1. 统一清爽现代字体栈，正文两端对齐；
     2. 顶部保留备受欢迎的「今日赛道彩色光谱条」+ 结构化 4 点速览清单；
     3. 去掉任何左右参差缩进，全篇卡片、图片、段落 100% 严格对齐同一左右边界（624px 净宽）；
-    4. 正文关键突破采用暖黄马克笔柔和划重点，视觉重心清晰自然。
+    4. 正文关键突破用粗体标出，视觉重心清晰自然。
     """
     active_secs = [s for s in data['sections'] if s['items']]
     total = sum(len(s['items']) for s in active_secs)
@@ -497,16 +495,15 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
         bullet_rows.append(
             f'<table width="100%" cellpadding="0" cellspacing="0" style="{b_bottom}">'
             f'<tr>'
-            f'<td width="64" valign="top" style="padding-top:2px;">'
-            f'<span style="display:inline-block;background-color:{mod_bg};color:{mod_color};font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:4px;">{cn_mod}</span>'
+            f'<td width="64" valign="top" style="padding-top:2px;font-family:{FONT_STACK};">'
+            f'<span style="display:inline-block;background-color:{mod_bg};color:{mod_color};font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;">{cn_mod}</span>'
             f'</td>\n'
-            f'<td valign="top" style="padding-left:8px;font-size:13.8px;line-height:1.75;color:#334155;">'
+            f'<td valign="top" style="padding-left:8px;font-size:14px;line-height:1.75;color:#334155;font-family:{FONT_STACK};">'
             f'<strong style="color:#0F172A;font-weight:700;">{headline}：</strong>{desc}'
             f'</td>\n'
             f'</tr></table>'
         )
 
-    hl_style = 'background-color:#FEF9C3;color:#0F172A;padding:1px 5px;border-radius:2px;font-weight:600;'
     sec_blocks = []
     num = 0
     for sec in active_secs:
@@ -518,7 +515,7 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
             num += 1
             u = html.escape(item['url'], quote=True)
             t = html.escape(item['title'])
-            b_rich = highlight_body(item, hl_style)
+            b_rich = highlight_body(item)
             r = html.escape(item['review'])
             d = html.escape(item['domain'])
             img_src = item.get('image') if with_images else None
@@ -526,7 +523,7 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
 
             if is_focus:
                 hero_banner = f'''
-    <tr><td style="padding:0;background-color:#0F172A;">
+    <tr><td style="padding:0;background-color:#0F172A;font-family:{FONT_STACK};">
       <a href="{u}" style="text-decoration:none;">
         <img src="{img_src}" alt="{cap}" width="626" style="display:block;width:100%;max-width:626px;height:auto;border:0;" />
       </a>
@@ -536,28 +533,28 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
     <tr><td style="padding:9px 22px;background-color:#0F172A;color:#F8FAFC;">
       <table width="100%" cellpadding="0" cellspacing="0">
         <tr>
-          <td style="font-size:12px;font-weight:700;color:#FCA5A5;">🔥 NO.01 · 今日头号焦点</td>
-          <td align="right" style="font-size:12px;color:#94A3B8;">{d}</td>
+          <td style="font-size:12px;font-weight:700;color:#FCA5A5;font-family:{FONT_STACK};">🔥 NO.01 · 今日头号焦点</td>
+          <td align="right" style="font-size:12px;color:#94A3B8;font-family:{FONT_STACK};">{d}</td>
         </tr>
       </table>
     </td></tr>
     {hero_banner}
-    <tr><td style="padding:22px 24px;">
-      <h3 style="margin:0 0 12px;font-size:19.5px;font-weight:700;line-height:1.46;">
+    <tr><td style="padding:22px 24px;font-family:{FONT_STACK};">
+      <h3 style="margin:0 0 12px;font-size:20px;font-weight:700;line-height:1.46;font-family:{FONT_STACK};">
         <a href="{u}" style="color:#0F172A;text-decoration:none;">{t}</a>
       </h3>
-      <p data-role="news-body" style="margin:0 0 14px;font-size:14.5px;line-height:1.88;color:#334155;text-align:justify;">{b_rich}</p>
+      <p data-role="news-body" style="margin:0 0 14px;font-size:14px;line-height:1.88;color:#334155;text-align:justify;font-family:{FONT_STACK};">{b_rich}</p>
       <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#FEF2F2;border-left:3.5px solid #DC2626;border-radius:6px;">
-        <tr><td style="padding:10px 14px;">
-          <p style="margin:0;font-size:13px;line-height:1.78;color:#1E293B;text-align:justify;">
+        <tr><td style="padding:10px 14px;font-family:{FONT_STACK};">
+          <p style="margin:0;font-size:13px;line-height:1.78;color:#1E293B;text-align:justify;font-family:{FONT_STACK};">
             <strong style="color:#DC2626;font-weight:700;">AI 锐评：</strong>{r}
           </p>
         </td></tr>
       </table>
       <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;">
         <tr>
-          <td style="font-size:12px;color:#94A3B8;">🔗 <a href="{u}" style="color:#64748B;text-decoration:none;">{d}</a></td>
-          <td align="right" style="font-size:12px;"><a href="{u}" style="color:#2563EB;text-decoration:none;font-weight:600;">查看原文 →</a></td>
+          <td style="font-size:12px;color:#94A3B8;font-family:{FONT_STACK};">🔗 <a href="{u}" style="color:#64748B;text-decoration:none;">{d}</a></td>
+          <td align="right" style="font-size:12px;font-family:{FONT_STACK};"><a href="{u}" style="color:#2563EB;text-decoration:none;font-weight:700;">查看原文 →</a></td>
         </tr>
       </table>
     </td></tr>
@@ -565,7 +562,7 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
             else:
                 img_banner = f'''
       <table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 14px;border:1px solid #E2E8F0;border-radius:8px;overflow:hidden;">
-        <tr><td>
+        <tr><td style="font-family:{FONT_STACK};">
           <a href="{u}" style="text-decoration:none;">
             <img src="{img_src}" alt="{cap}" width="582" style="display:block;width:100%;max-width:582px;height:auto;border:0;" />
           </a>
@@ -577,45 +574,45 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
     <tr><td style="padding:20px 22px;">
       <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:8px;">
         <tr>
-          <td>
-            <span style="display:inline-block;background-color:{soft_bg};color:{accent};font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:5px;">NO.{num:02d} · {cn_short}</span>
+          <td style="font-family:{FONT_STACK};">
+            <span style="display:inline-block;background-color:{soft_bg};color:{accent};font-size:11px;font-weight:700;padding:2px 8px;border-radius:5px;">NO.{num:02d} · {cn_short}</span>
           </td>
-          <td align="right" style="font-size:12px;color:#94A3B8;">{d}</td>
+          <td align="right" style="font-size:12px;color:#94A3B8;font-family:{FONT_STACK};">{d}</td>
         </tr>
       </table>
-      <h3 style="margin:0 0 10px;font-size:16.5px;font-weight:700;line-height:1.5;">
+      <h3 style="margin:0 0 10px;font-size:17px;font-weight:700;line-height:1.5;font-family:{FONT_STACK};">
         <a href="{u}" style="color:#0F172A;text-decoration:none;">{t}</a>
       </h3>
       {img_banner}
-      <p data-role="news-body" style="margin:0 0 13px;font-size:14.5px;line-height:1.88;color:#334155;text-align:justify;">{b_rich}</p>
+      <p data-role="news-body" style="margin:0 0 13px;font-size:14px;line-height:1.88;color:#334155;text-align:justify;font-family:{FONT_STACK};">{b_rich}</p>
       <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F8FAFC;border-left:3.5px solid {accent};border-radius:6px;">
-        <tr><td style="padding:9px 14px;">
-          <p style="margin:0;font-size:13px;line-height:1.78;color:#334155;text-align:justify;">
+        <tr><td style="padding:9px 14px;font-family:{FONT_STACK};">
+          <p style="margin:0;font-size:13px;line-height:1.78;color:#334155;text-align:justify;font-family:{FONT_STACK};">
             <strong style="color:{accent};font-weight:700;">AI 锐评：</strong>{r}
           </p>
         </td></tr>
       </table>
       <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px;">
         <tr>
-          <td style="font-size:11.5px;color:#94A3B8;">来源：{d}</td>
-          <td align="right" style="font-size:12px;"><a href="{u}" style="color:{accent};text-decoration:none;font-weight:600;">阅读原文 →</a></td>
+          <td style="font-size:11px;color:#94A3B8;font-family:{FONT_STACK};">来源：{d}</td>
+          <td align="right" style="font-size:12px;font-family:{FONT_STACK};"><a href="{u}" style="color:{accent};text-decoration:none;font-weight:700;">阅读原文 →</a></td>
         </tr>
       </table>
     </td></tr>
   </table>''')
 
         sec_header = (
-            f'<div style="display:none;"><h2>{html.escape(sec["title"])}</h2></div>'
+            f'<div style="display:none;"><h2 style="font-family:{FONT_STACK};">{html.escape(sec["title"])}</h2></div>'
             if is_focus else
             f'''<table width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 14px;">
               <tr>
-                <td width="1%"><h2 style="margin:0;white-space:nowrap;font-size:15.5px;font-weight:700;color:#0F172A;background-color:#FFFFFF;border:1px solid #E2E8F0;padding:5px 14px;border-radius:999px;">{html.escape(sec["title"])}</h2></td>
+                <td width="1%" style="font-family:{FONT_STACK};"><h2 style="margin:0;white-space:nowrap;font-size:16px;font-weight:700;color:#0F172A;background-color:#FFFFFF;border:1px solid #E2E8F0;padding:5px 14px;border-radius:999px;font-family:{FONT_STACK};">{html.escape(sec["title"])}</h2></td>
                 <td style="padding-left:12px;"><div style="height:1px;background-color:#CBD5E1;font-size:0;line-height:0;">&nbsp;</div></td>
-                <td width="1%" style="padding-left:10px;white-space:nowrap;font-size:12px;color:#64748B;">{len(sec["items"])} 篇</td>
+                <td width="1%" style="padding-left:10px;white-space:nowrap;font-size:12px;color:#64748B;font-family:{FONT_STACK};">{len(sec["items"])} 篇</td>
               </tr>
             </table>'''
         )
-        sec_blocks.append(f'<tr><td style="padding:6px 36px 14px;">{sec_header}{"".join(cards)}</td></tr>')
+        sec_blocks.append(f'<tr><td style="padding:6px 36px 14px;font-family:{FONT_STACK};">{sec_header}{"".join(cards)}</td></tr>')
 
     return f'''<!DOCTYPE html>
 <html lang="zh-CN">
@@ -633,12 +630,12 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
   <tr><td style="padding:30px 36px 22px;background-color:#FFFFFF;border-bottom:1px solid #E2E8F0;">
     <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:10px;">
       <tr>
-        <td style="font-size:12px;font-weight:700;color:#4F46E5;letter-spacing:0.6px;">LENOVO TIC · AI DAILY PULSE</td>
-        <td align="right" style="font-size:12.5px;color:#64748B;">{html.escape(data['display_date'])}</td>
+        <td style="font-size:12px;font-weight:700;color:#4F46E5;letter-spacing:0.6px;font-family:{FONT_STACK};">LENOVO TIC · AI DAILY PULSE</td>
+        <td align="right" style="font-size:13px;color:#64748B;font-family:{FONT_STACK};">{html.escape(data['display_date'])}</td>
       </tr>
     </table>
-    <h1 style="margin:0 0 16px;font-size:26px;font-weight:700;color:#0F172A;letter-spacing:-0.3px;">
-      每日 AI 热点新闻 <span style="font-size:15px;font-weight:500;color:#64748B;margin-left:6px;">本期共 {total} 条精选</span>
+    <h1 style="margin:0 0 16px;font-size:26px;font-weight:700;color:#0F172A;font-family:{FONT_STACK};">
+      每日 AI 热点新闻 <span style="font-size:15px;font-weight:700;color:#64748B;margin-left:6px;">本期共 {total} 条精选</span>
     </h1>
     <table width="100%" cellpadding="0" cellspacing="0" style="border-radius:4px;overflow:hidden;margin-bottom:10px;">
       <tr>{''.join(spectrum_tds)}</tr>
@@ -649,8 +646,8 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
   <!-- 结构化 4 点核心看点（保留 padding:22px 36px 18px; 注入锚点） -->
   <tr><td style="padding:22px 36px 18px;">
     <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#FFFFFF;border:1px solid #E2E8F0;border-top:3px solid #4F46E5;border-radius:12px;">
-      <tr><td style="padding:18px 22px;">
-        <p style="margin:0 0 12px;font-size:13.5px;font-weight:700;color:#0F172A;">⚡ 今日核心看点（30 秒速览）</p>
+      <tr><td style="padding:18px 22px;font-family:{FONT_STACK};">
+        <p style="margin:0 0 12px;font-size:14px;font-weight:700;color:#0F172A;font-family:{FONT_STACK};">⚡ 今日核心看点（30 秒速览）</p>
         {''.join(bullet_rows)}
       </td></tr>
     </table>
@@ -659,10 +656,10 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
   {''.join(sec_blocks)}
 
   <!-- 页脚 -->
-  <tr><td style="padding:22px 36px;background-color:#FFFFFF;border-top:1px solid #E2E8F0;text-align:center;">
-    <p style="font-size:12px;color:#64748B;line-height:1.8;margin:0;">
-      联系我们：<a href="mailto:yangyc13@lenovo.com" style="color:#4F46E5;text-decoration:none;font-weight:600;">yangyc13@lenovo.com</a>
-      &nbsp;｜&nbsp; 技术创新中心：<a href="mailto:-TIC@lenovo.com" style="color:#4F46E5;text-decoration:none;font-weight:600;">-TIC@lenovo.com</a>
+  <tr><td style="padding:22px 36px;background-color:#FFFFFF;border-top:1px solid #E2E8F0;text-align:center;font-family:{FONT_STACK};">
+    <p style="font-size:12px;color:#64748B;line-height:1.8;margin:0;font-family:{FONT_STACK};">
+      联系我们：<a href="mailto:yangyc13@lenovo.com" style="color:#4F46E5;text-decoration:none;font-weight:700;">yangyc13@lenovo.com</a>
+      &nbsp;｜&nbsp; 技术创新中心：<a href="mailto:-TIC@lenovo.com" style="color:#4F46E5;text-decoration:none;font-weight:700;">-TIC@lenovo.com</a>
     </p>
   </td></tr>
 
@@ -719,8 +716,8 @@ def build_index() -> str:
   <div class="bar">
     <div style="font-weight:700;font-size:15px;">✨ AI 日报改版预览台（原版瑞士网格已恢复 + 真实配图 + 重点高亮）</div>
     <div class="tabs">
-      <button class="tab active" data-src="plan-1-swiss-grid-img.html" data-desc="方案 1【瑞士先锋网格志 · 带图版】：已完整还原建筑级黑线网格 + 朱红撞色报头 + 左栏大数字/域名锚点轨 + 社论引语锐评，融合结构化解码、暖黄划重点与硬黑框真实配图。">⭐ 方案 1（瑞士先锋网格 · 带图）</button>
-      <button class="tab" data-src="plan-2-signal-pulse-img.html" data-desc="方案 2【清爽光谱 · 带图版】：顶部赛道彩色光谱条 + 4 条结构化导读 + 正文暖黄划重点 + 等宽真实配图混排。">⭐ 方案 2（清爽光谱 · 带图）</button>
+      <button class="tab active" data-src="plan-1-swiss-grid-img.html" data-desc="方案 1【瑞士先锋网格志 · 带图版】：已完整还原建筑级黑线网格 + 朱红撞色报头 + 左栏大数字/域名锚点轨 + 社论引语锐评，融合结构化解码、粗体标注重点与硬黑框真实配图。">⭐ 方案 1（瑞士先锋网格 · 带图）</button>
+      <button class="tab" data-src="plan-2-signal-pulse-img.html" data-desc="方案 2【清爽光谱 · 带图版】：顶部赛道彩色光谱条 + 4 条结构化导读 + 正文粗体标注重点 + 等宽真实配图混排。">⭐ 方案 2（清爽光谱 · 带图）</button>
       <button class="tab" data-src="plan-1-swiss-grid.html" data-desc="方案 1【瑞士先锋网格志 · 纯文版】：无配图时的瑞士网格排版对照。">方案 1（纯文版）</button>
       <button class="tab" data-src="plan-2-signal-pulse.html" data-desc="方案 2【清爽光谱 · 纯文版】：无配图时的严整排版对照。">方案 2（纯文版）</button>
       <button class="tab" data-src="baseline-current.html" data-desc="当前线上模板（v4）：原版对比参考。">原版对比</button>
@@ -732,7 +729,7 @@ def build_index() -> str:
     </div>
   </div>
   <div class="desc-bar">
-    <span id="descText"><strong>本版改进：</strong>方案 1【瑞士先锋网格志 · 带图版】：已完整还原建筑级黑线网格 + 朱红撞色报头 + 左栏大数字/域名锚点轨 + 社论引语锐评，融合结构化解码、暖黄划重点与硬黑框真实配图。</span>
+    <span id="descText"><strong>本版改进：</strong>方案 1【瑞士先锋网格志 · 带图版】：已完整还原建筑级黑线网格 + 朱红撞色报头 + 左栏大数字/域名锚点轨 + 社论引语锐评，融合结构化解码、粗体标注重点与硬黑框真实配图。</span>
     <span>纯 Table 邮件安全 · Outlook 直发兼容</span>
   </div>
   <div class="stage">
