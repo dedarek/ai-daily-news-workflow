@@ -96,6 +96,14 @@ Edit text between markers. Keep placeholder names unchanged.
 {article_json}
 <!-- prompt:article_annotation_user:end -->
 
+<!-- prompt:article_annotation_choice_user:start -->
+为这篇定稿写 1–2 句有事实依据的锐评，并从给出的原文片段中选择最值得读者记住的一项。返回 {"choice":候选编号,"review":"锐评"}。choice 填整数。
+候选片段：
+{choices_json}
+定稿：
+{article_json}
+<!-- prompt:article_annotation_choice_user:end -->
+
 ## Digest Summary User Prompt
 
 <!-- prompt:section_brief_user:start -->

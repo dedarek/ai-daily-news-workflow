@@ -107,8 +107,12 @@ class LlmProviderTests(unittest.TestCase):
                         return {'body': None}, {}, 'lenovo:test-model'
                     return {'title': item['title'], 'body': item['source_summary']}, {}, 'lenovo:test-model'
                 phrase = '降级编辑输入'
-                if item['url'] == candidates[-1].url and calls.count(call) == 1:
-                    phrase = '并非来自正文'
+                if item['url'] == candidates[-1].url:
+                    if calls.count(call) == 1:
+                        phrase = '并非来自正文'
+                    else:
+                        self.assertIn('候选片段：', kwargs['user_prompt'])
+                        return {'choice': 1, 'review': '本篇锐评'}, {}, 'lenovo:test-model'
                 return {'highlights': [phrase], 'review': '本篇锐评'}, {}, 'lenovo:test-model'
             if task_name.startswith('issue_merge_'):
                 return {'groups': []}, {}, 'lenovo:test-model'
@@ -144,7 +148,8 @@ class LlmProviderTests(unittest.TestCase):
         self.assertEqual(summary['digest_summary'], '今日新闻摘要')
         self.assertEqual([item['section'] for item in summary['brief']], ['🔥 今日焦点', '💼 行业动态'])
         self.assertTrue(all(article.title for article in articles))
-        self.assertTrue(all(article.highlight == '降级编辑输入' for article in articles))
+        self.assertTrue(all(article.highlight == '降级编辑输入' for article in articles[:-1]))
+        self.assertEqual(articles[-1].highlight, candidates[-1].summary.rstrip('。'))
 
     def test_provider_chain_is_lenovo_only(self) -> None:
         providers = pipeline.llm_provider_chain(

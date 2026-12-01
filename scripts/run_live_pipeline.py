@@ -1244,6 +1244,7 @@ def generate_editorial_articles(selected: list[tuple[Article, str]], endpoint: s
     def request_stage(stage: str, payload: dict, text_fields: tuple[str, ...]) -> dict:
         prompt = render_prompt_from_file(NEWS_PROMPTS_FILE, f'{stage}_user',
                                          article_json=json.dumps(payload, ensure_ascii=False))
+        choices = []
         for attempt in (1, 2):
             result, usage, model = request_deepseek_json(
                 endpoint=endpoint, models=models, api_key=api_key, system_prompt=system_prompt,
@@ -1254,9 +1255,21 @@ def generate_editorial_articles(selected: list[tuple[Article, str]], endpoint: s
             fields = {key: clean_text(result[key]) for key in text_fields if isinstance(result.get(key), str)}
             missing = [key for key in text_fields if not fields.get(key)]
             if stage == 'article_annotation':
-                fields['highlights'] = validated_highlights(payload['body'], result.get('highlights'))
+                choice = result.get('choice')
+                excerpts = result.get('highlights')
+                if type(choice) is int and 1 <= choice <= len(choices):
+                    excerpts = [choices[choice - 1]]
+                fields['highlights'] = validated_highlights(payload['body'], excerpts)
                 if not fields['highlights']:
                     missing.append('highlights（必须逐字摘自正文）')
+                    if attempt == 1:
+                        clauses = (part.strip() for part in re.split(r'[，。！？；：、,;!?\n]', payload['body']))
+                        choices = list(dict.fromkeys(part for part in clauses if 2 <= len(part) <= 28))
+                        if choices:
+                            prompt = render_prompt_from_file(NEWS_PROMPTS_FILE, 'article_annotation_choice_user',
+                                article_json=json.dumps(payload, ensure_ascii=False),
+                                choices_json=json.dumps(dict(enumerate(choices, 1)), ensure_ascii=False))
+                            continue
             if not missing:
                 return fields
             prompt += '\n请重新输出本篇 JSON，以下字段无效：' + '、'.join(missing)
