@@ -243,8 +243,8 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
             f'<span style="font-size:12px;color:#111827;">{section_name}</span>'
             f'</td>\n'
             f'<td class="summary-copy" valign="top" style="padding:6px 0 6px 20px;background-color:#FFFFFF;{b_bottom}font-size:14px;line-height:1.55;color:#4B5563;font-family:{FONT_STACK};">'
-            f'<strong style="color:#111827;font-weight:700;">{html.escape(headline)}</strong><br>'
-            f'{html.escape(desc)}'
+            f'<strong style="color:#111827;font-weight:700;">{html.escape(headline)}</strong>'
+            f'<span style="color:#6B7280;"> · </span>{html.escape(desc)}'
             f'</td>\n'
             f'</tr>'
         )
