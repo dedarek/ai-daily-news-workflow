@@ -2,12 +2,69 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import run_live_pipeline as pipeline
+from news_sources.base import SourceArticle, SourceResult
+from news_sources.collector import merge_round_robin
 
 
 class EditorialTests(unittest.TestCase):
+    def test_review_precedes_writing_and_highlights_follow_the_source_url(self):
+        candidates = [pipeline.Article(f'标题{index}', f'事实{index}', f'https://example.org/{index}', section)
+                      for index, section in enumerate(pipeline.SECTION_ORDER[:3])]
+        primary, independent, duplicate = candidates
+
+        def respond(**args):
+            task = args['task_name']
+            if task.startswith('selection_'):
+                result = {'selection': [{'url': item.url, 'section': item.section} for item in candidates]}
+            elif task == 'issue_merge_1':
+                result = {'groups': [[1, 3]]}
+            elif task.startswith('editorial_batch_'):
+                self.assertIn(duplicate.summary, args['user_prompt'])
+                self.assertNotIn(duplicate.url, args['user_prompt'])
+                result = {'articles': [
+                    {'url': item.url, 'title': item.title, 'body': item.summary * 30, 'highlight': item.summary}
+                    for item in (independent, primary)
+                ]}
+            else:
+                self.fail(f'unexpected LLM request {task}')
+            return result, {}, 'test'
+
+        with (patch.object(pipeline, 'load_recent_titles_for_selection', return_value={}),
+              patch.object(pipeline, 'request_deepseek_json', side_effect=respond),
+              patch.object(pipeline, 'enrich_articles_with_source_text', side_effect=lambda articles: articles),
+              patch.object(pipeline, 'generate_digest_summary', return_value=('摘要', {}, 'test')) as digest,
+              patch.object(pipeline, 'generate_podcast_dialogue', return_value=([], {})) as podcast):
+            articles, _, _, _ = pipeline.call_deepseek(candidates, 'test', '2026-06-21')
+        self.assertEqual([(item.url, item.highlight) for item in articles],
+                         [(item.url, item.summary) for item in (primary, independent)])
+        self.assertEqual(digest.call_args.kwargs['articles'], articles)
+        self.assertEqual(podcast.call_args.args[0], articles)
+
+    def test_source_variants_combine_facts_even_at_candidate_limit(self):
+        candidates = [SourceArticle('标题一', '事实一', 'https://example.org/repo'),
+                      SourceArticle('标题二', '事实二', 'https://example.org/repo/?utm_source=x#docs')]
+        source = SourceResult('id', 'name', 'rss', 'https://example.org', 'ok', articles=candidates)
+        merged = merge_round_robin([source], maximum_candidates=1)
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0].summary.splitlines(), ['事实一', '事实二'])
+
+    def test_merge_retains_primary_source_earliest_slot_and_independent_event(self):
+        selected = [(pipeline.Article(f'标题{index}', f'事实{index}', f'https://example.org/{index}', section), section)
+                    for index, section in enumerate(pipeline.SECTION_ORDER[:3])]
+        merged = pipeline.merge_issue_groups(selected, [[3, 1]])
+        self.assertEqual(len(merged), 2)
+        self.assertEqual(merged[0][0].url, selected[2][0].url)
+        self.assertEqual(merged[0][0].summary.splitlines(), ['事实2', '事实0'])
+        self.assertEqual(merged[0][1], selected[0][1])
+        self.assertEqual(merged[1], selected[1])
+        for groups in [None, [[True, 2]], [[1, 4]], [[1, 1]], [[1, 2], [1, 3]]]:
+            with self.assertRaises(ValueError):
+                pipeline.merge_issue_groups(selected, groups)
+
     def test_only_one_verbatim_phrase_is_rendered_and_escaped(self):
         body = '比较 A&B 与 <模型>，A&B 更快。'
         article = pipeline.Article('标题', body, 'https://example.org/a', pipeline.SECTION_ORDER[0])

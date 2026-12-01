@@ -14,7 +14,7 @@ import subprocess
 import time
 import uuid
 import zipfile
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import date, datetime, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
@@ -29,6 +29,7 @@ from news_dedup import (
     recent_sent_articles,
 )
 from news_sources import collect_news_sources
+from news_sources.base import canonical_url
 from prompt_loader import prompt_template as prompt_template_from_file
 from prompt_loader import render_prompt as render_prompt_from_file
 
@@ -255,9 +256,14 @@ def parse_and_validate_selection(
             continue
         url = str(item.get('url', '')).strip()
         section = normalize_section_label(item.get('section'))
-        if url in candidate_map and url not in seen_urls and section in SECTION_ORDER:
+        if url not in candidate_map or section not in SECTION_ORDER:
+            continue
+        canonical = canonical_url(url)
+        if canonical not in seen_urls:
             selected.append((candidate_map[url], section))
-            seen_urls.add(url)
+            seen_urls.add(canonical)
+            if len(selected) == 12:
+                break
 
     issues: list[str] = []
     if not selected:
@@ -286,14 +292,11 @@ def parse_and_validate_selection(
 
 def fallback_selection(candidates: list[Article]) -> list[tuple[Article, str]]:
     """Keep the pipeline useful when the model returns an empty valid JSON object."""
-    selected: list[tuple[Article, str]] = []
-    for index, article in enumerate(candidates[:12]):
-        section = normalize_section_label(article.section)
-        if index == 0:
-            section = '🔥 今日焦点'
-        elif section == '🔥 今日焦点':
-            section = '💼 行业动态'
-        selected.append((article, section))
+    selection = []
+    for item in candidates:
+        section = normalize_section_label(item.section)
+        selection.append({'url': item.url, 'section': section if section in SECTION_ORDER else '💼 行业动态'})
+    selected, _ = parse_and_validate_selection({'selection': selection}, {item.url: item for item in candidates})
     return selected
 
 
@@ -899,6 +902,25 @@ def validated_highlight(body: str, value: object) -> str:
     return ''
 
 
+def merge_issue_groups(selected: list[tuple[Article, str]], groups: object) -> list[tuple[Article, str]]:
+    if not isinstance(groups, list):
+        raise ValueError('groups must be a list')
+    merged = dict(enumerate(selected, start=1))
+    seen: set[int] = set()
+    for group in groups:
+        if (not isinstance(group, list) or len(group) < 2
+                or any(type(index) is not int or index not in merged for index in group)
+                or len(set(group)) != len(group) or seen.intersection(group)):
+            raise ValueError(f'invalid or overlapping issue merge group: {group!r}')
+        seen.update(group)
+        primary = merged[group[0]][0]
+        position = min(group)
+        section = merged[position][1]
+        summaries = dict.fromkeys(merged.pop(index)[0].summary for index in group)
+        merged[position] = (replace(primary, summary='\n'.join(summaries)), section)
+    return [merged[index] for index in sorted(merged)]
+
+
 def call_deepseek(
     candidate_articles: list[Article],
     api_key: str,
@@ -1055,6 +1077,27 @@ def call_deepseek(
             f'Cross-day dedupe review failed after {len(provider_plan)} Lenovo selection attempts'
         )
 
+    merge_reviews = []
+    if len(selected) > 1:
+        merge_prompt = render_prompt_from_file(NEWS_PROMPTS_FILE, 'issue_merge_user', selection_json=json.dumps([
+            {'id': index, 'title': item.title, 'summary': item.summary, 'url': item.url, 'section': section}
+            for index, (item, section) in enumerate(selected, start=1)
+        ], ensure_ascii=False))
+        for attempt in range(1, 3):
+            result, usage, model = request_deepseek_json(
+                endpoint=endpoint, models=models, api_key=api_key, system_prompt=system_prompt,
+                user_prompt=merge_prompt, task_name=f'issue_merge_{attempt}',
+            )
+            groups = result.get('groups')
+            merge_reviews.append({'model': model, 'usage': usage, 'groups': groups})
+            try:
+                selected = merge_issue_groups(selected, groups)
+                break
+            except ValueError as error:
+                if attempt == 2:
+                    raise RuntimeError('Invalid same-issue dedupe review') from error
+                merge_prompt += f'\n上一份分组无效：{error}。请使用输入中的编号重新分组。'
+
     selected_sections = [section for _, section in selected]
     selected_sources = enrich_articles_with_source_text([source for source, _ in selected])
     selected = list(zip(selected_sources, selected_sections))
@@ -1160,6 +1203,7 @@ def call_deepseek(
         'endpoint': endpoint,
         'calls': (
             len(selection_calls)
+            + len(merge_reviews)
             + sum(1 for item in dedupe_reviews if item.get('model'))
             + 1
             + len(editorial_calls)
@@ -1174,6 +1218,7 @@ def call_deepseek(
                 'degraded': len(selected) < 12,
             },
             'selection_attempts': selection_calls,
+            'issue_merge_reviews': merge_reviews,
             'cross_day_dedupe': {
                 'window_days': 7,
                 'recent_sent_count': len(flatten_recent_sent(recent_sent)),

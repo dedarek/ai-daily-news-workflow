@@ -4,6 +4,7 @@ import json
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import replace
 from datetime import datetime, timezone
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -47,23 +48,26 @@ def merge_round_robin(
 ) -> list[SourceArticle]:
     queues = [list(result.articles) for result in results if result.status == "ok"]
     merged: list[SourceArticle] = []
-    seen_urls: set[str] = set()
+    url_positions: dict[str, int] = {}
     seen_titles: list[str] = []
-    while queues and len(merged) < maximum_candidates:
+    while queues:
         next_queues: list[list[SourceArticle]] = []
         for queue in queues:
             if not queue:
                 continue
             candidate = queue.pop(0)
             canonical = canonical_url(candidate.url)
-            if canonical not in seen_urls and not duplicate_title(candidate.title, seen_titles):
+            if canonical in url_positions:
+                position = url_positions[canonical]
+                original = merged[position]
+                if candidate.summary and candidate.summary not in original.summary:
+                    merged[position] = replace(original, summary=f'{original.summary}\n{candidate.summary}')
+            elif len(merged) < maximum_candidates and not duplicate_title(candidate.title, seen_titles):
+                url_positions[canonical] = len(merged)
                 merged.append(candidate)
-                seen_urls.add(canonical)
                 seen_titles.append(normalized_title(candidate.title))
             if queue:
                 next_queues.append(queue)
-            if len(merged) >= maximum_candidates:
-                break
         queues = next_queues
     return merged
 

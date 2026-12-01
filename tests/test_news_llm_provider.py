@@ -99,6 +99,8 @@ class LlmProviderTests(unittest.TestCase):
                 # Force the deterministic source fallback, including the final
                 # one-item batch produced by nine selected articles.
                 return {'articles': []}, {}, 'lenovo:test-model'
+            if task_name.startswith('issue_merge_'):
+                return {'groups': []}, {}, 'lenovo:test-model'
             if task_name == 'digest_summary':
                 return {'summary': '今日新闻摘要'}, {}, 'lenovo:test-model'
             if task_name.startswith('highlight_repair_'):

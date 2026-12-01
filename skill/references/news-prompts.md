@@ -14,7 +14,7 @@ Edit text between markers. Keep placeholder names unchanged.
 ## Selection User Prompt
 
 <!-- prompt:selection_user:start -->
-从以下候选中选择最多12条最值得进入AI日报的新闻，按事件去重并分类；候选不足时全部选择，不要虚构或重复补齐。
+从以下候选中选择最多12条最值得进入AI日报的独立事件并分类；同一期跨栏目只收录一次。同一原文或同一发布的不同角度优先保留事实最完整的候选，去重后可以少于12条，不要重复补齐。
 只输出JSON：{"selection":[{"url":"候选中的原始URL","section":"栏目"}]}
 
 规则：
@@ -34,6 +34,12 @@ Edit text between markers. Keep placeholder names unchanged.
 候选：
 {candidates_json}
 <!-- prompt:selection_user:end -->
+
+<!-- prompt:issue_merge_user:start -->
+复核本期全部入选稿件，跨栏目比较。主体、动作和对象相同的同一发布、论文或事件应该合为一稿，即使标题、URL、语言、报道角度不同。同一媒体、公司、项目或主题的不同事件应分别保留；不同版本发布、独立实验结果或交易新进展均可独立成稿。
+只输出 {"groups":[[2,5]]} 形式的 JSON，每组为需合并的稿件编号，组内第一项选原始来源或事实最完整者，其余稿件补充细节。各组至少两个编号，不能交叉；独立稿件不列出。无重复返回 {"groups":[]}。
+{selection_json}
+<!-- prompt:issue_merge_user:end -->
 
 ## Cross-day Dedupe Review System Prompt
 

@@ -165,6 +165,14 @@ def validate_path(path: Path, *, label: str) -> tuple[list[str], list[str]]:
             failures.append(f'{label}: FORBIDDEN_PHRASE {phrase} count={count}')
 
     unique_links, root_links = gather_links(text)
+    article_urls: set[str] = set()
+    for heading in re.findall(r'<h3\b[^>]*>(.*?)</h3>', text, flags=re.I | re.S):
+        links, _ = gather_links(heading)
+        for url in links:
+            url = html_lib.unescape(url)
+            if url in article_urls:
+                failures.append(f'{label}: DUPLICATE_ARTICLE_URL {url}')
+            article_urls.add(url)
     body_blocks = count_body_blocks(text)
     facts.append(f'{label}: unique_links={len(unique_links)}')
     facts.append(f'{label}: root_links={len(root_links)}')

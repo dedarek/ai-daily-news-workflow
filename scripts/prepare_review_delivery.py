@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 from prompt_loader import prompt_template, render_prompt
+from news_sources.base import canonical_url
 from run_live_pipeline import DEFAULT_LLM_BASE_URL, DEFAULT_LLM_MODELS, llm_api_key, request_deepseek_json
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -125,7 +126,7 @@ def main() -> int:
         deterministic_issues.append(
             f'tts_mode={tts_mode} is not one of {sorted(allowed_tts_modes)}'
         )
-    urls = [item.get('url') for item in articles]
+    urls = [canonical_url(item.get('url') or '') for item in articles]
     if not articles:
         deterministic_issues.append('article_count=0')
     if len(set(urls)) != len(urls):
