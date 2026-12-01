@@ -24,14 +24,7 @@ ASSET_DIR = OUT_DIR / 'assets'
 MONO_STACK = "'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
 NUM_STACK = "'Helvetica Neue',Arial,sans-serif"
 
-WORKDAY_NOTES = (
-    '用老问题考考新模型',
-    '把脑洞写成 Demo',
-    '试玩一个收藏已久的项目',
-    '把重复活交给脚本',
-    '拆开喜欢的小工具看看',
-    '和同事交换一个快捷键',
-)
+WORKDAY_NOTES = ('写代码', '尝试新工具', '处理报错', '读源码', '测模型', '写脚本')
 WEEKEND_NOTES = ('出门走走', '逛公园', '约朋友吃饭', '睡个懒觉', '去看场电影')
 
 SUMMARY_BULLETS = [
