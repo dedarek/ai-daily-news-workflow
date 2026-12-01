@@ -156,7 +156,7 @@ def make_aligned_banners() -> None:
 
 
 def highlight_body(item: dict) -> str:
-    markup = render_highlights(item['summary'], item['highlights'], item.get('highlight', ''))
+    markup = render_highlights(item['summary'], item['highlights'])
     if 'data-role="news-highlight"' not in markup:
         raise ValueError(f'Highlight missing from preview body: {item["url"]}')
     return markup

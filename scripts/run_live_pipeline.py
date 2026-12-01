@@ -1740,7 +1740,7 @@ def render_html(
         ])
         for article in section_articles:
             escaped_url = html.escape(article.url, quote=True)
-            body_html = render_highlights(article.summary, article.highlights or article.highlight, article.highlight)
+            body_html = render_highlights(article.summary, article.highlights or article.highlight)
             review = f'AI锐评：{html.escape(article.review)}'
             is_focus = section == '🔥 今日焦点'
             card_style = (
