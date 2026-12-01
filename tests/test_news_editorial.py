@@ -97,6 +97,7 @@ class EditorialTests(unittest.TestCase):
         candidates = [pipeline.Article(f'标题{index}', f'事实{index}', f'https://example.org/{index}', section)
                       for index, section in enumerate(pipeline.SECTION_ORDER[:3])]
         primary, independent, duplicate = candidates
+        editing = []
 
         def respond(**args):
             task = args['task_name']
@@ -104,13 +105,18 @@ class EditorialTests(unittest.TestCase):
                 result = {'selection': [{'url': item.url, 'section': item.section} for item in candidates]}
             elif task == 'issue_merge_1':
                 result = {'groups': [[1, 3]]}
-            elif task.startswith('editorial_batch_'):
-                self.assertIn(duplicate.summary, args['user_prompt'])
-                self.assertNotIn(duplicate.url, args['user_prompt'])
-                result = {'articles': [
-                    {'url': item.url, 'title': item.title, 'body': item.summary * 30, 'highlight': item.summary}
-                    for item in (independent, primary)
-                ]}
+            elif task == 'article_draft':
+                source = json.loads(args['user_prompt'].split('输入：\n')[1])
+                item = next(item for item in (primary, independent) if item.url == source['url'])
+                self.assertEqual(duplicate.summary in source['source_summary'], item == primary)
+                editing.append((task, item.url))
+                result = {'title': '定稿' + item.title, 'body': item.summary * 30}
+            elif task == 'article_annotation':
+                draft = json.loads(args['user_prompt'].split('定稿：\n')[1])
+                item = next(item for item in (primary, independent) if item.url == draft['url'])
+                self.assertEqual(draft, {'url': item.url, 'title': '定稿' + item.title, 'body': item.summary * 30})
+                editing.append((task, item.url))
+                result = {'highlights': [item.summary], 'review': '定稿锐评', 'body': '不应覆盖定稿'}
             else:
                 self.fail(f'unexpected LLM request {task}')
             return result, {}, 'test'
@@ -123,6 +129,9 @@ class EditorialTests(unittest.TestCase):
             articles, _, _, _ = pipeline.call_deepseek(candidates, 'test', '2026-06-21')
         self.assertEqual([(item.url, item.highlight) for item in articles],
                          [(item.url, item.summary) for item in (primary, independent)])
+        self.assertEqual(editing, [(stage, item.url) for item in (primary, independent)
+                                   for stage in ('article_draft', 'article_annotation')])
+        self.assertEqual([item.summary for item in articles], [item.summary * 30 for item in (primary, independent)])
         self.assertEqual(digest.call_args.kwargs['articles'], articles)
         self.assertEqual(podcast.call_args.args[0], articles)
 

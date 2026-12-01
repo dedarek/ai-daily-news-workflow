@@ -71,7 +71,7 @@ class LlmProviderTests(unittest.TestCase):
         self.assertEqual(issues, [])
         self.assertEqual(selected[0][1], '🔥 今日焦点')
 
-    def test_call_deepseek_keeps_nine_articles_and_handles_partial_batch(self) -> None:
+    def test_call_deepseek_retries_only_the_failed_article_stage(self) -> None:
         candidates = [
             pipeline.Article(
                 title=f'news-{index}',
@@ -81,6 +81,8 @@ class LlmProviderTests(unittest.TestCase):
             )
             for index in range(9)
         ]
+
+        calls = []
 
         def fake_request(**kwargs):
             task_name = kwargs['task_name']
@@ -95,10 +97,19 @@ class LlmProviderTests(unittest.TestCase):
                     {},
                     'lenovo:test-model',
                 )
-            if task_name.startswith('editorial_batch_'):
-                # Force the deterministic source fallback, including the final
-                # one-item batch produced by nine selected articles.
-                return {'articles': []}, {}, 'lenovo:test-model'
+            if task_name in ('article_draft', 'article_annotation'):
+                marker = '输入：\n' if task_name == 'article_draft' else '定稿：\n'
+                item, _ = json.JSONDecoder().raw_decode(kwargs['user_prompt'].split(marker)[1])
+                call = (task_name, item['url'])
+                calls.append(call)
+                if task_name == 'article_draft':
+                    if item['url'] == candidates[0].url and calls.count(call) == 1:
+                        return {'body': None}, {}, 'lenovo:test-model'
+                    return {'title': item['title'], 'body': item['source_summary']}, {}, 'lenovo:test-model'
+                phrase = '降级编辑输入'
+                if item['url'] == candidates[-1].url and calls.count(call) == 1:
+                    phrase = '并非来自正文'
+                return {'highlights': [phrase], 'review': '本篇锐评'}, {}, 'lenovo:test-model'
             if task_name.startswith('issue_merge_'):
                 return {'groups': []}, {}, 'lenovo:test-model'
             if task_name == 'section_brief':
@@ -106,9 +117,6 @@ class LlmProviderTests(unittest.TestCase):
                 return {'brief': [{'article_id': stories[0]['article_id'], 'headline': '标题', 'detail': '补充事实'}]}, {}, 'lenovo:test-model'
             if task_name == 'digest_summary':
                 return {'summary': '今日新闻摘要'}, {}, 'lenovo:test-model'
-            if task_name.startswith('highlight_repair_'):
-                return {'highlights': [{'url': item.url, 'highlight': '降级编辑输入'}
-                                       for item in candidates]}, {}, 'lenovo:test-model'
             raise AssertionError(f'unexpected task: {task_name}')
 
         with (
@@ -129,6 +137,9 @@ class LlmProviderTests(unittest.TestCase):
             )
 
         self.assertEqual(len(articles), 9)
+        self.assertEqual(len(calls), 20)
+        self.assertEqual(calls.count(('article_draft', candidates[0].url)), 2)
+        self.assertEqual(calls.count(('article_annotation', candidates[-1].url)), 2)
         self.assertEqual(len(dialogue), 1)
         self.assertEqual(summary['digest_summary'], '今日新闻摘要')
         self.assertEqual([item['section'] for item in summary['brief']], ['🔥 今日焦点', '💼 行业动态'])

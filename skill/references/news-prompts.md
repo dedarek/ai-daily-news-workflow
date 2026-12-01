@@ -69,39 +69,32 @@ Edit text between markers. Keep placeholder names unchanged.
 {recent_sent_json}
 <!-- prompt:cross_day_dedupe_user:end -->
 
-## Editorial Batch User Prompt
+## Article Draft User Prompt
 
-<!-- prompt:editorial_batch_user:start -->
-编辑以下新闻。只输出JSON：
-{"articles":[{"url":"输入的原始URL","title":"...","body":"...","highlights":["正文中的连续原文"],"review":"..."}]}
+<!-- prompt:article_draft_user:start -->
+为这一条新闻撰写标题和正文。只输出 JSON：{"title":"...","body":"..."}。
 
 规则：
-- 每个输入 URL 原样返回一次，保持输入顺序，不输出栏目。
 - title简洁准确，不添加输入中没有的事实。
 - **单事件聚焦**：每条成稿只能报道一个独立核心事件；如果输入 `source_text` 或 `source_summary` 意外混入了多条无关快讯（如“此外…”或合集页杂项），只围绕 `title` 所指的单一主事件提炼事实，严禁把其他无关新闻拼进标题、正文或锐评。
 - body 写给熟悉科技、未必熟悉这个项目的读者。开头直接交代发生了什么、涉及谁。接着用原文里最能帮助理解的细节解释变化：过去怎么做、现在能做什么，或实验是怎样测的、结果受什么条件限制。用完整句子把事实连起来，首次出现的关键术语用具体动作或例子说明。
 - 篇幅由事实决定。复杂的研究、产品或政策可用两三个层次展开，保留关键对象、数字的单位和必要的对照；简单消息说清即可。source_text_status 为 fetched 时优先使用原文事实；为 fallback 时只能使用已有摘要线索，不得当作全文。区分已经发生、计划和预测，不凭空补背景或影响。
-- review是“AI锐评”，用于对这条新闻做简洁凝练的总结与简要评价；必须基于事实，指出影响、风险、限制或判断；不写“值得关注”“意义重大”等空话。
-- review写1-2句。
-- highlights 只选一处读者最值得记住的事实、结论或建议。逐字摘取含义完整的最短原文，建议 15 字以内，为保留对象、单位或必要限定可取 2–28 个连续字符。
 - 禁止模板句和空话，例如“这项动态围绕”“值得关注的不是”“后续观察重点”“带来的连锁变化”。
 - 不得提及聚合源名称。
 
 输入：
-{batch_input_json}
-<!-- prompt:editorial_batch_user:end -->
+{article_json}
+<!-- prompt:article_draft_user:end -->
 
-<!-- prompt:highlight_repair_user:start -->
+## Article Annotation User Prompt
+
+<!-- prompt:article_annotation_user:start -->
+根据这一篇已定稿的标题和正文，选择高亮并写 AI 锐评。只输出 JSON：{"highlights":["正文中的连续原文"],"review":"..."}。
 每篇只选一处最值得读者记住的事实、结论或建议。逐字摘取含义完整的最短原文，建议 15 字以内，为保留对象、单位或必要限定可取 2–28 个连续字符。保持正文不变。
-只输出 {"highlights":[{"url":"输入的原始URL","highlights":["连续原文"]}]}。
-{articles_json}
-<!-- prompt:highlight_repair_user:end -->
-
-<!-- prompt:highlight_choice_user:start -->
-为这篇报道选出最值得读者记住的一处事实或结论。候选均为正文原文，优先选含义完整、有具体信息的一项。只返回 JSON，例如 {"choice":2}，数字必须是候选编号。
-正文：{body}
-候选：{choices}
-<!-- prompt:highlight_choice_user:end -->
+锐评写 1–2 句，基于定稿事实指出具体影响、限制或风险，不重复标题，不引入新事实，不写“值得关注”“意义重大”等空话。
+定稿：
+{article_json}
+<!-- prompt:article_annotation_user:end -->
 
 ## Digest Summary User Prompt
 

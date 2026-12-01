@@ -1223,7 +1223,7 @@ def call_deepseek(
                 'reviews': dedupe_reviews,
                 'final_pass': bool(dedupe_reviews and not dedupe_reviews[-1]['duplicates']) if recent_sent else True,
             },
-            'editorial_batches': editorial_calls,
+            'article_editing': editorial_calls,
             'section_briefs': brief_calls,
             'digest_summary': summary_call,
             'podcast': podcast_details.get('podcast'),
@@ -1237,110 +1237,41 @@ def call_deepseek(
 
 def generate_editorial_articles(selected: list[tuple[Article, str]], endpoint: str, models: list[str],
                               api_key: str, system_prompt: str) -> tuple[list[Article], list[dict]]:
-    selected_sections = [section for _, section in selected]
     selected_sources = enrich_articles_with_source_text([source for source, _ in selected])
-    selected = list(zip(selected_sources, selected_sections))
-
     articles: list[Article] = []
     editorial_calls: list[dict] = []
-    for batch_start in range(0, len(selected), 4):
-        batch = selected[batch_start:batch_start + 4]
-        batch_input = [
-            {
-                'title': source.title,
-                'source_summary': source.summary,
-                'source_text': source.source_text,
-                'source_text_status': source.source_text_status,
-                'url': source.url,
-                'section': section,
-            }
-            for source, section in batch
-        ]
-        batch_prompt = render_prompt_from_file(
-            NEWS_PROMPTS_FILE,
-            'editorial_batch_user',
-            batch_input_json=json.dumps(batch_input, ensure_ascii=False),
-        )
-        batch_result, batch_usage, batch_model = request_deepseek_json(
-            endpoint=endpoint,
-            models=models,
-            api_key=api_key,
-            system_prompt=system_prompt,
-            user_prompt=batch_prompt,
-            task_name=f'editorial_batch_{batch_start // 4 + 1}',
-        )
-        editorial_calls.append({'model': batch_model, 'usage': batch_usage})
-        generated_items = batch_result.get('articles', [])
-        if not isinstance(generated_items, list):
-            generated_items = []
-        if len(generated_items) != len(batch):
-            print(
-                'WARN editorial_batch_count_degraded '
-                f'returned={len(generated_items)} expected={len(batch)}; '
-                'missing items will use source fallback',
-                flush=True,
-            )
-        by_url = {item['url']: item for item in generated_items
-                  if isinstance(item, dict) and isinstance(item.get('url'), str)}
-        for source, section in batch:
-            item = by_url.get(source.url, {})
-            body = clean_text(str(item.get('body', '')))
-            if not body:
-                body = clean_text(source.source_text or source.summary or source.title)
-            title = clean_text(str(item.get('title', ''))) or source.title
-            review = clean_text(str(item.get('review', ''))) or '基于来源内容整理，重点关注其实际影响与落地限制。'
-            article = Article(
-                title=title,
-                summary=body,
-                url=source.url,
-                section=section,
-                review=review,
-                image_url=source.image_url,
-            )
-            article.set_highlights(item)
-            if article.title and article.summary and article.review:
-                articles.append(article)
-            else:
-                raise RuntimeError(f'LLM editorial item invalid for source URL: {source.url}')
 
-    for attempt in range(2):
-        missing = {article.url: article for article in articles if not article.highlight}
-        if not missing:
-            break
-        prompt = render_prompt_from_file(
-            NEWS_PROMPTS_FILE, 'highlight_repair_user', articles_json=json.dumps([
-                {'url': article.url, 'body': article.summary} for article in missing.values()
-            ], ensure_ascii=False),
-        )
-        result, usage, model = request_deepseek_json(
-            endpoint=endpoint, models=models, api_key=api_key, system_prompt=system_prompt,
-            user_prompt=prompt, task_name=f'highlight_repair_{attempt + 1}',
-        )
-        editorial_calls.append({'task': 'highlight_repair', 'model': model, 'usage': usage})
-        repairs = result.get('highlights')
-        for item in repairs if isinstance(repairs, list) else []:
-            if isinstance(item, dict) and isinstance(item.get('url'), str) and item['url'] in missing:
-                article = missing[item['url']]
-                article.set_highlights(item)
-    for article in articles:
-        if article.highlight:
-            continue
-        phrases = [part.strip() for part in re.split(r'[，。！？；：、,;!?\n]', article.summary)]
-        choices = [phrase for phrase in phrases if 2 <= len(phrase) <= 28]
-        if not choices:
-            continue
-        prompt = render_prompt_from_file(NEWS_PROMPTS_FILE, 'highlight_choice_user',
-                                         body=article.summary, choices=json.dumps(dict(enumerate(choices, 1)), ensure_ascii=False))
-        result, usage, model = request_deepseek_json(endpoint=endpoint, models=models, api_key=api_key,
-                                                     system_prompt=system_prompt, user_prompt=prompt,
-                                                     task_name='highlight_choice')
-        editorial_calls.append({'task': 'highlight_choice', 'model': model, 'usage': usage})
-        choice = result.get('choice')
-        if type(choice) is int and 1 <= choice <= len(choices):
-            article.set_highlights({'highlight': choices[choice - 1]})
-    incomplete = [article.url for article in articles if not article.highlight]
-    if incomplete:
-        raise RuntimeError(f'LLM did not select a valid body highlight for: {incomplete}')
+    def request_stage(stage: str, payload: dict, text_fields: tuple[str, ...]) -> dict:
+        prompt = render_prompt_from_file(NEWS_PROMPTS_FILE, f'{stage}_user',
+                                         article_json=json.dumps(payload, ensure_ascii=False))
+        for attempt in (1, 2):
+            result, usage, model = request_deepseek_json(
+                endpoint=endpoint, models=models, api_key=api_key, system_prompt=system_prompt,
+                user_prompt=prompt, task_name=stage,
+            )
+            editorial_calls.append({'task': stage, 'url': payload['url'], 'attempt': attempt,
+                                    'model': model, 'usage': usage})
+            fields = {key: clean_text(result[key]) for key in text_fields if isinstance(result.get(key), str)}
+            missing = [key for key in text_fields if not fields.get(key)]
+            if stage == 'article_annotation':
+                fields['highlights'] = validated_highlights(payload['body'], result.get('highlights'))
+                if not fields['highlights']:
+                    missing.append('highlights（必须逐字摘自正文）')
+            if not missing:
+                return fields
+            prompt += '\n请重新输出本篇 JSON，以下字段无效：' + '、'.join(missing)
+        raise RuntimeError(f'{stage} failed for {payload["url"]}: {", ".join(missing)}')
+
+    for source, (_, section) in zip(selected_sources, selected, strict=True):
+        draft = request_stage('article_draft', {
+            'url': source.url, 'section': section, 'title': source.title, 'source_summary': source.summary,
+            'source_text': source.source_text, 'source_text_status': source.source_text_status,
+        }, ('title', 'body'))
+        edited = request_stage('article_annotation', {'url': source.url, **draft}, ('review',))
+        highlights = edited['highlights']
+        articles.append(Article(title=draft['title'], summary=draft['body'], url=source.url, section=section,
+                                review=edited['review'], highlights=highlights, highlight=highlights[0],
+                                image_url=source.image_url))
 
     return articles, editorial_calls
 
