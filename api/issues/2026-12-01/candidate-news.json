@@ -1,0 +1,542 @@
+[
+  {
+    "title": "MCP服务器开始原生携带技能指南",
+    "summary": "MCP服务器现可随包附带Skills，Claude仅在任务需要时加载对应工作指南。技能交付机制已进入公开测试，服务端更新时可同步升级Skills。连接器与Skills也被统一纳入插件入口，减少重复安装和维护。",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247950054&idx=3&sn=b8c5f23c9e3cc3c0bfced6eef606c8e7",
+    "section": "🔥 今日焦点",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Anthropic delays its next AI model as Amodei calls for laws to slow the frontier",
+    "summary": "Anthropic 把下一代模型的预训练推迟了六周，同时 CEO Amodei 公开呼吁立法放慢前沿模型节奏；批评者则认为其游说行为和泄露的法案草案说明另有考量。对从业者而言，前沿实验室的研发节奏正越来越多地被监管叙事与舆论博弈牵动，而不只是算力和数据。",
+    "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "SpaceXSI absorbs Cursor into Grok Build, retiring the brand it bought for $60 billion in August",
+    "summary": "SpaceXSI brings Cursor and its existing AI coding tools together under the new Grok Build brand. The desktop app gets a completely rewritten Agents Window, multiplayer projects, and computer use. The company also announces plans to expand computing capacity to more than 10 GW and launch its first Starmind satellite in 2027.",
+    "url": "https://the-decoder.com/spacexsi-absorbs-cursor-into-grok-build-retiring-the-brand-it-bought-for-60-billion-in-august/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "OpenAI echoes Anthropic’s call to pace AI, minus the details",
+    "summary": "A few hours after Anthropic's Dario Amodei proposed laws to pace AI, OpenAI's Sam Altman and Greg Brockman called for limits on superintelligence but offered no government role or enforcement.",
+    "url": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Anthropic pauses frontier model releases and shifts over 100 staff to safety as Amodei pushes for AI legislation",
+    "summary": "Anthropic 至少推迟六周启动下一代模型的预训练，并把 100 多名员工转岗到安全团队；Amodei 同步推动有约束力的 AI 立法，主张政府有权拦截模型发布，并设置 60 至 90 天的强制等待期以防递归自我改进风险。这意味着前沿模型的发布窗口可能从公司自主决定变成受监管节拍约束，训练与安全团队的资源配比也会随之改变。",
+    "url": "https://the-decoder.com/anthropic-pauses-frontier-model-releases-and-shifts-over-100-staff-to-safety-as-amodei-pushes-for-ai-legislation/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "OpenAI would rather have no superintelligence than one that takes control from humanity",
+    "summary": "OpenAI is calling for common standards in developing superintelligence. The company proposes adjustable capability caps and proof of safety before crossing specific thresholds. Sam Altman, Greg Brockman, and OpenAI say they would rather forgo superintelligence \"than build it in a way that surrenders humanity’s control over its own future.\"",
+    "url": "https://the-decoder.com/openai-would-rather-have-no-superintelligence-than-one-that-takes-control-from-humanity/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "OpenAI’s latest model cracked a historical mystery. That’s a warning for the future.",
+    "summary": "OpenAI's latest model found the obscure French nobleman behind an anonymous 1808 sketchbook.",
+    "url": "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "TensorOrbit把虚拟训练成果迁移至真机",
+    "summary": "TensorOrbit让百余个智能体在数千个虚拟环境并行练习，覆盖刚体、柔体和铰接机构。模拟训练方案把感知、规划和控制置于同一沙盒，改进后的代码可直接部署至真实设备。系统已跑通30项真实操作任务，并展示对训练阶段未见机械臂的零微调迁移能力。",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652746005&idx=1&sn=a09a0bef749416bd94dc4f618ff7d4b8",
+    "section": "🚀 产品发布",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "范式智能开源Phai-A1/Phai-M1：权重上线Hugging Face与ModelScope",
+    "summary": "范式智能（原第四范式）开源了首批自研基础模型 Phai-A1 与 Phai-M1，权重同步上线 Hugging Face 与 ModelScope，可直接下载部署。国产基座模型再添一家玩家，对需要可控开源权重做二次训练或私有化部署的团队是多一个备选。",
+    "url": "https://www.qbitai.com/2026/11/513820.html",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Anthropic reportedly used Claude to find a potential flaw in encryption meant to withstand future quantum computers",
+    "summary": "Anthropic's Claude discovered a vulnerability in lattice-based post-quantum encryption, according to cryptography researcher Nadim Kobeissi. The flaw affects ML-KEM, Falcon, and ML-DSA. The result only concerns quantum computers for now.",
+    "url": "https://the-decoder.com/anthropic-reportedly-used-claude-to-find-a-potential-flaw-in-encryption-meant-to-withstand-future-quantum-computers/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "New AI-driven chemistry discovery points the way to ‘alien science’",
+    "summary": "Google and Molecule.one used AI to discover a commercially relevant chemical reaction, showing the potential for automated laboratories to upend everything from drug discovery to materials science.",
+    "url": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Axiom公布广义拉马努金猜想Lean证明",
+    "summary": "Axiom Prover基于此前形式化的Stacks Project和韦伊猜想库，完成覆盖权重k≥2、全部层级与特征的证明。原帖介绍验证流程，Lean内核负责逐步核验，独立定理文件也降低了外部复查门槛。",
+    "url": "https://x.com/omarsar0/status/2127467601219719473",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Memory + Personalization",
+    "summary": "Unsloth 一次放出 200 多项更新，核心是加入记忆与个性化：聊天里可直接开关记忆，并区分个人记忆与项目记忆，偏好、上下文压缩和模型设置也能跨会话保留。性能上 MoE 约有 2 倍提升（改进 LRU MoE 卸载逻辑，16GB 以下显卡跑 Inkling-2 更顺），图像与视频相关流程也明显提速，本地微调与本地推理体验整体抬了一档。",
+    "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.926-beta",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Google backtracks on controversial AI training policy",
+    "summary": "The reversal follows criticism from consumer advocates and a law firm's investigation into Google's AI training practices.",
+    "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "千亿数学语料扩展开放预训练数据",
+    "summary": "Nemotron-CC-Math从网页恢复公式、代码和结构化科学文本。数学语料论文披露Nemotron-CC-Math-3+包含1330亿词元，Nemotron-CC-Math-4+包含520亿词元，后者规模约为FineMath-4+的5.5倍。八十亿参数模型经这些语料训练后，在数学、代码和通用知识测试上均获得提升。",
+    "url": "https://arxiv.org/abs/2508.15096",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+    "summary": "IBM 发布 Granite Docling V2，用小尺寸视觉语言模型做端到端文档转换，把版面理解和内容抽取合进一个模型，替代传统 OCR 加规则的拼接流水线。对需要私有化、可离线运行的文档解析场景（合同、财报、扫描件）来说，紧凑模型意味着更低的部署成本和更好的可控性。",
+    "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Clearing an accused author took early drafts, emails, and interviews after an AI detector got it wrong",
+    "summary": "After The Atlantic published allegations that his work was AI-generated, the Caine Prize committee investigated and cleared author Simbarashe Kundizeza. The committee didn't rely on AI detection tools like Pangram to reach its conclusion. Instead, the panel examined metadata, timestamps from early drafts, and email correspondence to verify that the writing was his own. Kundizeza has spoken out about the experience, saying the process effectively reversed the burden of proof and forced him to dem",
+    "url": "https://the-decoder.com/clearing-an-accused-author-took-early-drafts-emails-and-interviews-after-an-ai-detector-got-it-wrong/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Nvidia tightens chip controls with new hires and tracking requirements",
+    "summary": "\"We look forward to working with Congress and the Administration to combat smuggling and diversion,\" the company said.",
+    "url": "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "SWE-sweep揭开自主找错短板",
+    "summary": "SWE-sweep要求智能体在没有问题描述时，自行发现并修复代码缺陷。自主维护基准收录100个仓库同时存在的4068个漏洞，覆盖22种编程语言。最佳智能体仅修复4.7%，主要瓶颈是发现问题，而非修补已知缺陷。",
+    "url": "https://arxiv.org/abs/2611.35250",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Amazon plans to sell its Trainium AI chips directly to outside data centers starting in late 2027",
+    "summary": "亚马逊计划从 2027 年底开始直接向外部数据中心出售自研 Trainium 芯片，正面进入英伟达、AMD 与谷歌 TPU 所在的算力市场。对从业者来说，训练与推理的算力供给方多了一个选项，长期看会影响 GPU 溢价、云厂商议价空间以及推理集群的选型策略。",
+    "url": "https://the-decoder.com/amazon-plans-to-sell-its-trainium-ai-chips-directly-to-outside-data-centers-starting-in-late-2027/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Amazon starts rolling out AI office tools in December, betting AI will take over most document work",
+    "summary": "AWS is launching its own AI office tools for documents, spreadsheets, and presentations.",
+    "url": "https://the-decoder.com/amazon-starts-rolling-out-ai-office-tools-in-december-betting-ai-will-take-over-most-document-work/",
+    "section": "🤖 Agent & 工具",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "量化运动记忆让视频测量更准确",
+    "summary": "QMM先把单目视频转换成按时间索引的关节数值记录，再交给视觉语言模型推理。运动量化方法使七类模型识别运动量峰值区间的准确率从2%—40%提升至95%—98%。即使是较小模型，接入QMM后也能超过未使用该记录的最强模型。",
+    "url": "https://arxiv.org/abs/2611.37019",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "b12866",
+    "summary": "llama.cpp 构建 b12866 调整了 WebGPU 后端的矩阵-向量乘实现，按行长度来决定工作组大小。改动虽小，但直接改善小 batch 和不规则形状下的 GPU 占用率，对用浏览器或 WebGPU 跑本地推理的场景是实打实的吞吐收益。",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12866",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Taiwan’s Gigabyte says Nvidia servers reportedly in China were shipped to Malaysia",
+    "summary": "Gigabyte says an Nvidia AI servers reportedly found in China were originally shipped to a Malaysian customer.",
+    "url": "https://techcrunch.com/2026/11/30/taiwans-gigabyte-says-nvidia-server-reportedly-in-china-was-shipped-to-malaysia/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "多智能体会诊放大错误共识风险",
+    "summary": "三个模型会诊后更容易形成全票，但一致意见未必更可信。医疗会诊研究显示，用投票一致度识别错误答案的AUROC从62—69降至54—57，接近随机水平。异议模型常在会诊后采纳最初多数意见，即使多数答案本身错误；研究建议用讨论前投票决定是否转交临床人员。",
+    "url": "https://arxiv.org/abs/2611.35773",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "b12860",
+    "summary": "b12860 在 Metal 后端把短行的 soft_max 与 sum_rows 归约改成每行只用一个线程。短序列场景下原始实现会浪费大量线程，这一改动减少了归约开销，对 Apple Silicon 上跑小 batch、短上下文推理的延迟有直接帮助。",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12860",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Apple strikes deals with news publishers to make Siri AI more useful",
+    "summary": "As other AI companies face lawsuits over their use of news content, Apple is forging partnerships with major media brands and local outlets.",
+    "url": "https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "固定视觉记忆加速机器人长任务",
+    "summary": "MemJev把持续增长的视觉历史压入固定大小的循环状态，并在一次前向计算中评价候选子目标和对象。机器人记忆论文显示，其在16项RoboMME任务中取得57.3%平均成功率，高于两个对照方案；单次决策中位耗时为158毫秒。",
+    "url": "https://arxiv.org/abs/2611.35688",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "“笑死，谷歌亲自教你怎么蒸馏 Gemini”",
+    "summary": "谷歌公开了官方版本的 Gemini 蒸馏做法，被社区调侃成「亲自教你怎么抄作业」。撇开玩梗不谈，来自一线实验室的蒸馏配方与数据构造细节，对做模型压缩、合成数据和小模型能力追赶的团队来说是一份难得的一手参考。",
+    "url": "https://www.infoq.cn/article/fWwXzAiVBZ2l6vbb3CdR?utm_source=rss&utm_medium=article",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "This startup uses AI to predict building and bridge collapses from space",
+    "summary": "Caelus Space uses AI and satellite images to detect tiny structural shifts.",
+    "url": "https://techcrunch.com/2026/11/30/this-startup-uses-ai-to-predict-building-and-bridge-collapses-from-space/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "WorldOcc以实时仿真重测自动驾驶规划",
+    "summary": "WorldOcc将场景转换与交通参与者策略分离，以支持长期、多样且可学习的交通行为。闭环驾驶论文显示，其自车转换在单张RTX 4090上约达1270 FPS，并能连续模拟16秒。配套WorldOcc-Bench还暴露多类占用规划器在复杂闭环交通中的脆弱性。",
+    "url": "https://arxiv.org/abs/2611.36881",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "b12858",
+    "summary": "b12858 让 SYCL 后端在 device code 里不借助 frexpf 就把 f32 直接转成 f8_e4m3，省掉了浮点分解的中间开销。这类底层转换优化对 Intel GPU 上的 FP8 低精度推理尤其重要，能减少量化路径上的额外指令成本。",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12858",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Next-gen CPU startup Nuvacore hits $2.2B valuation",
+    "summary": "The eight-month-old startup raised a $200 million Series A led by Coatue.",
+    "url": "https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "b12857",
+    "summary": "b12857 在 Vulkan 的 flash-attention 实现中把 verify token 与 GQA head 折叠进同一个 row tile，并按输入形状做门控开启，同时适配 CM2 的 FA shader。这直接优化了推测解码验证阶段的注意力计算效率，对在 Vulkan 设备上做多 token 验证推理的用户是可感知的加速。",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12857",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
+    "summary": "AWS says the AI agents within the tools, dubbed Quick, can play an active role in these tools.",
+    "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
+    "section": "🤖 Agent & 工具",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "密码分析传闻尚缺公开证据支撑",
+    "summary": "Anthropic被传取得理论密码分析进展，但论文、算法复杂度、攻击成本和复现实验尚未公开。密码争议讨论涉及RSA、格密码与后量子迁移，MIT研讨会相关面板也进一步引发猜测。现阶段尚无材料证明现有部署系统立即失守，真正影响基础设施的关键仍是能否出现可复现算法及明确攻击条件。",
+    "url": "https://newshacker.me/story?id=50691466",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "中国电信天翼云与无问芯穹合资公司揭牌，以国产推理引擎夯实国产AI算力底座",
+    "summary": "中国电信天翼云与无问芯穹的合资公司正式揭牌，方向是把国产推理引擎与国产算力底座做深度适配，加速国产化推理服务落地。对做推理部署的团队而言，这意味着国产芯片上的软件栈与服务体系正在从单点适配走向成规模的商业化供给。",
+    "url": "https://www.qbitai.com/2026/11/513872.html",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "From smart contact lenses to smart bandages, tech is getting closer to the human body",
+    "summary": "Two startups are exploring the next frontier of wearable technology, bringing electronics directly onto the human eye and skin.",
+    "url": "https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "ML-KEM攻击消息仍待正式研究验证",
+    "summary": "社交媒体帖文称Anthropic借助Claude找到针对ML-KEM的方法，但所述攻击仍需要量子计算机。量子攻击消息涉及NIST支持的后量子标准，当前系统并未因此立即失效。若后续论文与独立复现实验确认结果，长期加密迁移与参数选择将面临重新评估。",
+    "url": "https://x.com/kimmonismus/status/2127496244503228603",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Agent如何跨Session持续工作？实测JiuwenAgentOS Hyper-Agent",
+    "summary": "JiuwenAgentOS 的 Hyper-Agent 给出了让智能体跨 Session 持续工作的工程解法：把会话内的状态、记忆与任务上下文外置并接续，使 Agent 在多次会话之间仍能延续同一条工作线，而不是每次从零开始。这一实测对做 Agent 落地的团队有直接参考价值——在长周期任务和多轮协作场景里，记忆与状态的持久化往往比单轮推理能力更决定产品是否可用。",
+    "url": "https://www.infoq.cn/article/RAa7xcRsVBzcQhxEMIVi?utm_source=rss&utm_medium=article",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Whatever you do with AI, don’t use it to secretly record your dates",
+    "summary": "A hedge fund manager was so obsessed with optimizing his pursuit of romance that he secretly recorded his dates.",
+    "url": "https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "数学突破仍难直接复制到医学",
+    "summary": "Claude辅助数学家推进黎曼猜想相关研究，展示模型处理形式化、可验证问题的潜力。科研边界分析指出，医学还依赖湿实验、临床试验和长期真实数据。数学结果可以通过证明核验，药物有效性与临床价值却需要更漫长的现实验证。",
+    "url": "https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "b12864",
+    "summary": "llama.cpp 修掉了 Qwen3-ASR 转写上下文放置的错误：把转写提示词路由到 system 轮，让 user 轮只承载音频，避免提示词与音频混在同一条消息里造成的对齐问题。同时补充了针对消息布局与语言处理的回归测试。对在本地跑语音识别推理的开发者来说，这类消息结构细节直接影响识别结果的稳定性。",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12864",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "奥特曼提出超级智能动态能力上限",
+    "summary": "奥特曼主张限制超级智能相对人类的能力差距，并随保障能力和人类能力增长逐步调整。能力上限主张把可监测性与对齐列为近期约束，核心目标是让人类继续掌握未来选择权。该提议仍是高层框架，具体阈值与执行机制尚未给出。",
+    "url": "https://x.com/sama/status/2127475421830852976",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "viable/strict/1796059241: [MPS] Keep wide contiguous softmax rows in registers (#206248)",
+    "summary": "MPS 后端自 2.15 把 softmax 从 MPSGraph 换成手写 Metal kernel 后，宽度在 2049 到 16384、行数超过 256 的连续行被归到通用二维 kernel 上：每个 threadgroup 处理一行，且要读三遍（求 max、求和、写输出），共享内存压力大。这个 PR 让这类宽连续 softmax 行尽量留在寄存器内完成，绕开通用路径的冗余读取。对在 Mac 上跑长序列注意力的用户，这是实打实的吞吐改善。",
+    "url": "https://github.com/pytorch/pytorch/releases/tag/viable%2Fstrict%2F1796059241",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "谷歌说明主账号误封与AI工具无关",
+    "summary": "谷歌称开发者账号因自动防盗系统误判而暂时锁定，事件与Gemini或Antigravity使用无关。账号处置说明表示，AI服务违规通常只停用对应产品并提前警告；账号锁定期间不会删除邮件、照片和文件。公司宣布自2026年12月1日起扩大短信验证，并继续改善误判恢复流程。",
+    "url": "https://x.com/xiaohu/status/2127283780058849393",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "viable/strict/1796057454: Handle undefined gradients in compiled autograd accumulation. (#201427)",
+    "summary": "compile 模式下的梯度累加此前缺少 Eager 中针对未定义梯度的保护：某些没有贡献的梯度会返回 None 而非零张量，直接累加就会报错。这个改动新增辅助函数显式处理这些情况，使 torch.compile 下的梯度累加与 Eager 行为对齐。对用编译加速训练、又依赖梯度累加凑大 batch 的团队来说，这是一类容易踩到、且很难定位的正确性问题。",
+    "url": "https://github.com/pytorch/pytorch/releases/tag/viable%2Fstrict%2F1796057454",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Cortex挑战人形机器人长程控制",
+    "summary": "Embo首款Cortex采用350亿参数多模态Transformer，面向人形机器人的连续多步任务。实机控制演示显示，其真实任务成功率在400倍计算范围内呈现标度规律。模型通过电机动作完成长程控制，把测试时计算扩展规律带到真实机器人环境。",
+    "url": "https://x.com/omarsar0/status/2127490861063889322",
+    "section": "🤖 Agent & 工具",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "viable/strict/1796055827: [Inductor] Preserve Triton JIT options only for helpers (#190885)",
+    "summary": "用户自定义 Triton kernel 在序列化时会把传递依赖的 helper 装饰器重建为朴素的 triton.jit，把 noinline 这类编译选项悄悄丢掉，导致 helper 的编译结果与原始不一致。修复方式是从 Triton 原始源码里保留 helper 的原始装饰器，源码不可得时回退到朴素写法，并明确拒绝无法安全复现的非字面量选项。做自定义 kernel 编译缓存或导出的人应当关注这个语义保真问题。",
+    "url": "https://github.com/pytorch/pytorch/releases/tag/viable%2Fstrict%2F1796055827",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Bel-0展示端到端加密的大模型推理",
+    "summary": "Bel-0宣称提示词与回答在模型处理期间始终保持加密，服务商和云端均无法读取内容。加密推理展示目前仍是研究预览，目标是把隐私保障从组织承诺提升为密码学约束。团队计划在2027年推出实时版本，性能与部署成本仍待验证。",
+    "url": "https://x.com/omarsar0/status/2127418202783191303",
+    "section": "🤖 Agent & 工具",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "b12865: model: add get_yarn_attn_factor (#33314)",
+    "summary": "llama.cpp 新增 get_yarn_attn_factor 接口，把 YaRN 长度外推的注意力缩放因子统一抽出来供各模型实现复用，同时去掉 deepseek2 里反复出现的常量 YaRN 警告。这是一次底层清理类提交，对跑长上下文、依赖 YaRN 做上下文扩展的模型来说，是基础设施层面的补齐。",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12865",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "并行智能体小队提高同预算表现",
+    "summary": "研究把100个智能体拆成10个十人小队，并用验证器筛选最佳结果。并行小队方案在12项长任务中有10项优于100个独立智能体，也在全部4项对比任务中超过单个百人团队。结果显示，在同等预算下，多支小团队并行尝试可同时利用协作质量与结果方差。",
+    "url": "https://x.com/omarsar0/status/2127500300059824341",
+    "section": "🤖 Agent & 工具",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "b12859",
+    "summary": "ggml 清理 flash attention bias 的 API：把 indexed bias 的校验收敛到算子构造阶段一次完成，删掉后端里重复的检查，包括 CPU 的 supports_op 分支、CPU compute 断言以及 CUDA 的 kernel 选择检查。这类精简对多后端维护很关键，既减少新增后端时需要重复实现的一致性校验，也降低各后端行为出现差异的风险。",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12859",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "viable/strict/1796052083: [XPUPTI] Limit scope of XPU_DRIVER Activity type. (#204080)",
+    "summary": "XPUPTI 收窄 XPU_DRIVER 活动类型的采集范围，去掉噪声事件以及已被 XPU_SYNC 覆盖的同步事件，只保留 kernel launch 和内存操作，与 CUDA 侧的 profiling 口径对齐。对在 Intel GPU 上做性能分析的人，这意味着 trace 更干净、事件语义更一致，跨平台对比 kernel 级耗时才不会被冗余事件淹没。",
+    "url": "https://github.com/pytorch/pytorch/releases/tag/viable%2Fstrict%2F1796052083",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "b12863: bert : support Sentence Transformers dense output projections (#33280)",
+    "summary": "llama.cpp 的 BERT 实现开始支持 Sentence Transformers 的 dense 输出投影层，转换脚本也能导出对应的 dense projection 权重，同时顺带修掉了不必要的 token-type 类型转换。这让 llama.cpp 能原生运行带投影头的 embedding 模型，而不只是裸 BERT 编码器，对本地做向量检索、需要与 Python 侧 embedding 结果对齐的部署场景很实用。",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12863",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "从微服务到智能体：分布式系统的下一次演进",
+    "summary": "文章讨论分布式系统从微服务架构向智能体架构的演进路径，梳理服务编排、状态管理与容错等能力在 Agent 场景下如何被重新定义。对正在把 LLM 能力嵌入既有后端体系的工程师来说，这是一次把 Agent 放进成熟分布式工程语境中审视的视角补充。",
+    "url": "https://www.infoq.cn/article/et5NTZgD7ZSiBz6p3I59?utm_source=rss&utm_medium=article",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "70+机器人公司投出具身第一云：优化Ego视频位姿恢复，砍掉43%GPU用时",
+    "summary": "70 多家机器人公司共建的具身智能数据云，针对 ego 视角视频的位姿恢复环节做优化，把 GPU 耗时砍掉 43%。具身智能的数据瓶颈很大程度在标注与位姿处理流水线上，这类基础设施层面的效率提升直接决定数据规模化采集的成本曲线。",
+    "url": "https://www.qbitai.com/2026/11/513919.html",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "viable/strict/1796017855",
+    "summary": "Inductor 修复了一个 CppCompileError：当 fp16/bf16 的 reduction 结果需要写入两个输出位置时，生成的 C++ 代码无法编译通过。这属于编译器后端的正确性修补，对使用 CPU 后端跑半精度归约的路径有直接影响。",
+    "url": "https://github.com/pytorch/pytorch/releases/tag/viable%2Fstrict%2F1796017855",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "People must remain in control of the future",
+    "summary": "OpenAI 提出一套共享 AI 安全标准的起点框架，主张随着模型能力提升，必须保证人类始终对 AI 系统保有控制权。对做安全对齐与合规落地的团队，这类标准提案往往预示后续评测口径与准入要求的走向，值得提前关注其具体条款。",
+    "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  },
+  {
+    "title": "Gemini account bans 🛑, Nvidia Auto-ontology 🧠, Claude sabotage rumors 🥷",
+    "summary": "TLDR AI 这一期汇总了几条值得注意的动向：Gemini 出现账号封禁相关争议，Nvidia 在自动本体（auto-ontology）方向有新动作，以及围绕 Claude 的破坏行为传闻。三条分别对应平台治理风险、知识结构化基础设施和模型行为可信度，都是做产品选型时要留意的信号。",
+    "url": "https://tldr.tech/ai/2026-11-30",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": ""
+  }
+]

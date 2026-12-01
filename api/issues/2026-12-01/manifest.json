@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "status": "ready",
+  "created_at": "2026-12-01T06:02:57.163849+00:00",
+  "quality": {
+    "deterministic": "pass",
+    "agent_review": "not_run"
+  },
+  "pipeline_report": {
+    "issue_date": "2026-12-01",
+    "content_date": "2026-12-01",
+    "tts_mode": "text-only",
+    "article_count": 11,
+    "candidate_count": 60,
+    "podcast_turns": 22,
+    "voice_turns": 0,
+    "html_bytes": 24344,
+    "podcast_bytes": 0,
+    "video_bytes": 0,
+    "digest_summary": "前沿实验室正从单纯追求算力转向安全合规与产品整合。Anthropic推迟预训练并呼吁立法，OpenAI跟进但缺乏执行细节，显示监管压力已实质影响研发节奏。同时，SpaceXSI整合Cursor、范式智能开源国产算力适配模型，表明行业重心正加速向落地应用与生态构建转移。尽管AI在密码分析等前沿领域取得突破，但智能体自主修复缺陷能力仍不足，技术成熟度与商业化落地间存在明显落差。"
+  },
+  "published_artifacts": {
+    "index": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-01/index.json",
+    "candidate_articles": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-01/candidate-news.json",
+    "articles": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-01/articles.json",
+    "podcast_script": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-01/podcast-script.json",
+    "podcast_script_text": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-01/podcast-script.txt",
+    "podcast_dialogue_text": "https://dedarek.github.io/ai-daily-news-workflow/podcast-dialogue/2026-12-01.txt",
+    "podcast_moss_input": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-01/podcast-moss-input.txt",
+    "voice": null,
+    "voice_timeline": null,
+    "html": "https://dedarek.github.io/ai-daily-news-workflow/html/2026-12-01.html",
+    "audio": null,
+    "video": null,
+    "pipeline_report": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-01/pipeline-report.json"
+  }
+}
