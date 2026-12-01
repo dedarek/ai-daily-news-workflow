@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "status": "ready",
+  "created_at": "2026-12-01T16:51:47.464995+00:00",
+  "quality": {
+    "deterministic": "pass",
+    "agent_review": "not_run"
+  },
+  "pipeline_report": {
+    "issue_date": "2026-12-02",
+    "content_date": "2026-12-02",
+    "tts_mode": "text-only",
+    "article_count": 12,
+    "candidate_count": 18,
+    "podcast_turns": 22,
+    "voice_turns": 0,
+    "html_bytes": 50627,
+    "podcast_bytes": 0,
+    "video_bytes": 0,
+    "digest_summary": "OpenAI估值下调与巨额亏损折射出行业资本压力，而Codex强化自主执行能力则显示技术正向落地深化。Anthropic算法突破虽未威胁现有安全，但凸显前沿研究进展。Google通过开放AI流量数据及解耦训练授权，试图平衡生态利益与用户隐私。印度政府领投Soket AI，表明主权资本正加速介入开源大模型竞争。",
+    "brief": [
+      {
+        "article_id": 1,
+        "section": "🔥 今日焦点",
+        "headline": "OpenAI融资估值下调至1.25万亿美元",
+        "detail": "受需求疲软及竞争对手IPO影响，其融资目标从300亿美元下调，上季度亏损约135亿美元。"
+      },
+      {
+        "article_id": 4,
+        "section": "🚀 产品发布",
+        "headline": "SpaceXSI 将 Cursor 并入 Grok Build，原品牌停用",
+        "detail": "Cursor 正式成为 Grok Build 桌面应用，集成 Slack 或 GitHub 的团队需自 12 月 7 日起切换。"
+      },
+      {
+        "article_id": 3,
+        "section": "🤖 Agent & 工具",
+        "headline": "OpenAI Codex 新增浏览器与桌面控制，可自主构建并测试 Web 应用",
+        "detail": "任务在 OpenAI 虚拟机运行，用户关闭笔记本后任务仍继续，且可实时观看操作。"
+      },
+      {
+        "article_id": 5,
+        "section": "💡 前沿研究",
+        "headline": "Anthropic未发布模型解决格密码14年数学难题",
+        "detail": "该算法属“银河系”级别，现实密钥下比暴力破解更慢，对当前系统无直接威胁。"
+      },
+      {
+        "article_id": 11,
+        "section": "📜 政策 & 监管",
+        "headline": "Google 允许用户单独关闭搜索历史用于 AI 训练",
+        "detail": "新政策解耦了搜索历史与训练授权，用户可保留历史记录同时单独拒绝数据用于生成式 AI 训练。"
+      },
+      {
+        "article_id": 7,
+        "section": "💼 行业动态",
+        "headline": "Google 开放 AI 搜索流量分析数据",
+        "detail": "出版商现可在 Search Console 查看 AI Overviews 和 AI Mode 的点击量及展示量，以量化 AI 对传统流量的影响。"
+      },
+      {
+        "article_id": 8,
+        "section": "💰 商业&融资",
+        "headline": "印度政府领投Soket AI 2700万美元种子轮",
+        "detail": "政府提供约2100万美元算力与现金支持，助其开源263亿参数模型Eka-1。"
+      }
+    ]
+  },
+  "published_artifacts": {
+    "index": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-02/index.json",
+    "candidate_articles": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-02/candidate-news.json",
+    "articles": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-02/articles.json",
+    "podcast_script": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-02/podcast-script.json",
+    "podcast_script_text": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-02/podcast-script.txt",
+    "podcast_dialogue_text": "https://dedarek.github.io/ai-daily-news-workflow/podcast-dialogue/2026-12-02.txt",
+    "podcast_moss_input": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-02/podcast-moss-input.txt",
+    "voice": null,
+    "voice_timeline": null,
+    "html": "https://dedarek.github.io/ai-daily-news-workflow/html/2026-12-02.html",
+    "audio": null,
+    "video": null,
+    "pipeline_report": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-02/pipeline-report.json"
+  }
+}
