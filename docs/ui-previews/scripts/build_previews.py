@@ -240,7 +240,7 @@ def swiss_calendar_line(issue_date: str) -> str:
     return f"周{'一二三四五六日'[weekday]} · 农历{lunar.getMonthInChinese()}月{lunar.getDayInChinese()} · {occasion}"
 
 
-def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
+def build_plan_1_aligned(data: dict, with_images: bool = True, *, summary_bullets=SUMMARY_BULLETS) -> str:
     """方案 1（原汁原味还原 + 精修版 · 瑞士先锋网格志 Swiss Architectural Grid）：
     1. 完整恢复建筑级 2px 直角黑线网格、暖纸灰背景、AI SIGNAL INDEX + 朱红大数字撞色报头、/CODE 栏目横幅、左栏大数字+域名锚点轨、引语式锐评与深黑页脚；
     2. 中文和拉丁字符共用中文优先字体栈，等宽字体用于英文标签；
@@ -253,9 +253,9 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
     calendar_line = swiss_calendar_line(data['issue_date'])
 
     bullet_rows = []
-    for idx, (sec_key, headline, desc) in enumerate(SUMMARY_BULLETS):
+    for idx, (sec_key, headline, desc) in enumerate(summary_bullets):
         _, section_name, mod_color, _, _, _ = SWISS_PALETTE[sec_key]
-        b_bottom = 'border-bottom:1px solid #E5E7EB;' if idx < len(SUMMARY_BULLETS) - 1 else ''
+        b_bottom = 'border-bottom:1px solid #E5E7EB;' if idx < len(summary_bullets) - 1 else ''
         # 注意内部闭合使用 </td>\n</tr> 避免触发流水线 insert_after_summary 对字面量 </td></tr> 的提前匹配
         bullet_rows.append(
             f'<tr>'
@@ -437,7 +437,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
     </table>
   </td></tr>
 
-{swiss_section_header('BRIEF', '30 秒速览', len(SUMMARY_BULLETS), '#374151')}
+{swiss_section_header('BRIEF', '30 秒速览', len(summary_bullets), '#374151')}
   <tr><td style="padding:22px 36px 18px;padding:12px 30px 10px;background-color:#FFFFFF;">
     <table width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;background-color:#FFFFFF;">
       {''.join(bullet_rows)}
