@@ -32,11 +32,14 @@ Array of article objects:
 {
   "title": "string",
   "summary": "string",
+  "highlight": "verbatim substring of summary",
   "url": "https://...",
   "section": "string",
   "review": "string"
 }
 ```
+
+New issues carry one model-selected `highlight` per article (2–28 characters). Render its first occurrence in `summary`. Older issues without the field render as plain text.
 
 ## `podcast-script-YYYY-MM-DD.json`
 

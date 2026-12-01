@@ -353,6 +353,11 @@ async function main() {
 
   const raw = await fs.readFile(textPath, "utf8");
   const parsed = parseNewsText(raw);
+  const highlights = new Map(articles.map(article => [articleUrl(article), article.highlight]));
+  for (const item of parsed.items) {
+    const phrase = highlights.get(item.url);
+    if (typeof phrase === "string" && phrase && item.summary.includes(phrase)) item.highlight = phrase;
+  }
   const audio = audioPath ? await readMedia(audioPath) : null;
   const uploadVideo = !envFalse(args["upload-video"] || process.env.AI_DAILY_NEW_SITE_UPLOAD_VIDEO || "true");
   const video = uploadVideo && videoPath ? await readMedia(videoPath) : null;

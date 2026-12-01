@@ -82,6 +82,7 @@ class Article:
     review: str = ''
     source_text: str = ''
     source_text_status: str = ''
+    highlight: str = ''
 
 
 class DailyPageParser(HTMLParser):
@@ -890,6 +891,14 @@ def review_cross_day_duplicates(
     return duplicates, usage, model
 
 
+def validated_highlight(body: str, value: object) -> str:
+    if isinstance(value, str):
+        phrase = value.strip()
+        if 2 <= len(phrase) <= 28 and phrase in body:
+            return phrase
+    return ''
+
+
 def call_deepseek(
     candidate_articles: list[Article],
     api_key: str,
@@ -1089,10 +1098,10 @@ def call_deepseek(
                 'missing items will use source fallback',
                 flush=True,
             )
-        for index, (source, section) in enumerate(batch):
-            item = generated_items[index] if index < len(generated_items) else {}
-            if not isinstance(item, dict):
-                item = {}
+        by_url = {item['url']: item for item in generated_items
+                  if isinstance(item, dict) and isinstance(item.get('url'), str)}
+        for source, section in batch:
+            item = by_url.get(source.url, {})
             body = clean_text(str(item.get('body', '')))
             if not body:
                 body = clean_text(source.source_text or source.summary or source.title)
@@ -1106,11 +1115,35 @@ def call_deepseek(
                 url=source.url,
                 section=section,
                 review=review,
+                highlight=validated_highlight(body, item.get('highlight')),
             )
             if article.title and article.summary and article.review:
                 articles.append(article)
             else:
                 raise RuntimeError(f'LLM editorial item invalid for source URL: {source.url}')
+
+    for attempt in range(2):
+        missing = {article.url: article for article in articles if not article.highlight}
+        if not missing:
+            break
+        prompt = render_prompt_from_file(
+            NEWS_PROMPTS_FILE, 'highlight_repair_user', articles_json=json.dumps([
+                {'url': article.url, 'body': article.summary} for article in missing.values()
+            ], ensure_ascii=False),
+        )
+        result, usage, model = request_deepseek_json(
+            endpoint=endpoint, models=models, api_key=api_key, system_prompt=system_prompt,
+            user_prompt=prompt, task_name=f'highlight_repair_{attempt + 1}',
+        )
+        editorial_calls.append({'task': 'highlight_repair', 'model': model, 'usage': usage})
+        repairs = result.get('highlights')
+        for item in repairs if isinstance(repairs, list) else []:
+            if isinstance(item, dict) and isinstance(item.get('url'), str) and item['url'] in missing:
+                article = missing[item['url']]
+                article.highlight = validated_highlight(article.summary, item.get('highlight'))
+    incomplete = [article.url for article in articles if not article.highlight]
+    if incomplete:
+        raise RuntimeError(f'LLM did not select a valid body highlight for: {incomplete}')
 
     digest_summary, digest_usage, digest_model = generate_digest_summary(
         endpoint=endpoint,
@@ -1561,6 +1594,11 @@ def render_html(
         ])
         for article in section_articles:
             escaped_url = html.escape(article.url, quote=True)
+            body_html = html.escape(article.summary)
+            if validated_highlight(article.summary, article.highlight):
+                before, phrase, after = article.summary.partition(article.highlight.strip())
+                body_html = (html.escape(before) + '<mark style="background-color:#FEF9C3;color:#111827;">'
+                             + html.escape(phrase) + '</mark>' + html.escape(after))
             review = f'AI锐评：{html.escape(article.review)}'
             is_focus = section == '🔥 今日焦点'
             card_style = (
@@ -1583,7 +1621,7 @@ def render_html(
                 '<h3 style="font-size:15px;font-weight:700;margin:8px 0 6px;line-height:1.6;">' if is_focus else '<h3 style="font-size:15px;font-weight:700;margin:0 0 6px;line-height:1.6;">',
                 f'<a href="{escaped_url}" style="color:#2563EB;text-decoration:none;">{html.escape(article.title)}</a>',
                 '</h3>',
-                f'<p data-role="news-body" style="font-size:14px;line-height:2;color:#475569;margin:0 0 8px;">{html.escape(article.summary)}</p>',
+                f'<p data-role="news-body" style="font-size:14px;line-height:2;color:#475569;margin:0 0 8px;">{body_html}</p>',
                 '<table width="100%" cellpadding="0" cellspacing="0"><tr><td style="padding:8px 12px;background-color:#fffbeb;border-left:3px solid #f59e0b;border-radius:0 4px 4px 0;">',
                 f'<p style="font-size:13px;color:#6B7280;font-style:italic;margin:0;line-height:1.8;">{review}</p>',
                 '</td></tr></table>',

@@ -14,6 +14,7 @@ python3 skill/scripts/validate_html_quality.py \
   --path skill/samples/2026-06-24.html
 
 python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+python3 -m unittest discover -s tests -p 'test_news_*.py'
 
 test -x "$(command -v ffmpeg)"
 test -x "$(command -v ffprobe)"

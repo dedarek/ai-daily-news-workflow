@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 
-SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+SCRIPTS_DIR = Path(__file__).resolve().parents[1] / 'scripts'
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
@@ -101,6 +101,9 @@ class LlmProviderTests(unittest.TestCase):
                 return {'articles': []}, {}, 'lenovo:test-model'
             if task_name == 'digest_summary':
                 return {'summary': '今日新闻摘要'}, {}, 'lenovo:test-model'
+            if task_name.startswith('highlight_repair_'):
+                return {'highlights': [{'url': item.url, 'highlight': '降级编辑输入'}
+                                       for item in candidates]}, {}, 'lenovo:test-model'
             raise AssertionError(f'unexpected task: {task_name}')
 
         with (
@@ -124,6 +127,7 @@ class LlmProviderTests(unittest.TestCase):
         self.assertEqual(len(dialogue), 1)
         self.assertEqual(summary, '今日新闻摘要')
         self.assertTrue(all(article.title for article in articles))
+        self.assertTrue(all(article.highlight == '降级编辑输入' for article in articles))
 
     def test_provider_chain_is_lenovo_only(self) -> None:
         providers = pipeline.llm_provider_chain(
@@ -165,6 +169,7 @@ class LlmProviderTests(unittest.TestCase):
 
         with (
             patch.dict(pipeline.os.environ, env, clear=True),
+            patch.object(pipeline.ssl, '_create_unverified_context', return_value=None),
             patch.object(pipeline, 'urlopen', return_value=lenovo_response) as mocked_open,
         ):
             endpoint, models = pipeline.llm_config()
