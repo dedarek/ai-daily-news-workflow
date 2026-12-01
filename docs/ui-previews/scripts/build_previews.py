@@ -157,7 +157,7 @@ def make_aligned_banners() -> None:
 
 def highlight_body(item: dict) -> str:
     markup = render_highlights(item['summary'], item['highlights'])
-    if '<strong ' not in markup:
+    if 'data-role="news-highlight"' not in markup:
         raise ValueError(f'Highlight missing from preview body: {item["url"]}')
     return markup
 
@@ -214,7 +214,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
     1. 完整恢复建筑级 2px 直角黑线网格、暖纸灰背景、AI SIGNAL INDEX + 朱红大数字撞色报头、/CODE 栏目横幅、左栏大数字+域名锚点轨、头条社论引语式锐评与深黑页脚；
     2. 中文和拉丁字符共用中文优先字体栈，等宽字体用于英文标签；
     3. 全局摘要 [00] OVERVIEW 保持无圆角硬黑线通栏舱位，内部做成 4 行瑞士网格结构化解码；
-    4. 左栏锁死 92px 垂直网格线纹丝不动，右栏有图时嵌直角硬黑框等宽配图 + FIG 图注，正文以粗体标出重点。
+    4. 左栏锁死 92px 垂直网格线纹丝不动，右栏有图时嵌直角硬黑框等宽配图 + FIG 图注，正文以淡黄底标出重点。
     """
     active_secs = [s for s in data['sections'] if s['items']]
     total = sum(len(s['items']) for s in active_secs)
@@ -471,7 +471,7 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
     1. 统一清爽现代字体栈，正文两端对齐；
     2. 顶部保留备受欢迎的「今日赛道彩色光谱条」+ 结构化 4 点速览清单；
     3. 去掉任何左右参差缩进，全篇卡片、图片、段落 100% 严格对齐同一左右边界（624px 净宽）；
-    4. 正文关键突破用粗体标出，视觉重心清晰自然。
+    4. 正文关键突破用淡黄底标出。
     """
     active_secs = [s for s in data['sections'] if s['items']]
     total = sum(len(s['items']) for s in active_secs)
@@ -716,8 +716,8 @@ def build_index() -> str:
   <div class="bar">
     <div style="font-weight:700;font-size:15px;">✨ AI 日报改版预览台（原版瑞士网格已恢复 + 真实配图 + 重点高亮）</div>
     <div class="tabs">
-      <button class="tab active" data-src="plan-1-swiss-grid-img.html" data-desc="方案 1【瑞士先锋网格志 · 带图版】：已完整还原建筑级黑线网格 + 朱红撞色报头 + 左栏大数字/域名锚点轨 + 社论引语锐评，融合结构化解码、粗体标注重点与硬黑框真实配图。">⭐ 方案 1（瑞士先锋网格 · 带图）</button>
-      <button class="tab" data-src="plan-2-signal-pulse-img.html" data-desc="方案 2【清爽光谱 · 带图版】：顶部赛道彩色光谱条 + 4 条结构化导读 + 正文粗体标注重点 + 等宽真实配图混排。">⭐ 方案 2（清爽光谱 · 带图）</button>
+      <button class="tab active" data-src="plan-1-swiss-grid-img.html" data-desc="方案 1【瑞士先锋网格志 · 带图版】：黑线网格、朱红报头、分栏编号和原文配图。淡黄底标出正文重点。">⭐ 方案 1（瑞士先锋网格 · 带图）</button>
+      <button class="tab" data-src="plan-2-signal-pulse-img.html" data-desc="方案 2【清爽光谱 · 带图版】：顶部栏目色条、4 条导读和等宽原文配图。淡黄底标出正文重点。">⭐ 方案 2（清爽光谱 · 带图）</button>
       <button class="tab" data-src="plan-1-swiss-grid.html" data-desc="方案 1【瑞士先锋网格志 · 纯文版】：无配图时的瑞士网格排版对照。">方案 1（纯文版）</button>
       <button class="tab" data-src="plan-2-signal-pulse.html" data-desc="方案 2【清爽光谱 · 纯文版】：无配图时的严整排版对照。">方案 2（纯文版）</button>
       <button class="tab" data-src="baseline-current.html" data-desc="当前线上模板（v4）：原版对比参考。">原版对比</button>
@@ -729,7 +729,7 @@ def build_index() -> str:
     </div>
   </div>
   <div class="desc-bar">
-    <span id="descText"><strong>本版改进：</strong>方案 1【瑞士先锋网格志 · 带图版】：已完整还原建筑级黑线网格 + 朱红撞色报头 + 左栏大数字/域名锚点轨 + 社论引语锐评，融合结构化解码、粗体标注重点与硬黑框真实配图。</span>
+    <span id="descText"><strong>本版改进：</strong>方案 1【瑞士先锋网格志 · 带图版】：黑线网格、朱红报头、分栏编号和原文配图。淡黄底标出正文重点。</span>
     <span>纯 Table 邮件安全 · Outlook 直发兼容</span>
   </div>
   <div class="stage">

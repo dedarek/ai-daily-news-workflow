@@ -32,5 +32,11 @@ def render_highlights(body: str, value: object) -> str:
     remaining = body
     for phrase in validated_highlights(body, value):
         before, _, remaining = remaining.partition(phrase)
-        parts.extend([html.escape(before), f'<strong style="font-weight:700;color:#111827;">{html.escape(phrase)}</strong>'])
+        parts.extend([
+            html.escape(before),
+            '<span data-role="news-highlight" style="background-color:#FEF3C7;color:#1F2937;'
+            'font-weight:400;padding:1px 2px;border-radius:2px;'
+            '-webkit-box-decoration-break:clone;box-decoration-break:clone;">',
+            html.escape(phrase), '</span>',
+        ])
     return ''.join(parts) + html.escape(remaining)
