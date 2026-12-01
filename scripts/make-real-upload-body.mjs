@@ -93,11 +93,13 @@ const KNOWN_CATEGORY_LABELS = new Set([
   "Agent & 工具",
   "Agent&工具",
   "商业融资",
+  "商业&融资",
 ]);
 
 function normalizeCategoryLabel(value) {
   const label = String(value || "").replace(/^[🔥🚀💼💡🔓🤖💰]\s*/u, "").trim();
   if (!label) return "焦点";
+  if (/^商业\s*&\s*融资$/u.test(label)) return "商业&融资";
   return label === "今日焦点" ? "焦点" : label;
 }
 
@@ -107,7 +109,8 @@ function categoryHeading(line) {
   if (emojiMatch) {
     return normalizeCategoryLabel(emojiMatch[2] || "焦点");
   }
-  return KNOWN_CATEGORY_LABELS.has(trimmed) ? normalizeCategoryLabel(trimmed) : null;
+  const label = normalizeCategoryLabel(trimmed);
+  return trimmed && KNOWN_CATEGORY_LABELS.has(label) ? label : null;
 }
 
 function parseNewsText(raw) {

@@ -30,7 +30,7 @@ from news_dedup import (
     recent_sent_articles,
 )
 from news_sources import collect_news_sources
-from news_brief import group_brief
+from news_brief import brief_text, group_brief, section_label
 from news_highlights import FONT_STACK, render_highlights, validated_highlights
 from news_sources.base import canonical_url
 from prompt_loader import prompt_template as prompt_template_from_file
@@ -261,7 +261,7 @@ def section_for(source_heading: str, index: int) -> str:
 
 
 def normalize_section_label(raw: object) -> str:
-    label = clean_text(str(raw or ''))
+    label = section_label(clean_text(str(raw or '')))
     if label in SECTION_ORDER:
         return label
     plain_label = re.sub(r'^[^\w\u4e00-\u9fff]+', '', label).strip()
@@ -818,11 +818,14 @@ def validated_brief(items: object, section: str, article_ids: set[int]) -> list[
         if type(article_id) is not int or article_id not in article_ids or article_id in selected:
             raise ValueError(f'{section}引用了重复或非本栏的稿件编号')
         headline, detail = item.get('headline'), item.get('detail')
-        if not all(isinstance(text, str) and text.strip() for text in (headline, detail)):
+        if not all(isinstance(text, str) for text in (headline, detail)):
+            raise ValueError('brief needs both a headline and a detail')
+        headline, detail = brief_text(headline), brief_text(detail)
+        if not headline or not detail:
             raise ValueError('brief needs both a headline and a detail')
         selected.add(article_id)
         brief.append({'article_id': article_id, 'section': section,
-                      'headline': headline.strip(), 'detail': detail.strip()})
+                      'headline': headline, 'detail': detail})
     return brief
 
 
@@ -836,7 +839,7 @@ def generate_section_briefs(
 ) -> tuple[list[dict], list[dict]]:
     groups = {}
     for article_id, article in enumerate(articles, 1):
-        groups.setdefault(article.section, []).append({'article_id': article_id, 'title': article.title, 'body': article.summary})
+        groups.setdefault(section_label(article.section), []).append({'article_id': article_id, 'title': article.title, 'body': article.summary})
     options = dict(endpoint=endpoint, models=models, api_key=api_key, system_prompt=system_prompt)
     brief, calls = [], []
     for section, stories in groups.items():
@@ -1690,7 +1693,7 @@ def render_html(
     display_date = f'{dt.year}年{dt.month}月{dt.day}日 星期{weekdays[dt.weekday()]}'
     grouped = {section: [] for section in SECTION_ORDER}
     for article in articles:
-        grouped.setdefault(article.section, []).append(article)
+        grouped.setdefault(section_label(article.section), []).append(article)
 
     parts = [
         '<!DOCTYPE html>',
@@ -1717,7 +1720,7 @@ def render_html(
         for index, (section, stories) in enumerate(groups.items(), 1):
             parts.append(
                 f'<div data-role="brief-section" style="color:#64748b;font-size:12px;">'
-                f'{index:02d} {html.escape(section.split(" ", 1)[-1])}</div>'
+                f'{index:02d} {html.escape(brief_text(section))}</div>'
             )
             for item in stories:
                 parts.append(f'<p data-role="brief-item" style="color:#374151;font-size:14px;line-height:1.65;margin:0 0 6px;font-family:{FONT_STACK};">'

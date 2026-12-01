@@ -12,6 +12,22 @@ from news_sources.collector import merge_round_robin
 
 
 class EditorialTests(unittest.TestCase):
+    def test_brief_strips_emoji_and_normalizes_legacy_finance_label(self):
+        article = pipeline.Article('融资', '正文', 'https://example.org/news', '💰 商业 & 融资')
+        row = {'article_id': 1, 'headline': '📢 融资 5 亿', 'detail': '🇨🇳 新进展 👩🏽‍💻 4.7% 1️⃣'}
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'issue.html'
+            pipeline.render_html('2026-12-01', '2026-12-01', [article], output, '', [dict(row, section='💰 商业&融资')])
+            page = output.read_text(encoding='utf-8')
+            brief = page.split('30 秒速览 [01]', 1)[1].split('</td></tr>', 1)[0]
+            self.assertIn('01 商业&amp;融资', brief)
+            self.assertIn('融资 5 亿</strong> · 新进展 4.7%', brief)
+            self.assertFalse(any(symbol in brief for symbol in ('💰', '📢', '🇨🇳', '👩', '1️⃣')))
+            self.assertIn('💰 商业&amp;融资</h2>', page)
+        self.assertEqual(pipeline.normalize_section_label(article.section), '💰 商业&融资')
+        with self.assertRaises(ValueError):
+            pipeline.validated_brief([dict(row, headline='🔥')], article.section, {1})
+
     def test_brief_covers_actual_sections_and_retries_missing_or_repeated_stories(self):
         sections = [*pipeline.SECTION_ORDER[:7], '本期新增栏目', '本期新增栏目']
         articles = [pipeline.Article(str(index), '正文', f'https://example.org/{index}', section)

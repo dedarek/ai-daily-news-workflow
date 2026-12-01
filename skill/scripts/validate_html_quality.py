@@ -139,12 +139,13 @@ def validate_path(path: Path, *, label: str) -> tuple[list[str], list[str]]:
         '💡 前沿研究',
         '🔓 开源热榜',
         '🤖 Agent & 工具',
-        '💰 商业 & 融资',
+        '💰 商业&融资',
         '🇨🇳 国内 AI',
     ]
     idx_map = {name: i for i, name in enumerate(preferred_order)}
     idx_map['📜 政策监管'] = idx_map['📜 政策 & 监管']
     idx_map['🤖 智能工具'] = idx_map['🤖 Agent & 工具']
+    idx_map['💰 商业 & 融资'] = idx_map['💰 商业&融资']
     filtered_h2 = [t for t in h2_titles if t in idx_map]
     if filtered_h2:
         if filtered_h2[0] != '🔥 今日焦点':

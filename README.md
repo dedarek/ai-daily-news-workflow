@@ -274,7 +274,7 @@ https://hex2077.dev/docs/YYYY-MM/YYYY-MM-DD/
 5. 💡 前沿研究
 6. 🔓 开源热榜
 7. 🤖 Agent & 工具
-8. 💰 商业 & 融资
+8. 💰 商业&融资
 9. 🇨🇳 国内 AI
 
 ---

@@ -22,7 +22,7 @@ from PIL import Image, ImageDraw, ImageFont
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / 'scripts'))
 from news_highlights import FONT_STACK, render_highlights
-from news_brief import group_brief
+from news_brief import brief_text, group_brief, section_label
 
 SAMPLE_PATH = REPO_ROOT / 'skill' / 'samples' / '2026-06-21.html'
 OUT_DIR = REPO_ROOT / 'docs' / 'ui-previews'
@@ -257,7 +257,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
     bullet_rows = []
     groups = group_brief((section['title'] for section in active_secs), data['brief']) if data.get('brief') else {}
     for idx, (sec_key, stories) in enumerate(groups.items()):
-        _, section_name, mod_color, _, _, _ = SWISS_PALETTE.get(sec_key, ('NEWS', sec_key, '#374151', '', '', ''))
+        _, section_name, mod_color, _, _, _ = SWISS_PALETTE.get(sec_key, ('NEWS', brief_text(sec_key), '#374151', '', '', ''))
         b_bottom = 'border-bottom:1px solid #E5E7EB;' if idx < len(groups) - 1 else ''
         # 注意内部闭合使用 </td>\n</tr> 避免触发流水线 insert_after_summary 对字面量 </td></tr> 的提前匹配
         bullet_rows.append(
@@ -281,7 +281,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
     num = 0
     fig_no = 0
     for sec in active_secs:
-        icon, _, original_name = sec['title'].partition(' ')
+        icon, _, original_name = section_label(sec['title']).partition(' ')
         en_code, section_name, accent, _, sep_bg, sep_border = SWISS_PALETTE.get(
             sec['title'], ('NEWS', original_name, '#0052FF', '#EEF4FF', '#E4EEFF', '#BFDBFE')
         )
@@ -654,7 +654,7 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
   <tr><td style="padding:22px 36px 18px;">
     <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#FFFFFF;border:1px solid #E2E8F0;border-top:3px solid #4F46E5;border-radius:12px;">
       <tr><td style="padding:18px 22px;font-family:{FONT_STACK};">
-        <p style="margin:0 0 12px;font-size:14px;font-weight:700;color:#0F172A;font-family:{FONT_STACK};">⚡ 今日核心看点（30 秒速览）</p>
+        <p style="margin:0 0 12px;font-size:14px;font-weight:700;color:#0F172A;font-family:{FONT_STACK};">今日核心看点（30 秒速览）</p>
         {''.join(bullet_rows)}
       </td></tr>
     </table>
