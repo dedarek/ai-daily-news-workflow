@@ -42,13 +42,13 @@ SEC_PALETTE = {
 }
 
 SWISS_PALETTE = {
-    '🔥 今日焦点': ('FOCUS', '焦点', '#FF3B30', '#FFF1F0', '#FFE8E6', '#FECDD3'),
-    '🚀 产品发布': ('SHIP', '产品', '#0052FF', '#EEF4FF', '#E4EEFF', '#BFDBFE'),
-    '💼 行业动态': ('MARKET', '行业', '#0F766E', '#F0FDFA', '#DCFCE7', '#99F6E4'),
-    '📜 政策 & 监管': ('POLICY', '监管', '#6D28D9', '#F5F3FF', '#EDE9FE', '#DDD6FE'),
-    '💡 前沿研究': ('PAPER', '研究', '#0284C7', '#F0F9FF', '#E0F2FE', '#BAE6FD'),
-    '🔓 开源热榜': ('OSS', '开源', '#059669', '#ECFDF5', '#DDF7EC', '#A7F3D0'),
-    '🤖 Agent & 工具': ('AGENT', '智能体', '#4338CA', '#EEF2FF', '#E2E8FF', '#C7D2FE'),
+    '🔥 今日焦点': ('FOCUS', '今日焦点', '#FF3B30', '#FFF1F0', '#FFE8E6', '#FECDD3'),
+    '🚀 产品发布': ('SHIP', '产品发布', '#0052FF', '#EEF4FF', '#E4EEFF', '#BFDBFE'),
+    '💼 行业动态': ('MARKET', '行业动态', '#0F766E', '#F0FDFA', '#DCFCE7', '#99F6E4'),
+    '📜 政策 & 监管': ('POLICY', '政策监管', '#6D28D9', '#F5F3FF', '#EDE9FE', '#DDD6FE'),
+    '💡 前沿研究': ('PAPER', '前沿研究', '#0284C7', '#F0F9FF', '#E0F2FE', '#BAE6FD'),
+    '🔓 开源热榜': ('OSS', '开源热榜', '#059669', '#ECFDF5', '#DDF7EC', '#A7F3D0'),
+    '🤖 Agent & 工具': ('AGENT', '智能工具', '#4338CA', '#EEF2FF', '#E2E8FF', '#C7D2FE'),
 }
 
 
@@ -232,19 +232,19 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
 
     bullet_rows = []
     for idx, (sec_key, headline, desc) in enumerate(SUMMARY_BULLETS):
-        _en, cn_mod, mod_color, _, _, _ = SWISS_PALETTE.get(sec_key, ('NEWS', '资讯', '#0052FF', '#EEF4FF', '#E4EEFF', '#BFDBFE'))
+        _, section_name, mod_color, _, _, _ = SWISS_PALETTE[sec_key]
         b_bottom = 'border-bottom:1px solid #E5E7EB;' if idx < len(SUMMARY_BULLETS) - 1 else ''
         # 注意内部闭合使用 </td>\n</tr> 避免触发流水线 insert_after_summary 对字面量 </td></tr> 的提前匹配
         bullet_rows.append(
             f'<tr>'
-            f'<td class="summary-label" width="111" valign="top" style="box-sizing:border-box;width:111px;padding:8px 0;border-right:1px solid #E5E7EB;{b_bottom}white-space:nowrap;font-family:{FONT_STACK};">'
-            f'<span style="font-family:{FONT_STACK};font-size:11px;font-weight:700;color:#6B7280;">0{idx + 1}</span>'
-            f'<span style="display:inline-block;width:6px;height:6px;background-color:{mod_color};vertical-align:middle;margin:0 5px 1px 6px;"></span>'
-            f'<span style="font-size:11px;font-weight:700;color:#111827;">{cn_mod}</span>'
+            f'<td class="summary-label" width="111" valign="top" style="box-sizing:border-box;width:111px;padding:6px 0;border-right:1px solid #E5E7EB;{b_bottom}white-space:nowrap;font-family:{FONT_STACK};font-size:11px;font-weight:700;line-height:1.5;">'
+            f'<span style="color:#6B7280;">{idx + 1:02d}</span>'
+            f'<span aria-hidden="true" style="display:inline-block;width:16px;height:3px;background-color:{mod_color};vertical-align:middle;margin-left:6px;"></span><br>'
+            f'<span style="font-size:12px;color:#111827;">{section_name}</span>'
             f'</td>\n'
-            f'<td class="summary-copy" valign="top" style="padding:8px 0 8px 20px;background-color:#FFFFFF;{b_bottom}font-size:14px;line-height:1.72;color:#4B5563;font-family:{FONT_STACK};">'
-            f'<strong style="color:#111827;font-weight:700;">{headline}</strong>'
-            f'<span style="color:#9CA3AF;"> · </span>{desc}'
+            f'<td class="summary-copy" valign="top" style="padding:6px 0 6px 20px;background-color:#FFFFFF;{b_bottom}font-size:14px;line-height:1.55;color:#4B5563;font-family:{FONT_STACK};">'
+            f'<strong style="color:#111827;font-weight:700;">{html.escape(headline)}</strong><br>'
+            f'{html.escape(desc)}'
             f'</td>\n'
             f'</tr>'
         )
@@ -253,12 +253,13 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
     num = 0
     fig_no = 0
     for sec in active_secs:
-        en_code, cn_short, accent, soft_bg, sep_bg, sep_border = SWISS_PALETTE.get(
-            sec['title'], ('NEWS', '资讯', '#0052FF', '#EEF4FF', '#E4EEFF', '#BFDBFE')
+        icon, _, original_name = sec['title'].partition(' ')
+        en_code, section_name, accent, soft_bg, sep_bg, sep_border = SWISS_PALETTE.get(
+            sec['title'], ('NEWS', original_name, '#0052FF', '#EEF4FF', '#E4EEFF', '#BFDBFE')
         )
         is_focus = sec['title'] == '🔥 今日焦点'
 
-        sec_html_parts.append(swiss_section_header(en_code, sec['title'], len(sec['items']), accent,
+        sec_html_parts.append(swiss_section_header(en_code, f'{icon} {section_name}', len(sec['items']), accent,
                                                   '#FFF5F5' if is_focus else '#F8FAFC'))
 
         for idx, item in enumerate(sec['items']):
@@ -378,8 +379,8 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
   .section-code {{ width: auto !important; padding: 3px 6px !important; }}
   .section-count {{ padding: 8px 0 8px 10px !important; }}
   .summary-label, .summary-copy {{ display: block; width: auto !important; }}
-  .summary-label {{ padding: 8px 0 0 !important; border: 0 !important; }}
-  .summary-copy {{ padding: 2px 0 8px !important; }}
+  .summary-label {{ padding: 6px 0 0 !important; border: 0 !important; }}
+  .summary-copy {{ padding: 2px 0 6px !important; }}
   .issue-meta, .masthead-title {{ padding-left: 0 !important; }}
   .issue-brand {{ padding-right: 0 !important; }}
   p[data-role="news-body"] {{ line-height: 1.75 !important; }}
@@ -419,7 +420,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
   </td></tr>
 
 {swiss_section_header('BRIEF', '30 秒速览', len(SUMMARY_BULLETS), '#374151')}
-  <tr><td style="padding:22px 36px 18px;padding-left:30px;padding-right:30px;background-color:#FFFFFF;">
+  <tr><td style="padding:22px 36px 18px;padding:12px 30px 10px;background-color:#FFFFFF;">
     <table width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;background-color:#FFFFFF;">
       {''.join(bullet_rows)}
     </table>
