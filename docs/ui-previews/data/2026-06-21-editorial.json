@@ -1,0 +1,40 @@
+{
+  "https://www.instagram.com/reel/DZt0MDhz42M/": {
+    "highlight": "60 秒完成的一次性成像体验"
+  },
+  "https://techcrunch.com/2026/06/19/he-made-your-free-video-player-run-smoothly-now-hes-doing-that-for-robots/": {
+    "highlight": "“实时控制远程设备”的基础设施"
+  },
+  "https://www.wsj.com/business/accenture-takes-a-hit-on-worsening-outlook-and-cloudy-ai-future-73eb8bfb": {
+    "highlight": "股价一度下跌约 18%"
+  },
+  "https://www.reuters.com/technology/norway-imposes-near-ban-ai-elementary-school-2026-06-19/": {
+    "highlight": "面向小学阶段的原则接近“普遍禁止”"
+  },
+  "https://arxiv.org/abs/2606.16122": {
+    "highlight": "追平或超过同家族 27B 模型"
+  },
+  "https://arxiv.org/abs/2606.20274": {
+    "highlight": "“开放世界鲁棒性 + 运动学可行性”"
+  },
+  "https://arxiv.org/abs/2603.28387": {
+    "highlight": "F1 就能提升最高 58%"
+  },
+  "https://arxiv.org/abs/2606.10616": {
+    "highlight": "受约束的随机优化"
+  },
+  "https://github.com/Kilo-Org/kilocode": {
+    "highlight": "覆盖 VS Code、JetBrains、CLI"
+  },
+  "https://github.com/withastro/flue": {
+    "highlight": "可控性、隔离性和运维接口"
+  },
+  "https://www.anthropic.com/institute/recursive-self-improvement": {
+    "highlight": "算力、验证链路和安全控制"
+  },
+  "https://github.com/BuilderIO/agent-native": {
+    "highlight": "把它写进产品架构本身",
+    "section": "🤖 Agent & 工具",
+    "summary": "Builder.io 开源的 Agent-Native 试图解决一个很现实的问题：很多 Agent 产品现在只是“贴着应用聊天”，而不是真的活在应用系统里。它提供 actions、SQL-backed state、identity、tools、skills、jobs、observability 和 UI surfaces 这些原语，强调一套 action 能同时被 UI、agent、HTTP API、MCP、A2A 和 CLI 复用。项目文档还把“同一数据库、同一状态、人与 Agent 实时协同编辑”作为核心卖点，并给出 calendar、content、slides、analytics 等成套模板。开发者还可安装 visual-plan 和 visual-recap，在编码前规划、编码后复盘。这个思路的价值在于，它不把 Agent 当外挂，而是把它写进产品架构本身；一旦这种模式成熟，很多 SaaS 的设计会从“给用户一个页面”转向“给用户一个能被调用、也能主动行动的系统”。"
+  }
+}

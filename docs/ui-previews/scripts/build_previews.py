@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import html
+import json
 import math
 import re
 import shutil
@@ -17,34 +18,6 @@ ASSET_DIR = OUT_DIR / 'assets'
 FONT_STACK = "-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei UI','Microsoft YaHei','Helvetica Neue',Arial,sans-serif"
 MONO_STACK = "'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
 NUM_STACK = "'Segoe UI','Helvetica Neue',Arial,sans-serif"
-
-# 为 2026-06-21 真实样本的每篇正文配置 1-2 个精准划重点短语（后续线上可由 LLM 在摘要中用 **...** 直接生成）
-HIGHLIGHTS = [
-    '60 秒完成的一次性成像体验',
-    '争夺一类极其稀缺的高价值真实世界数据入口',
-    '“实时控制远程设备”的基础设施',
-    '直接影响动作闭环和安全边界',
-    '股价一度下跌约 18%',
-    '对旧有服务结构的侵蚀',
-    '面向小学阶段的原则接近“普遍禁止”',
-    '分层限制和教师主导的使用框架',
-    '在中间推理步骤里穿插点或框的显式标注',
-    '追平或超过同家族 27B 模型',
-    '连续能量场',
-    '“开放世界鲁棒性 + 运动学可行性”',
-    'F1 就能提升最高 58%',
-    '可能根本没有对应的可信推理',
-    '受约束的随机优化',
-    '可量化、可优化、可部署的系统层能力',
-    '覆盖 VS Code、JetBrains、CLI 乃至云端运行的开源 coding agent 平台',
-    '把生成、修改、评审、持续协作这些动作真正接成一套可重复流程',
-    '把可控性、隔离性和运维接口一次性补齐',
-    '“平台化脚手架 + 领域模板”的分工模式',
-    '智能体能否直接参与设计、测试甚至改良下一代模型',
-    '算力、验证链路和安全控制',
-    '一套 action 能同时被 UI、agent、HTTP API、MCP、A2A 和 CLI 复用',
-    '不把 Agent 当外挂，而是把它写进产品架构本身',
-]
 
 SUMMARY_BULLETS = [
     ('🔥 今日焦点', 'Midjourney 押注 60 秒全身超声扫描仪', '跳出文生图内卷，切入无辐射体检硬件与稀缺真实医疗数据入口。'),
@@ -179,25 +152,16 @@ def make_aligned_banners() -> None:
     img.save(ASSET_DIR / 'wide-kilocode.jpg', quality=90)
 
 
-def highlight_body(raw_text: str, style_str: str) -> str:
-    escaped = html.escape(raw_text)
-    count = 0
-    for phrase in HIGHLIGHTS:
-        esc_phrase = html.escape(phrase)
-        if esc_phrase in escaped:
-            escaped = escaped.replace(
-                esc_phrase,
-                f'<span style="{style_str}">{esc_phrase}</span>',
-                1,
-            )
-            count += 1
-            if count >= 2:
-                break
-    return escaped
+def highlight_body(item: dict, style_str: str) -> str:
+    before, phrase, after = item['summary'].partition(item['highlight'])
+    if not phrase:
+        raise ValueError(f'Highlight missing from preview body: {item["url"]}')
+    return html.escape(before) + f'<mark style="{style_str}">{html.escape(phrase)}</mark>' + html.escape(after)
 
 
 def parse_sample(path: Path) -> dict:
     raw = path.read_text(encoding='utf-8')
+    editorial = json.loads((OUT_DIR / 'data' / f'{path.stem}-editorial.json').read_text(encoding='utf-8'))
     display_date = html.unescape(re.search(r'<p style="color:rgba\(255,255,255,0\.85\)[^>]*>(.*?)</p>', raw, re.S).group(1)).strip()
     image_map = {
         'techcrunch.com': ('assets/real-kyber.jpg', '图源：TechCrunch 原文配图'),
@@ -220,6 +184,9 @@ def parse_sample(path: Path) -> dict:
             rm = re.search(r'AI锐评：(.*?)</p>', card, re.S)
             if tm and bm:
                 url = html.unescape(tm.group(1)).strip()
+                entry = editorial[url]
+                if entry.get('section', sec_title) != sec_title:
+                    continue
                 img_src, img_cap = None, ''
                 for k, v in image_map.items():
                     if k in url:
@@ -229,7 +196,8 @@ def parse_sample(path: Path) -> dict:
                     'title': html.unescape(tm.group(2)).strip(),
                     'url': url,
                     'domain': urlparse(url).netloc.replace('www.', ''),
-                    'summary': html.unescape(bm.group(1)).strip(),
+                    'summary': entry.get('summary') or html.unescape(bm.group(1)).strip(),
+                    'highlight': entry['highlight'],
                     'review': html.unescape(rm.group(1)).strip() if rm else '',
                     'image': img_src,
                     'caption': img_cap,
@@ -280,7 +248,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
             f'</tr>'
         )
 
-    hl_style = 'background-color:#FEF9C3;color:#111827;padding:1px 4px;border-radius:2px;font-weight:600;'
+    hl_style = 'background-color:#FEF9C3;color:#111827;'
     sec_html_parts = []
     num = 0
     fig_no = 0
@@ -311,7 +279,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
             num += 1
             u = html.escape(item['url'], quote=True)
             t = html.escape(item['title'])
-            b_rich = highlight_body(item['summary'], hl_style)
+            b_rich = highlight_body(item, hl_style)
             r = html.escape(item['review'])
             d = html.escape(item['domain'])
             img_src = item.get('image') if with_images else None
@@ -546,7 +514,7 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
             num += 1
             u = html.escape(item['url'], quote=True)
             t = html.escape(item['title'])
-            b_rich = highlight_body(item['summary'], hl_style)
+            b_rich = highlight_body(item, hl_style)
             r = html.escape(item['review'])
             d = html.escape(item['domain'])
             img_src = item.get('image') if with_images else None
