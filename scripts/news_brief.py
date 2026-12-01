@@ -1,3 +1,4 @@
+import html
 import re
 
 from emoji import replace_emoji
@@ -5,6 +6,10 @@ from emoji import replace_emoji
 
 def section_label(label):
     return re.sub(r'商业\s*&\s*融资', '商业&融资', label)
+
+
+def section_heading_html(label):
+    return html.escape(label.removeprefix('🇨🇳 '))
 
 
 def brief_text(text):

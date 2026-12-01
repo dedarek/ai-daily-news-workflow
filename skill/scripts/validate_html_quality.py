@@ -143,6 +143,7 @@ def validate_path(path: Path, *, label: str) -> tuple[list[str], list[str]]:
         '🇨🇳 国内 AI',
     ]
     idx_map = {name: i for i, name in enumerate(preferred_order)}
+    idx_map['国内 AI'] = idx_map['🇨🇳 国内 AI']
     idx_map['📜 政策监管'] = idx_map['📜 政策 & 监管']
     idx_map['🤖 智能工具'] = idx_map['🤖 Agent & 工具']
     idx_map['💰 商业 & 融资'] = idx_map['💰 商业&融资']

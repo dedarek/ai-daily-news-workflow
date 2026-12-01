@@ -22,7 +22,8 @@ from PIL import Image, ImageDraw, ImageFont
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / 'scripts'))
 from news_highlights import FONT_STACK, render_highlights
-from news_brief import brief_text, group_brief, section_label
+from news_images import email_image_url
+from news_brief import brief_text, group_brief, section_heading_html, section_label
 
 SAMPLE_PATH = REPO_ROOT / 'skill' / 'samples' / '2026-06-21.html'
 OUT_DIR = REPO_ROOT / 'docs' / 'ui-previews'
@@ -49,6 +50,8 @@ SWISS_PALETTE = {
     '💡 前沿研究': ('PAPER', '前沿研究', '#0284C7', '#F0F9FF', '#E0F2FE', '#BAE6FD'),
     '🔓 开源热榜': ('OSS', '开源热榜', '#059669', '#ECFDF5', '#DDF7EC', '#A7F3D0'),
     '🤖 Agent & 工具': ('AGENT', '智能工具', '#4338CA', '#EEF2FF', '#E2E8FF', '#C7D2FE'),
+    '💰 商业&融资': ('FUND', '商业&融资', '#176B59', '#F1FAF6', '#E5F4EE', '#BEDDD0'),
+    '🇨🇳 国内 AI': ('CN', '国内 AI', '#8A402D', '#FFF6F1', '#FCECE5', '#E9C8BD'),
 }
 
 
@@ -156,7 +159,7 @@ def make_aligned_banners() -> None:
 
 
 def highlight_body(item: dict) -> str:
-    markup = render_highlights(item['summary'], item['highlights'])
+    markup = render_highlights(item['summary'], item.get('highlight') or item['highlights'])
     if 'data-role="news-highlight"' not in markup:
         raise ValueError(f'Highlight missing from preview body: {item["url"]}')
     return markup
@@ -207,11 +210,13 @@ def parse_sample(path: Path) -> dict:
 
 def swiss_section_header(code: str, title: str, count: int | None, accent: str, background: str = '#F8FAFC') -> str:
     badge = f'[{count:02d}]' if count is not None else ''
+    if code == 'BRIEF':
+        badge = f'{count} 栏'
     return f'''
 <tr><td style="padding:0;border-top:2px solid #111827;border-bottom:1px solid #111827;background-color:{background};">
   <table width="100%" cellpadding="0" cellspacing="0"><tr class="section-heading">
-    <td class="section-code" width="141" style="box-sizing:border-box;width:141px;padding:10px 12px 10px 30px;background-color:{accent};color:#FFFFFF;font-family:{MONO_STACK};font-size:11px;font-weight:700;letter-spacing:1.2px;">/{code}</td>
-    <td class="section-title" style="padding:10px 20px;font-family:{FONT_STACK};"><h2 style="margin:0;font-size:16px;font-weight:700;color:#111827;font-family:{FONT_STACK};">{html.escape(title)}</h2></td>
+    <td class="section-code" width="98" style="width:98px;padding:10px 12px 10px 30px;background-color:{accent};color:#FFFFFF;font-family:{MONO_STACK};font-size:11px;font-weight:700;letter-spacing:1.2px;">/{code}</td>
+    <td class="section-title" style="padding:10px 20px;font-family:{FONT_STACK};"><h2 style="margin:0;font-size:16px;font-weight:700;color:#111827;font-family:{FONT_STACK};">{section_heading_html(title)}</h2></td>
     <td class="section-count" align="right" style="padding:10px 30px 10px 0;font-family:{MONO_STACK};font-size:11px;color:#6B7280;">{badge}</td>
   </tr></table>
 </td></tr>'''
@@ -243,7 +248,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
     1. 完整恢复建筑级 2px 直角黑线网格、暖纸灰背景、AI SIGNAL INDEX + 朱红大数字撞色报头、/CODE 栏目横幅、左栏大数字+域名锚点轨、引语式锐评与深黑页脚；
     2. 中文和拉丁字符共用中文优先字体栈，等宽字体用于英文标签；
     3. 今日速览与后续栏目共用标题栏和正文对齐线；
-    4. 左栏锁死 92px 垂直网格线纹丝不动，右栏有图时嵌直角硬黑框等宽配图 + FIG 图注，正文以淡黄底标出重点。
+    4. 左栏为 92px，正文重点仅加粗。
     """
     active_secs = [s for s in data['sections'] if s['items']]
     total = sum(len(s['items']) for s in active_secs)
@@ -258,12 +263,12 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
         # 注意内部闭合使用 </td>\n</tr> 避免触发流水线 insert_after_summary 对字面量 </td></tr> 的提前匹配
         bullet_rows.append(
             f'<tr>'
-            f'<td class="summary-label" width="111" valign="top" style="box-sizing:border-box;width:111px;padding:6px 0;border-right:1px solid #E5E7EB;{b_bottom}white-space:nowrap;font-family:{FONT_STACK};font-size:11px;font-weight:700;line-height:1.5;">'
+            f'<td class="summary-label" width="110" valign="top" style="width:110px;padding:6px 0;border-right:1px solid #E5E7EB;{b_bottom}white-space:nowrap;font-family:{FONT_STACK};font-size:11px;font-weight:700;line-height:1.5;">'
             f'<span style="color:#6B7280;">{idx + 1:02d}</span>'
             f'<span aria-hidden="true" style="display:inline-block;width:16px;height:3px;background-color:{mod_color};vertical-align:middle;margin-left:6px;"></span><br>'
             f'<span style="font-size:14px;color:#111827;">{html.escape(section_name)}</span>'
             f'</td>\n'
-            f'<td class="summary-copy" valign="top" style="padding:6px 0 6px 20px;background-color:#FFFFFF;{b_bottom}font-size:14px;line-height:1.55;color:#4B5563;font-family:{FONT_STACK};">'
+            f'<td class="summary-copy" valign="top" style="padding:6px 0 6px 20px;background-color:#FFFFFF;{b_bottom}font-size:14px;line-height:1.7;color:#4B5563;font-family:{FONT_STACK};">'
             f'{brief_copy(stories)}'
             f'</td>\n'
             f'</tr>'
@@ -276,9 +281,10 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
     sec_html_parts = []
     num = 0
     for sec in active_secs:
-        icon, _, original_name = section_label(sec['title']).partition(' ')
+        key = section_label(sec['title'])
+        icon, _, original_name = key.partition(' ')
         en_code, section_name, accent, _, sep_bg, sep_border = SWISS_PALETTE.get(
-            sec['title'], ('NEWS', original_name, '#0052FF', '#EEF4FF', '#E4EEFF', '#BFDBFE')
+            key, ('NEWS', original_name, '#374151', '#F8FAFC', '#F3F4F6', '#D1D5DB')
         )
         is_focus = sec['title'] == '🔥 今日焦点'
 
@@ -296,6 +302,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
             cap = html.escape((item.get('caption') or '').strip())
             is_last_in_sec = idx == len(sec['items']) - 1
 
+            source_link = f'<a href="{u}" style="color:#1D4ED8;text-decoration:underline;">原文 · {d} ↗</a>'
             img_block = ''
             if img_src:
                 caption_row = (f'<tr><td style="padding:5px 10px;background-color:#F3F4F6;border-top:1px solid #111827;'
@@ -303,7 +310,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
                 img_block = f'''
         <table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 14px;border:1px solid #111827;background-color:#F8FAFC;">
           <tr><td style="font-family:{FONT_STACK};">
-            <a href="{u}" style="text-decoration:none;">
+            <a href="{u}" title="打开原文" style="text-decoration:none;">
               <img src="{html.escape(img_src, quote=True)}" alt="{cap or t}" width="502" style="display:block;width:100%;max-width:502px;height:auto;border:0;" />
             </a>
           </td></tr>
@@ -312,34 +319,34 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
 
             review_block = f'''<table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #111827;border-bottom:1px solid #111827;background-color:#FBFBFB;">
           <tr>
-            <td width="34" valign="top" style="padding:10px 0 10px 12px;font-family:{FONT_STACK};font-size:28px;line-height:1;color:#FF3B30;font-weight:700;">“</td>
+            <td width="34" valign="top" style="padding:10px 0 10px 12px;font-family:{FONT_STACK};font-size:28px;line-height:1;color:{accent};font-weight:700;">“</td>
             <td style="padding:10px 14px 10px 2px;font-family:{FONT_STACK};">
-              <p style="margin:0;font-size:13px;line-height:1.78;color:#111827;font-weight:700;font-family:{FONT_STACK};">AI锐评：{r}</p>
+              <p style="margin:0;font-size:13px;line-height:1.78;color:#374151;font-weight:400;font-family:{FONT_STACK};"><strong>AI锐评</strong>：{r}</p>
             </td>
           </tr>
         </table>'''
 
             if is_focus:
                 sec_html_parts.append(f'''
-<tr><td style="padding:26px 30px;background-color:#FFFFFF;">
+<tr><td class="content-pad" style="padding:22px 30px;background-color:#FFFFFF;">
   <table width="100%" cellpadding="0" cellspacing="0">
     <tr>
-      <td valign="top" width="92" style="width:92px;padding-right:18px;border-right:1px solid #E5E7EB;">
+      <td class="story-rail" valign="top" width="92" style="width:92px;padding-right:18px;border-right:1px solid #E5E7EB;">
         <table width="92" cellpadding="0" cellspacing="0" style="table-layout:fixed;width:92px;"><tr><td style="font-family:{FONT_STACK};">
           <div style="font-family:{NUM_STACK};font-size:38px;font-weight:700;line-height:1;color:#FF3B30;">01</div>
           <div style="margin-top:8px;display:inline-block;padding:2px 6px;background-color:#111827;color:#FFFFFF;font-family:{MONO_STACK};font-size:11px;font-weight:700;letter-spacing:0.6px;">COVER</div>
           <div style="margin-top:10px;font-family:{FONT_STACK};font-size:11px;color:#6B7280;word-break:break-all;line-height:1.4;">{d}</div>
         </td></tr></table>
       </td>
-      <td valign="top" style="padding-left:20px;font-family:{FONT_STACK};">
+      <td class="story-copy" valign="top" style="padding-left:20px;font-family:{FONT_STACK};">
         <h3 style="margin:0 0 12px;font-size:20px;font-weight:700;line-height:1.42;font-family:{FONT_STACK};">
-          <a href="{u}" style="color:#111827;text-decoration:none;">{t}</a>
+          <a href="{u}" style="color:#111827;text-decoration:none;">{t}&nbsp;↗</a>
         </h3>
         {img_block}
-        <p data-role="news-body" style="margin:0 0 16px;font-size:14px;line-height:1.92;color:#374151;font-family:{FONT_STACK};">{b_rich}</p>
+        <p data-role="news-body" class="story-body" style="margin:0 0 12px;font-size:14px;line-height:1.9;color:#374151;font-family:{FONT_STACK};">{b_rich}</p>
         {review_block}
         <p style="margin:10px 0 0;font-family:{FONT_STACK};font-size:11px;color:#9CA3AF;">
-          ↗ <a href="{u}" style="color:#0052FF;text-decoration:none;word-break:break-all;">{u}</a>
+          {source_link}
         </p>
       </td>
     </tr>
@@ -347,25 +354,25 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
 </td></tr>''')
             else:
                 sec_html_parts.append(f'''
-<tr><td style="padding:22px 30px;background-color:#FFFFFF;">
+<tr><td class="content-pad" style="padding:22px 30px;background-color:#FFFFFF;">
   <table width="100%" cellpadding="0" cellspacing="0">
     <tr>
-      <td valign="top" width="92" style="width:92px;padding-right:18px;border-right:1px solid #F1F5F9;">
+      <td class="story-rail" valign="top" width="92" style="width:92px;padding-right:18px;border-right:1px solid #E5E7EB;">
         <table width="92" cellpadding="0" cellspacing="0" style="table-layout:fixed;width:92px;"><tr><td style="font-family:{FONT_STACK};">
           <div style="font-family:{NUM_STACK};font-size:20px;font-weight:700;line-height:1.1;color:#111827;">{num:02d}</div>
-          <div style="margin-top:6px;width:20px;height:3px;background-color:{accent};font-size:0;line-height:0;">&nbsp;</div>
+          <div class="rail-rule" style="margin-top:6px;width:20px;height:3px;background-color:{accent};font-size:0;line-height:0;">&nbsp;</div>
           <div style="margin-top:8px;font-family:{FONT_STACK};font-size:11px;color:#6B7280;word-break:break-all;line-height:1.4;">{d}</div>
         </td></tr></table>
       </td>
-      <td valign="top" style="padding-left:20px;font-family:{FONT_STACK};">
+      <td class="story-copy" valign="top" style="padding-left:20px;font-family:{FONT_STACK};">
         <h3 style="margin:0 0 9px;font-size:17px;font-weight:700;line-height:1.48;font-family:{FONT_STACK};">
-          <a href="{u}" style="color:#111827;text-decoration:none;">{t}</a>
+          <a href="{u}" style="color:#111827;text-decoration:none;">{t}&nbsp;↗</a>
         </h3>
         {img_block}
-        <p data-role="news-body" style="margin:0 0 12px;font-size:14px;line-height:1.9;color:#4B5563;font-family:{FONT_STACK};">{b_rich}</p>
+        <p data-role="news-body" class="story-body" style="margin:0 0 12px;font-size:14px;line-height:1.9;color:#374151;font-family:{FONT_STACK};">{b_rich}</p>
         {review_block}
         <p style="margin:8px 0 0;font-family:{FONT_STACK};font-size:11px;color:#9CA3AF;">
-          ↗ <a href="{u}" style="color:#6B7280;text-decoration:none;word-break:break-all;">{u}</a>
+          {source_link}
         </p>
       </td>
     </tr>
@@ -384,29 +391,27 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
 <title>每日AI热点新闻 · 瑞士先锋网格志 — {data['issue_date']}</title>
 <style>
 @media (max-width: 600px) {{
-  body > table {{ padding: 8px 4px !important; }}
-  table[width="700"] > tbody > tr > td:not([height]) {{ padding-left: 14px !important; padding-right: 14px !important; }}
-  td[width="92"], td[width="92"] + td {{ display: block; width: auto !important; padding: 0 !important; border: 0 !important; }}
-  td[width="92"] table {{ width: 100% !important; margin-bottom: 8px; }}
-  td[width="92"] div {{ display: inline-block; vertical-align: middle; margin: 0 6px 0 0 !important; }}
-  td[width="92"] div:first-child {{ font-size: 16px !important; }}
-  td[width="92"] div[style*="height:3px"] {{ display: none; }}
-  td[width="130"] {{ width: 64px; padding: 8px !important; }}
-  .section-heading {{ display: flex; align-items: center; }}
-  .section-title {{ order: -1; flex: 1; padding: 9px 0 !important; }}
-  .section-code {{ width: auto !important; padding: 3px 6px !important; }}
+  .outer-wrap {{ padding: 8px 4px !important; }}
+  .content-pad {{ padding-left: 14px !important; padding-right: 14px !important; }}
+  .story-rail, .story-copy {{ display: block !important; width: auto !important; padding: 0 !important; border: 0 !important; }}
+  .story-rail table {{ width: 100% !important; margin-bottom: 8px; }}
+  .story-rail div {{ display: inline-block; vertical-align: middle; margin: 0 6px 0 0 !important; }}
+  .story-rail .rail-rule {{ display: none !important; }}
+  .masthead-count {{ width: 64px !important; padding: 8px !important; }}
+  .section-title {{ padding: 9px 12px !important; }}
+  .section-code {{ width: 58px !important; padding: 6px !important; }}
   .section-count {{ padding: 8px 0 8px 10px !important; }}
   .summary-label, .summary-copy {{ display: block; width: auto !important; }}
   .summary-label {{ padding: 6px 0 0 !important; border: 0 !important; }}
   .summary-copy {{ padding: 2px 0 6px !important; }}
-  .issue-meta, .masthead-title {{ padding-left: 0 !important; }}
-  .issue-brand {{ padding-right: 0 !important; }}
-  p[data-role="news-body"] {{ line-height: 1.75 !important; }}
+  .issue-meta, .masthead-title {{ padding-left: 14px !important; }}
+  .issue-brand, .section-count {{ padding-right: 14px !important; }}
+  .story-body {{ line-height: 1.75 !important; }}
 }}
 </style>
 </head>
 <body style="margin:0;padding:0;background-color:#E5E5E0;font-family:{FONT_STACK};color:#111827;-webkit-font-smoothing:antialiased;">
-<table width="100%" cellpadding="0" cellspacing="0" style="padding:28px 10px;background-color:#E5E5E0;">
+<table class="outer-wrap" width="100%" cellpadding="0" cellspacing="0" style="padding:28px 10px;background-color:#E5E5E0;">
 <tr><td align="center">
 <table width="700" cellpadding="0" cellspacing="0" style="max-width:700px;width:100%;background-color:#FFFFFF;border:2px solid #111827;">
 
@@ -417,7 +422,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
         <td class="issue-meta" style="padding:8px 30px;font-family:{MONO_STACK};font-size:11px;font-weight:700;letter-spacing:1px;color:#111827;">
           ISSUE // {data['issue_date']}
         </td>
-        <td class="issue-brand" align="right" style="padding:8px 30px;font-family:{FONT_STACK};font-size:11px;color:#111827;">
+        <td class="issue-brand" align="right" style="padding:8px 30px;font-family:{MONO_STACK};font-size:11px;color:#111827;">
           LENOVO TIC · INTELLIGENCE DISPATCH
         </td>
       </tr>
@@ -429,7 +434,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
           <h1 style="margin:0;font-size:32px;font-weight:700;line-height:1.15;color:#111827;font-family:{FONT_STACK};">每日 AI 热点新闻</h1>
           <p style="margin:8px 0 0;font-size:13px;color:#4B5563;font-family:{FONT_STACK};">{calendar_line}</p>
         </td>
-        <td width="130" align="center" valign="middle" style="border-left:1px solid #111827;background-color:#FF3B30;color:#FFFFFF;padding:16px;font-family:{FONT_STACK};">
+        <td class="masthead-count" width="130" align="center" valign="middle" style="border-left:1px solid #111827;background-color:#FF3B30;color:#FFFFFF;padding:16px;font-family:{MONO_STACK};">
           <div style="font-family:{NUM_STACK};font-size:42px;line-height:1;font-weight:700;">{total}</div>
           <div style="font-size:11px;letter-spacing:1px;margin-top:4px;">SIGNALS TODAY</div>
         </td>
@@ -438,7 +443,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
   </td></tr>
 
 {swiss_section_header('BRIEF', '30 秒速览', len(groups), '#374151') if groups else swiss_section_header('INTRO', '本期导语', None, '#374151')}
-  <tr><td style="padding:22px 36px 18px;padding:12px 30px 10px;background-color:#FFFFFF;">
+  <tr><td class="content-pad" style="padding:12px 30px 10px;background-color:#FFFFFF;">
     <table width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;background-color:#FFFFFF;">
       {''.join(bullet_rows)}
     </table>
@@ -447,8 +452,8 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
   {''.join(sec_html_parts)}
 
   <!-- 页脚 -->
-  <tr><td align="center" style="padding:20px 30px;background-color:#F8FAFC;color:#4B5563;border-top:2px solid #111827;font:12px/1.8 {FONT_STACK};">
-    技术创新中心 · <a href="mailto:TIC@lenovo.com" style="color:inherit;">TIC@lenovo.com</a>
+  <tr><td align="center" style="padding:20px 30px;background-color:#F8FAFC;color:#4B5563;border-top:2px solid #111827;font-size:12px;line-height:1.8;font-family:{FONT_STACK};">
+    技术创新中心 · <a href="mailto:TIC@lenovo.com" style="color:#1D4ED8;text-decoration:underline;">TIC@lenovo.com</a>
   </td></tr>
 
 </table>
@@ -595,11 +600,11 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
   </table>''')
 
         sec_header = (
-            f'<div style="display:none;"><h2 style="font-family:{FONT_STACK};">{html.escape(sec["title"])}</h2></div>'
+            f'<div style="display:none;"><h2 style="font-family:{FONT_STACK};">{section_heading_html(sec["title"])}</h2></div>'
             if is_focus else
             f'''<table width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 14px;">
               <tr>
-                <td width="1%" style="font-family:{FONT_STACK};"><h2 style="margin:0;white-space:nowrap;font-size:16px;font-weight:700;color:#0F172A;background-color:#FFFFFF;border:1px solid #E2E8F0;padding:5px 14px;border-radius:999px;font-family:{FONT_STACK};">{html.escape(sec["title"])}</h2></td>
+                <td width="1%" style="font-family:{FONT_STACK};"><h2 style="margin:0;white-space:nowrap;font-size:16px;font-weight:700;color:#0F172A;background-color:#FFFFFF;border:1px solid #E2E8F0;padding:5px 14px;border-radius:999px;font-family:{FONT_STACK};">{section_heading_html(sec["title"])}</h2></td>
                 <td style="padding-left:12px;"><div style="height:1px;background-color:#CBD5E1;font-size:0;line-height:0;">&nbsp;</div></td>
                 <td width="1%" style="padding-left:10px;white-space:nowrap;font-size:12px;color:#64748B;font-family:{FONT_STACK};">{len(sec["items"])} 篇</td>
               </tr>
@@ -737,8 +742,18 @@ def save_preview_image(url: str, issue_dir: Path) -> str:
     if len(content) > 8_000_000:
         raise ValueError(f'Preview image exceeds 8 MB: {url}')
     with Image.open(io.BytesIO(content)) as image:
-        suffix = {'JPEG': 'jpg', 'PNG': 'png', 'WEBP': 'webp', 'GIF': 'gif'}[image.format]
-        image.verify()
+        if image.format == 'WEBP':
+            buffer = io.BytesIO()
+            if image.mode == 'RGB':
+                image.save(buffer, format='JPEG', quality=88)
+                suffix = 'jpg'
+            else:
+                image.save(buffer, format='PNG')
+                suffix = 'png'
+            content = buffer.getvalue()
+        else:
+            suffix = {'JPEG': 'jpg', 'PNG': 'png', 'GIF': 'gif'}[image.format]
+            image.verify()
     filename = f'{hashlib.sha256(content).hexdigest()[:16]}.{suffix}'
     issue_dir.mkdir(parents=True, exist_ok=True)
     (issue_dir / filename).write_bytes(content)
@@ -759,8 +774,8 @@ def build_run_preview(report_path: Path, image_urls: list[str]) -> Path:
     for article in articles:
         domain = urlparse(article['url']).netloc.removeprefix('www.')
         image_url = article.get('image_url')
-        image = local_images.get(image_url) if local_images else image_url
-        sections.setdefault(article['section'], []).append(dict(article, domain=domain, image=image,
+        image = local_images.get(image_url) if local_images or not image_url else email_image_url(image_url)
+        sections.setdefault(section_label(article['section']), []).append(dict(article, domain=domain, image=image,
                                                   highlights=article.get('highlights') or article.get('highlight')))
     data = {'issue_date': issue_date, 'digest_summary': report['digest_summary'], 'brief': report.get('brief'),
             'sections': [{'title': name, 'items': items} for name, items in sections.items() if items]}

@@ -5,7 +5,7 @@
 ## 核心设计原则
 - **亮色安全方案**：标题栏用蓝色 `#3b82f6`（不使用深色背景 `#0F172A`），确保在 Outlook 亮色和暗色主题下均清晰可见
 - **所有文字颜色必须不依赖深色背景**：不用 `#ffffff` 或 `#9CA3AF` 等需要深色衬托的颜色
-- **每条新闻都必须有底部原文链接**，格式为 `🔗 完整URL`
+- **每条新闻都必须有底部原文链接**，显示 `原文 · 域名 ↗`，指向完整文章地址。
 - **每期12-15条**，每个栏目2-3条，精选最重要的
 
 ## 整体结构
@@ -48,8 +48,8 @@
 - 每条新闻用独立 table 卡片：`border:1px solid #e5e7eb`，`border-radius:8px`，`background-color:#f8fafc`
 - 焦点新闻：`border:1px solid #fca5a5`，`border-left:4px solid #ef4444`
 - AI锐评用嵌套 table：`background-color:#fffbeb`，`border-left:3px solid #f59e0b`
-- 标题用 `<a>` 蓝色链接 `#2563EB`
-- 底部URL：`font-size:12px`，`color:#64748b`，链接 `#2563EB`，显示完整URL
+- 标题链接使用 `#111827` 和 `text-decoration:none`，末尾加 `↗`。
+- 原文与邮箱链接使用 `#1D4ED8` 和 `text-decoration:underline`。
 - Footer：`background-color:#edf0f4`，`border-top:2px solid #d1d5db`，文字 `#64748b`，链接 `#2563EB`
 
 ## Footer 内容

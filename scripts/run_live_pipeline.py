@@ -30,8 +30,9 @@ from news_dedup import (
     recent_sent_articles,
 )
 from news_sources import collect_news_sources
-from news_brief import brief_text, group_brief, section_label
+from news_brief import brief_text, group_brief, section_heading_html, section_label
 from news_highlights import FONT_STACK, render_highlights, validated_highlights
+from news_images import email_image_url
 from news_sources.base import canonical_url
 from prompt_loader import prompt_template as prompt_template_from_file
 from prompt_loader import render_prompt as render_prompt_from_file
@@ -102,8 +103,7 @@ class Article:
     def set_highlights(self, item: dict) -> None:
         excerpts = item.get('highlights', item.get('highlight'))
         self.highlights = validated_highlights(self.summary, excerpts)
-        primary = excerpts[0] if self.highlights and isinstance(excerpts, list) else excerpts
-        self.highlight = primary.strip() if self.highlights else ''
+        self.highlight = self.highlights[0] if self.highlights else ''
 
 
 class DailyPageParser(HTMLParser):
@@ -1704,12 +1704,12 @@ def render_html(
         '<meta charset="UTF-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
         f'<title>每日AI热点新闻（博客试运营） — {html.escape(issue_date)}</title>',
-        '<style>@media (max-width:600px){.issue-section{padding-left:14px!important;padding-right:14px!important}p[data-role="news-body"]{line-height:1.75!important}}</style>',
+        '<style>@media (max-width:600px){.issue-section{padding-left:14px!important;padding-right:14px!important}.story-body{line-height:1.75!important}}</style>',
         '</head>',
         f'<body style="margin:0;padding:0;font-family:{FONT_STACK};background-color:#eef1f5;">',
         '<table width="100%" cellpadding="0" cellspacing="0" style="padding:24px 0;">',
         '<tr><td align="center">',
-        '<table width="700" cellpadding="0" cellspacing="0" style="width:100%;max-width:700px;background-color:#ffffff;border:1px solid #c9cdd4;border-radius:10px;overflow:hidden;">',
+        '<table width="700" cellpadding="0" cellspacing="0" style="width:100%;max-width:700px;background-color:#ffffff;border:1px solid #c9cdd4;">',
         f'<tr><td style="background-color:#3b82f6;padding:28px 30px;text-align:center;border-bottom:4px solid #1d4ed8;font-family:{FONT_STACK};">',
         f'<h1 style="color:#ffffff;margin:0;font-size:22px;font-weight:700;font-family:{FONT_STACK};">📰 每日AI热点新闻（博客试运营）</h1>',
         f'<p style="color:rgba(255,255,255,0.85);margin:8px 0 0 0;font-size:13px;font-family:{FONT_STACK};">{display_date}</p>',
@@ -1718,7 +1718,7 @@ def render_html(
     ]
     if brief:
         groups = group_brief((section for section, stories in grouped.items() if stories), brief)
-        parts.append(f'<h2 style="font-size:16px;margin:0 0 8px;">30 秒速览 [{len(groups):02d}]</h2>')
+        parts.append(f'<h2 style="font-size:16px;margin:0 0 8px;">30 秒速览 · {len(groups)} 栏</h2>')
         for index, (section, stories) in enumerate(groups.items(), 1):
             parts.append(
                 f'<div data-role="brief-section" style="color:#64748b;font-size:12px;">'
@@ -1736,17 +1736,18 @@ def render_html(
         parts.extend([
             '<tr><td style="padding:0 36px"><hr style="border:none;border-top:1px solid #e5e7eb;margin:0;"></td></tr>',
             f'<tr><td class="issue-section" style="padding:22px 36px 26px;font-family:{FONT_STACK};">',
-            f'<h2 style="font-size:16px;font-weight:700;color:#111827;margin:0 0 16px;padding-bottom:8px;border-bottom:2px solid #dbeafe;font-family:{FONT_STACK};">{html.escape(section)}</h2>',
+            f'<h2 style="font-size:16px;font-weight:700;color:#111827;margin:0 0 16px;padding-bottom:8px;border-bottom:2px solid #dbeafe;font-family:{FONT_STACK};">{section_heading_html(section)}</h2>',
         ])
         for article in section_articles:
             escaped_url = html.escape(article.url, quote=True)
-            body_html = render_highlights(article.summary, article.highlights or article.highlight)
-            review = f'AI锐评：{html.escape(article.review)}'
+            body_html = render_highlights(article.summary, article.highlight or article.highlights)
+            domain = html.escape(urlparse(article.url).netloc.removeprefix('www.'))
+            review = f'<strong>AI锐评</strong>：{html.escape(article.review)}'
             is_focus = section == '🔥 今日焦点'
             card_style = (
-                'margin-bottom:16px;border:1px solid #fca5a5;border-radius:8px;overflow:hidden;'
+                'margin-bottom:16px;border:1px solid #fca5a5;'
                 if is_focus else
-                'margin-bottom:16px;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;'
+                'margin-bottom:16px;border:1px solid #e5e7eb;'
             )
             cell_style = (
                 'padding:14px 18px;background-color:#ffffff;border-left:4px solid #ef4444;'
@@ -1758,31 +1759,31 @@ def render_html(
                 f'<tr><td style="{cell_style}font-family:{FONT_STACK};">',
             ])
             if is_focus:
-                parts.append('<span style="display:inline-block;background-color:#ef4444;color:#ffffff;font-size:11px;padding:2px 10px;border-radius:10px;font-weight:700;margin-bottom:8px;">焦点</span>')
+                parts.append('<span style="display:inline-block;background-color:#ef4444;color:#ffffff;font-size:11px;padding:2px 10px;font-weight:700;margin-bottom:8px;">焦点</span>')
             parts.extend([
                 f'<h3 style="font-size:{20 if is_focus else 17}px;font-weight:700;margin:{8 if is_focus else 0}px 0 6px;line-height:1.6;font-family:{FONT_STACK};">',
-                f'<a href="{escaped_url}" style="color:#2563EB;text-decoration:none;">{html.escape(article.title)}</a>',
+                f'<a href="{escaped_url}" style="color:#111827;text-decoration:none;">{html.escape(article.title)}&nbsp;↗</a>',
                 '</h3>',
             ])
             if article.image_url:
                 parts.append(
-                    f'<a href="{escaped_url}"><img src="{html.escape(article.image_url, quote=True)}" '
+                    f'<a href="{escaped_url}" title="打开原文" style="text-decoration:none;"><img src="{html.escape(email_image_url(article.image_url), quote=True)}" '
                     f'alt="{html.escape(article.title, quote=True)}" width="580" '
                     'style="display:block;width:100%;max-width:580px;height:auto;margin:0 0 10px;border:0;"></a>'
                 )
             parts.extend([
-                f'<p data-role="news-body" style="font-size:14px;line-height:2;color:#475569;margin:0 0 8px;font-family:{FONT_STACK};">{body_html}</p>',
-                f'<table width="100%" cellpadding="0" cellspacing="0"><tr><td style="padding:8px 12px;background-color:#fffbeb;border-left:3px solid #f59e0b;border-radius:0 4px 4px 0;font-family:{FONT_STACK};">',
-                f'<p style="font-size:13px;color:#6B7280;margin:0;line-height:1.8;font-family:{FONT_STACK};">{review}</p>',
+                f'<p data-role="news-body" class="story-body" style="font-size:14px;line-height:1.9;color:#374151;margin:0 0 12px;font-family:{FONT_STACK};">{body_html}</p>',
+                f'<table width="100%" cellpadding="0" cellspacing="0"><tr><td style="padding:8px 12px;background-color:#fffbeb;border-left:3px solid #f59e0b;font-family:{FONT_STACK};">',
+                f'<p style="font-size:13px;color:#374151;font-weight:400;margin:0;line-height:1.8;font-family:{FONT_STACK};">{review}</p>',
                 '</td></tr></table>',
-                f'<p style="font-size:11px;color:#64748b;margin:8px 0 0;font-family:{FONT_STACK};">🔗 <a href="{escaped_url}" style="color:#2563EB;text-decoration:none;word-break:break-all;">{html.escape(article.url)}</a></p>',
+                f'<p style="font-size:11px;margin:8px 0 0;font-family:{FONT_STACK};"><a href="{escaped_url}" style="color:#1D4ED8;text-decoration:underline;">原文 · {domain} ↗</a></p>',
                 '</td></tr></table>',
             ])
         parts.append('</td></tr>')
     parts.extend([
         f'<tr><td style="padding:20px 36px;text-align:center;background-color:#f8fafc;font-family:{FONT_STACK};">',
         f'<p style="font-size:12px;color:#9ca3af;margin:0;line-height:1.6;font-family:{FONT_STACK};">',
-        '技术创新中心 · <a href="mailto:TIC@lenovo.com" style="color:inherit;">TIC@lenovo.com</a>',
+        '技术创新中心 · <a href="mailto:TIC@lenovo.com" style="color:#1D4ED8;text-decoration:underline;">TIC@lenovo.com</a>',
         '</p>',
         '</td></tr>',
         '</table>',
