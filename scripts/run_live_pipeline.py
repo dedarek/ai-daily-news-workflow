@@ -18,7 +18,7 @@ from dataclasses import asdict, dataclass, field, replace
 from datetime import date, datetime, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -86,6 +86,7 @@ class Article:
     source_text_status: str = ''
     highlight: str = ''
     highlights: list[str] = field(default_factory=list)
+    image_url: str = ''
 
     def set_highlights(self, item: dict) -> None:
         self.highlights = validated_highlights(self.summary, item.get('highlights', item.get('highlight')))
@@ -164,8 +165,13 @@ class SourceTextParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.skip_depth = 0
         self.parts: list[str] = []
+        self.image = ''
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == 'meta' and not self.image and not self.skip_depth:
+            meta = dict(attrs)
+            if (meta.get('property') or meta.get('name') or '').lower() in ('og:image', 'twitter:image'):
+                self.image = (meta.get('content') or '').strip()
         if tag in {'script', 'style', 'svg', 'noscript'}:
             self.skip_depth += 1
         if tag in {'p', 'li', 'h1', 'h2', 'h3', 'blockquote', 'figcaption'}:
@@ -348,9 +354,9 @@ def fetch_latest(issue_date: str) -> tuple[str, str, str]:
     )
 
 
-def extract_source_text(raw_html: str) -> str:
+def extract_source_text(raw_html: str, parser: SourceTextParser | None = None) -> str:
     raw_html = re.sub(r'(?is)<(script|style|svg|noscript).*?</\1>', ' ', raw_html)
-    parser = SourceTextParser()
+    parser = parser or SourceTextParser()
     parser.feed(raw_html)
     text = parser.text()
     boilerplate_patterns = (
@@ -365,7 +371,7 @@ def extract_source_text(raw_html: str) -> str:
     return clean_text(text)[:5000]
 
 
-def fetch_source_text(url: str, fallback: str) -> tuple[str, str]:
+def fetch_source_text(url: str, fallback: str) -> tuple[str, str, str]:
     try:
         request = Request(
             url,
@@ -375,26 +381,32 @@ def fetch_source_text(url: str, fallback: str) -> tuple[str, str]:
             },
         )
         with urlopen(request, timeout=25) as response:
+            page_url = response.geturl()
             content_type = response.headers.get('Content-Type', '')
             raw = response.read(1_500_000)
         if 'html' not in content_type.lower() and b'<html' not in raw[:1000].lower():
-            return fallback, 'fallback'
+            return fallback, 'fallback', ''
         encoding = 'utf-8'
         match = re.search(r'charset=([\w.-]+)', content_type, flags=re.I)
         if match:
             encoding = match.group(1)
-        text = extract_source_text(raw.decode(encoding, errors='replace'))
-        return (text, 'fetched') if len(text) >= 200 else (fallback, 'fallback')
+        parser = SourceTextParser()
+        text = extract_source_text(raw.decode(encoding, errors='replace'), parser)
+        image_url = urljoin(page_url, parser.image) if parser.image else ''
+        image = urlparse(image_url)
+        if image.scheme != 'https' or not image.hostname or image.username or image.password:
+            image_url = ''
+        return (text, 'fetched', image_url) if len(text) >= 200 else (fallback, 'fallback', image_url)
     except HTTPError as exc:
         print(
             f'WARN source_text_fetch_failed url={url} '
             f'error=HTTPError status={exc.code} reason={exc.reason}',
             flush=True,
         )
-        return fallback, 'fallback'
+        return fallback, 'fallback', ''
     except Exception as exc:
         print(f'WARN source_text_fetch_failed url={url} error={type(exc).__name__}', flush=True)
-        return fallback, 'fallback'
+        return fallback, 'fallback', ''
 
 
 def parse_articles(raw_html: str, limit: int = 15) -> list[Article]:
@@ -428,7 +440,7 @@ def parse_articles(raw_html: str, limit: int = 15) -> list[Article]:
 def enrich_articles_with_source_text(articles: list[Article]) -> list[Article]:
     enriched: list[Article] = []
     for article in articles:
-        source_text, source_text_status = fetch_source_text(article.url, article.summary)
+        source_text, source_text_status, image_url = fetch_source_text(article.url, article.summary)
         enriched.append(
             Article(
                 title=article.title,
@@ -438,6 +450,7 @@ def enrich_articles_with_source_text(articles: list[Article]) -> list[Article]:
                 review=article.review,
                 source_text=source_text,
                 source_text_status=source_text_status,
+                image_url=image_url,
             )
         )
     return enriched
@@ -662,11 +675,17 @@ def request_deepseek_json(
             chat_template_kwargs = provider.get('chat_template_kwargs')
             if chat_template_kwargs:
                 payload_body['chat_template_kwargs'] = chat_template_kwargs
+            responses_api = provider_endpoint.endswith('/responses')
+            request_url = provider_endpoint if responses_api else f'{provider_endpoint}/chat/completions'
+            if responses_api:
+                payload_body['input'] = payload_body.pop('messages')
+                payload_body['max_output_tokens'] = payload_body.pop('max_tokens')
+                payload_body['stream'] = False
             payload = json.dumps(payload_body).encode('utf-8')
             last_error = ''
             for attempt in range(1, 4):
                 request = Request(
-                    f'{provider_endpoint}/chat/completions',
+                    request_url,
                     data=payload,
                     headers={
                         'Authorization': f'Bearer {provider_api_key}',
@@ -678,14 +697,22 @@ def request_deepseek_json(
                 )
                 try:
                     # ponytail: skip cert verify, Lenovo LLM API cert is expired; remove once they renew
-                    with urlopen(request, timeout=request_timeout, context=ssl._create_unverified_context()) as response:
-                        content, finish_reason, usage = read_chat_completion_response(
-                            response,
-                            task_name=task_name,
-                            provider_name=provider_name,
-                            model=str(model),
-                            stream=bool(payload_body['stream']),
-                        )
+                    with urlopen(request, timeout=request_timeout, context=None if responses_api else ssl._create_unverified_context()) as response:
+                        if responses_api:
+                            result = json.load(response)
+                            content = ''.join(part['text'] for item in result.get('output', [])
+                                              for part in item.get('content', []) if part.get('type') == 'output_text')
+                            status = result.get('status')
+                            finish_reason = 'stop' if status == 'completed' else status or 'unknown'
+                            usage = result.get('usage') or {}
+                        else:
+                            content, finish_reason, usage = read_chat_completion_response(
+                                response,
+                                task_name=task_name,
+                                provider_name=provider_name,
+                                model=str(model),
+                                stream=bool(payload_body['stream']),
+                            )
                     if finish_reason and finish_reason != 'stop':
                         raise RuntimeError(f'incomplete response: finish_reason={finish_reason}')
                     try:
@@ -1156,6 +1183,7 @@ def call_deepseek(
                 url=source.url,
                 section=section,
                 review=review,
+                image_url=source.image_url,
             )
             article.set_highlights(item)
             if article.title and article.summary and article.review:
@@ -1182,6 +1210,22 @@ def call_deepseek(
             if isinstance(item, dict) and isinstance(item.get('url'), str) and item['url'] in missing:
                 article = missing[item['url']]
                 article.set_highlights(item)
+    for article in articles:
+        if article.highlight:
+            continue
+        phrases = [part.strip() for part in re.split(r'[，。！？；：、,;!?\n]', article.summary)]
+        choices = [phrase for phrase in phrases if 2 <= len(phrase) <= 28]
+        if not choices:
+            continue
+        prompt = render_prompt_from_file(NEWS_PROMPTS_FILE, 'highlight_choice_user',
+                                         body=article.summary, choices=json.dumps(dict(enumerate(choices, 1)), ensure_ascii=False))
+        result, usage, model = request_deepseek_json(endpoint=endpoint, models=models, api_key=api_key,
+                                                     system_prompt=system_prompt, user_prompt=prompt,
+                                                     task_name='highlight_choice')
+        editorial_calls.append({'task': 'highlight_choice', 'model': model, 'usage': usage})
+        choice = result.get('choice')
+        if type(choice) is int and 1 <= choice <= len(choices):
+            article.set_highlights({'highlight': choices[choice - 1]})
     incomplete = [article.url for article in articles if not article.highlight]
     if incomplete:
         raise RuntimeError(f'LLM did not select a valid body highlight for: {incomplete}')
@@ -1660,6 +1704,14 @@ def render_html(
                 f'<h3 style="font-size:{20 if is_focus else 17}px;font-weight:700;margin:{8 if is_focus else 0}px 0 6px;line-height:1.6;font-family:{FONT_STACK};">',
                 f'<a href="{escaped_url}" style="color:#2563EB;text-decoration:none;">{html.escape(article.title)}</a>',
                 '</h3>',
+            ])
+            if article.image_url:
+                parts.append(
+                    f'<a href="{escaped_url}"><img src="{html.escape(article.image_url, quote=True)}" '
+                    f'alt="{html.escape(article.title, quote=True)}" width="580" '
+                    'style="display:block;width:100%;max-width:580px;height:auto;margin:0 0 10px;border:0;"></a>'
+                )
+            parts.extend([
                 f'<p data-role="news-body" style="font-size:14px;line-height:2;color:#475569;margin:0 0 8px;font-family:{FONT_STACK};">{body_html}</p>',
                 f'<table width="100%" cellpadding="0" cellspacing="0"><tr><td style="padding:8px 12px;background-color:#fffbeb;border-left:3px solid #f59e0b;border-radius:0 4px 4px 0;font-family:{FONT_STACK};">',
                 f'<p style="font-size:13px;color:#6B7280;margin:0;line-height:1.8;font-family:{FONT_STACK};">{review}</p>',

@@ -11,6 +11,21 @@ from news_sources.collector import merge_round_robin
 
 
 class EditorialTests(unittest.TestCase):
+    def test_source_image_survives_short_source_text_and_is_escaped_in_email(self):
+        source = pipeline.Article('一张图', '来源摘要', 'https://example.org/news/item', pipeline.SECTION_ORDER[0])
+        with patch.object(pipeline, 'urlopen') as fetch:
+            page = fetch.return_value.__enter__.return_value
+            page.headers = {'Content-Type': 'text/html; charset=utf-8'}
+            page.geturl.return_value = source.url
+            page.read.return_value = b'<meta content="/photo.jpg?w=900&amp;h=500" property="og:image">'
+            article, = pipeline.enrich_articles_with_source_text([source])
+        self.assertEqual(article.image_url, 'https://example.org/photo.jpg?w=900&h=500')
+        self.assertEqual(article.source_text_status, 'fallback')
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'issue.html'
+            pipeline.render_html('2026-12-01', '2026-12-01', [article], path, '摘要')
+            self.assertIn('src="https://example.org/photo.jpg?w=900&amp;h=500"', path.read_text(encoding='utf-8'))
+
     def test_review_precedes_writing_and_highlights_follow_the_source_url(self):
         candidates = [pipeline.Article(f'标题{index}', f'事实{index}', f'https://example.org/{index}', section)
                       for index, section in enumerate(pipeline.SECTION_ORDER[:3])]

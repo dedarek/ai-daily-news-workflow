@@ -200,6 +200,22 @@ class LlmProviderTests(unittest.TestCase):
             self.assertEqual(pipeline.llm_api_key(), '')
             self.assertFalse(pipeline.has_any_llm_api_key())
 
+    def test_full_responses_url_uses_input_and_output_text(self) -> None:
+        endpoint = 'https://lenovo.test/v1/responses'
+        reply = {'status': 'completed', 'usage': {'total_tokens': 17}, 'output': [
+            {'type': 'reasoning'}, {'type': 'message', 'content': [{'type': 'output_text', 'text': '{"ok":true}'}]},
+        ]}
+        with patch.object(pipeline, 'urlopen', return_value=FakeResponse(json.dumps(reply).encode())) as send:
+            result, usage, _ = pipeline.request_deepseek_json(endpoint=endpoint, models=['qwen38-27b'],
+                api_key='test', system_prompt='编辑', user_prompt='摘要')
+        request = send.call_args.args[0]
+        payload = json.loads(request.data)
+        self.assertEqual(request.full_url, endpoint)
+        self.assertEqual(payload['input'][-1]['content'], '摘要')
+        self.assertFalse(payload['chat_template_kwargs']['enable_thinking'])
+        self.assertNotIn('messages', payload)
+        self.assertEqual((result, usage), ({'ok': True}, reply['usage']))
+
     def test_empty_lenovo_base_url_falls_back_to_default(self) -> None:
         env = {
             'LENOVO_LLM_API_KEY': 'lenovo-key',

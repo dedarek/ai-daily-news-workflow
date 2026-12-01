@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import argparse
+import hashlib
 import html
+import io
 import json
 import math
 import random
@@ -11,6 +14,7 @@ import sys
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
+from urllib.request import Request, urlopen
 from lunar_python import Solar
 from lunar_python.util import HolidayUtil
 from PIL import Image, ImageDraw, ImageFont
@@ -271,6 +275,10 @@ def build_plan_1_aligned(data: dict, with_images: bool = True, *, summary_bullet
             f'</tr>'
         )
 
+    if not bullet_rows and data.get('digest_summary'):
+        bullet_rows.append(f'<tr><td style="font:14px/1.8 {FONT_STACK};color:#374151;">'
+                           f'{html.escape(data["digest_summary"])}</td></tr>')
+
     sec_html_parts = []
     num = 0
     fig_no = 0
@@ -302,7 +310,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True, *, summary_bullet
         <table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 14px;border:1px solid #111827;background-color:#F8FAFC;">
           <tr><td style="font-family:{FONT_STACK};">
             <a href="{u}" style="text-decoration:none;">
-              <img src="{img_src}" alt="{cap}" width="502" style="display:block;width:100%;max-width:502px;height:auto;border:0;" />
+              <img src="{html.escape(img_src, quote=True)}" alt="{cap}" width="502" style="display:block;width:100%;max-width:502px;height:auto;border:0;" />
             </a>
           </td></tr>
           <tr><td style="padding:5px 10px;background-color:#F3F4F6;border-top:1px solid #111827;font-size:11px;color:#4B5563;font-family:{FONT_STACK};">
@@ -437,7 +445,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True, *, summary_bullet
     </table>
   </td></tr>
 
-{swiss_section_header('BRIEF', '30 秒速览', len(summary_bullets), '#374151')}
+{swiss_section_header('BRIEF', '30 秒速览', len(bullet_rows), '#374151')}
   <tr><td style="padding:22px 36px 18px;padding:12px 30px 10px;background-color:#FFFFFF;">
     <table width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;background-color:#FFFFFF;">
       {''.join(bullet_rows)}
@@ -758,7 +766,56 @@ def build_index() -> str:
 </html>'''
 
 
+def save_preview_image(url: str, issue_dir: Path) -> str:
+    if urlparse(url).scheme != 'https':
+        raise ValueError('Preview image must use HTTPS')
+    request = Request(url, headers={'User-Agent': 'Mozilla/5.0 AI-Daily-News-Workflow/1.0'})
+    with urlopen(request, timeout=25) as response:
+        content = response.read(8_000_001)
+    if len(content) > 8_000_000:
+        raise ValueError(f'Preview image exceeds 8 MB: {url}')
+    with Image.open(io.BytesIO(content)) as image:
+        suffix = {'JPEG': 'jpg', 'PNG': 'png', 'WEBP': 'webp', 'GIF': 'gif'}[image.format]
+        image.verify()
+    filename = f'{hashlib.sha256(content).hexdigest()[:16]}.{suffix}'
+    issue_dir.mkdir(parents=True, exist_ok=True)
+    (issue_dir / filename).write_bytes(content)
+    return f'{issue_dir.name}/{filename}'
+
+
+def build_run_preview(report_path: Path, image_urls: list[str]) -> Path:
+    report = json.loads(report_path.read_text(encoding='utf-8'))
+    issue_date = date.fromisoformat(report['issue_date']).isoformat()
+    articles_file = report_path.with_name(f'articles-{issue_date}.json')
+    articles = json.loads(articles_file.read_text(encoding='utf-8'))
+    if set(image_urls) - {item.get('image_url') for item in articles}:
+        raise ValueError('Selected image does not belong to this issue')
+    local_images = {url: save_preview_image(url, OUT_DIR / 'issues' / f'{issue_date}-images') for url in image_urls}
+    sections = {name: [] for name in SWISS_PALETTE}
+    for article in articles:
+        domain = urlparse(article['url']).netloc.removeprefix('www.')
+        image_url = article.get('image_url')
+        image = local_images.get(image_url) if local_images else image_url
+        sections[article['section']].append(dict(article, domain=domain, image=image,
+                                                  caption=f'原文配图 · {domain}',
+                                                  highlights=article.get('highlights') or article.get('highlight')))
+    data = {'issue_date': issue_date, 'digest_summary': report['digest_summary'],
+            'sections': [{'title': name, 'items': items} for name, items in sections.items() if items]}
+    output = OUT_DIR / 'issues' / f'{issue_date}-img.html'
+    output.parent.mkdir(exist_ok=True)
+    page = build_plan_1_aligned(data, summary_bullets=())
+    output.write_text('\n'.join(line.rstrip() for line in page.splitlines()) + '\n', encoding='utf-8')
+    return output
+
+
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--run-report', type=Path, help='Render the Swiss image edition from a local pipeline report')
+    parser.add_argument('--image-url', action='append', default=[], help='Save a selected source image with the preview (repeatable)')
+    args = parser.parse_args()
+    if args.run_report:
+        print(build_run_preview(args.run_report, args.image_url))
+        sys.exit(0)
     make_aligned_banners()
     data = parse_sample(SAMPLE_PATH)
     OUT_DIR.mkdir(parents=True, exist_ok=True)

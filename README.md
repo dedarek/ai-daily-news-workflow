@@ -64,6 +64,10 @@ JSON 运行报告及邮件页脚记录实际内容日期。
 `LENOVO_LLM_API_KEY`（也兼容旧 Secret 名 `AI_DAILY_LENOVO_LLM_API_KEY`）；接口地址可用
 `LENOVO_LLM_BASE_URL` 覆盖。
 
+本地使用 Responses 接口时，将 `LENOVO_LLM_BASE_URL` 设为完整的 `/v1/responses` 地址。
+运行 `python scripts/run_news_agent.py --date YYYY-MM-DD --output-dir dist --force-regenerate` 生成正式邮件。
+运行 `python docs/ui-previews/scripts/build_previews.py --run-report dist/pipeline-report-YYYY-MM-DD.json` 可从同次产物生成瑞士网格预览。需要在内网提供配图时，可重复传入 `--image-url` 选择本期稿件的原图并保存到预览页旁。
+
 ### 播客音频/视频生成（外部 Video API）
 | 项 | 值 |
 |----|-----|

@@ -98,6 +98,12 @@ Edit text between markers. Keep placeholder names unchanged.
 {articles_json}
 <!-- prompt:highlight_repair_user:end -->
 
+<!-- prompt:highlight_choice_user:start -->
+为这篇报道选出最值得读者记住的一处事实或结论。候选均为正文原文，优先选含义完整、有具体信息的一项。只返回 JSON，例如 {"choice":2}，数字必须是候选编号。
+正文：{body}
+候选：{choices}
+<!-- prompt:highlight_choice_user:end -->
+
 ## Digest Summary User Prompt
 
 <!-- prompt:digest_summary_user:start -->
