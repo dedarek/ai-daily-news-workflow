@@ -23,9 +23,9 @@
         },
         {
           "date": "2026-12-01",
-          "title": "OpenAI echoes Anthropic’s call to pace AI, minus the details",
-          "summary": "A few hours after Anthropic's Dario Amodei proposed laws to pace AI, OpenAI's Sam Altman and Greg Brockman called for limits on superintelligence but offered no government role or enforcement.",
-          "url": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/"
+          "title": "AI rollup startup Aries Global lands $500M in non-dilutive funding from General Catalyst",
+          "summary": "Aries, which buys established software companies and overhauls them with AI, plans to use the fresh capital to pursue much larger deals.",
+          "url": "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/"
         },
         {
           "date": "2026-12-01",
@@ -41,9 +41,9 @@
         },
         {
           "date": "2026-12-01",
-          "title": "OpenAI’s latest model cracked a historical mystery. That’s a warning for the future.",
-          "summary": "OpenAI's latest model found the obscure French nobleman behind an anonymous 1808 sketchbook.",
-          "url": "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/"
+          "title": "OpenAI echoes Anthropic’s call to pace AI, minus the details",
+          "summary": "A few hours after Anthropic's Dario Amodei proposed laws to pace AI, OpenAI's Sam Altman and Greg Brockman called for limits on superintelligence but offered no government role or enforcement.",
+          "url": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/"
         },
         {
           "date": "2026-12-01",
@@ -65,9 +65,9 @@
         },
         {
           "date": "2026-12-01",
-          "title": "New AI-driven chemistry discovery points the way to ‘alien science’",
-          "summary": "Google and Molecule.one used AI to discover a commercially relevant chemical reaction, showing the potential for automated laboratories to upend everything from drug discovery to materials science.",
-          "url": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/"
+          "title": "OpenAI’s latest model cracked a historical mystery. That’s a warning for the future.",
+          "summary": "OpenAI's latest model found the obscure French nobleman behind an anonymous 1808 sketchbook.",
+          "url": "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/"
         },
         {
           "date": "2026-12-01",
@@ -83,9 +83,9 @@
         },
         {
           "date": "2026-12-01",
-          "title": "Google backtracks on controversial AI training policy",
-          "summary": "The reversal follows criticism from consumer advocates and a law firm's investigation into Google's AI training practices.",
-          "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/"
+          "title": "New AI-driven chemistry discovery points the way to ‘alien science’",
+          "summary": "Google and Molecule.one used AI to discover a commercially relevant chemical reaction, showing the potential for automated laboratories to upend everything from drug discovery to materials science.",
+          "url": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/"
         },
         {
           "date": "2026-12-01",
@@ -107,9 +107,9 @@
         },
         {
           "date": "2026-12-01",
-          "title": "Nvidia tightens chip controls with new hires and tracking requirements",
-          "summary": "\"We look forward to working with Congress and the Administration to combat smuggling and diversion,\" the company said.",
-          "url": "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/"
+          "title": "Google backtracks on controversial AI training policy",
+          "summary": "The reversal follows criticism from consumer advocates and a law firm's investigation into Google's AI training practices.",
+          "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/"
         },
         {
           "date": "2026-12-01",
@@ -131,6 +131,12 @@
         },
         {
           "date": "2026-12-01",
+          "title": "Nvidia tightens chip controls with new hires and tracking requirements",
+          "summary": "\"We look forward to working with Congress and the Administration to combat smuggling and diversion,\" the company said.",
+          "url": "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/"
+        },
+        {
+          "date": "2026-12-01",
           "title": "量化运动记忆让视频测量更准确",
           "summary": "QMM先把单目视频转换成按时间索引的关节数值记录，再交给视觉语言模型推理。运动量化方法使七类模型识别运动量峰值区间的准确率从2%—40%提升至95%—98%。即使是较小模型，接入QMM后也能超过未使用该记录的最强模型。",
           "url": "https://arxiv.org/abs/2611.37019"
@@ -140,12 +146,6 @@
           "title": "b12866",
           "summary": "llama.cpp 构建 b12866 调整了 WebGPU 后端的矩阵-向量乘实现，按行长度来决定工作组大小。改动虽小，但直接改善小 batch 和不规则形状下的 GPU 占用率，对用浏览器或 WebGPU 跑本地推理的场景是实打实的吞吐收益。",
           "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12866"
-        },
-        {
-          "date": "2026-12-01",
-          "title": "Taiwan’s Gigabyte says Nvidia servers reportedly in China were shipped to Malaysia",
-          "summary": "Gigabyte says an Nvidia AI servers reportedly found in China were originally shipped to a Malaysian customer.",
-          "url": "https://techcrunch.com/2026/11/30/taiwans-gigabyte-says-nvidia-server-reportedly-in-china-was-shipped-to-malaysia/"
         },
         {
           "date": "2026-12-01",
@@ -161,9 +161,9 @@
         },
         {
           "date": "2026-12-01",
-          "title": "Apple strikes deals with news publishers to make Siri AI more useful",
-          "summary": "As other AI companies face lawsuits over their use of news content, Apple is forging partnerships with major media brands and local outlets.",
-          "url": "https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/"
+          "title": "Taiwan’s Gigabyte says Nvidia servers reportedly in China were shipped to Malaysia",
+          "summary": "Gigabyte says an Nvidia AI servers reportedly found in China were originally shipped to a Malaysian customer.",
+          "url": "https://techcrunch.com/2026/11/30/taiwans-gigabyte-says-nvidia-server-reportedly-in-china-was-shipped-to-malaysia/"
         },
         {
           "date": "2026-12-01",
@@ -179,9 +179,9 @@
         },
         {
           "date": "2026-12-01",
-          "title": "This startup uses AI to predict building and bridge collapses from space",
-          "summary": "Caelus Space uses AI and satellite images to detect tiny structural shifts.",
-          "url": "https://techcrunch.com/2026/11/30/this-startup-uses-ai-to-predict-building-and-bridge-collapses-from-space/"
+          "title": "Apple strikes deals with news publishers to make Siri AI more useful",
+          "summary": "As other AI companies face lawsuits over their use of news content, Apple is forging partnerships with major media brands and local outlets.",
+          "url": "https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/"
         },
         {
           "date": "2026-12-01",
@@ -197,9 +197,9 @@
         },
         {
           "date": "2026-12-01",
-          "title": "Next-gen CPU startup Nuvacore hits $2.2B valuation",
-          "summary": "The eight-month-old startup raised a $200 million Series A led by Coatue.",
-          "url": "https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/"
+          "title": "This startup uses AI to predict building and bridge collapses from space",
+          "summary": "Caelus Space uses AI and satellite images to detect tiny structural shifts.",
+          "url": "https://techcrunch.com/2026/11/30/this-startup-uses-ai-to-predict-building-and-bridge-collapses-from-space/"
         },
         {
           "date": "2026-12-01",
@@ -209,9 +209,9 @@
         },
         {
           "date": "2026-12-01",
-          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
-          "summary": "AWS says the AI agents within the tools, dubbed Quick, can play an active role in these tools.",
-          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/"
+          "title": "Next-gen CPU startup Nuvacore hits $2.2B valuation",
+          "summary": "The eight-month-old startup raised a $200 million Series A led by Coatue.",
+          "url": "https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/"
         },
         {
           "date": "2026-12-01",
@@ -227,9 +227,9 @@
         },
         {
           "date": "2026-12-01",
-          "title": "From smart contact lenses to smart bandages, tech is getting closer to the human body",
-          "summary": "Two startups are exploring the next frontier of wearable technology, bringing electronics directly onto the human eye and skin.",
-          "url": "https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/"
+          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
+          "summary": "AWS says the AI agents within the tools, dubbed Quick, can play an active role in these tools.",
+          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/"
         },
         {
           "date": "2026-12-01",
@@ -245,9 +245,9 @@
         },
         {
           "date": "2026-12-01",
-          "title": "Whatever you do with AI, don’t use it to secretly record your dates",
-          "summary": "A hedge fund manager was so obsessed with optimizing his pursuit of romance that he secretly recorded his dates.",
-          "url": "https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/"
+          "title": "From smart contact lenses to smart bandages, tech is getting closer to the human body",
+          "summary": "Two startups are exploring the next frontier of wearable technology, bringing electronics directly onto the human eye and skin.",
+          "url": "https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/"
         },
         {
           "date": "2026-12-01",
@@ -260,6 +260,12 @@
           "title": "b12864",
           "summary": "llama.cpp 修掉了 Qwen3-ASR 转写上下文放置的错误：把转写提示词路由到 system 轮，让 user 轮只承载音频，避免提示词与音频混在同一条消息里造成的对齐问题。同时补充了针对消息布局与语言处理的回归测试。对在本地跑语音识别推理的开发者来说，这类消息结构细节直接影响识别结果的稳定性。",
           "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12864"
+        },
+        {
+          "date": "2026-12-01",
+          "title": "Whatever you do with AI, don’t use it to secretly record your dates",
+          "summary": "A hedge fund manager was so obsessed with optimizing his pursuit of romance that he secretly recorded his dates.",
+          "url": "https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/"
         },
         {
           "date": "2026-12-01",
@@ -356,86 +362,74 @@
           "title": "People must remain in control of the future",
           "summary": "OpenAI 提出一套共享 AI 安全标准的起点框架，主张随着模型能力提升，必须保证人类始终对 AI 系统保有控制权。对做安全对齐与合规落地的团队，这类标准提案往往预示后续评测口径与准入要求的走向，值得提前关注其具体条款。",
           "url": "https://openai.com/index/people-must-remain-in-control-of-the-future"
-        },
-        {
-          "date": "2026-12-01",
-          "title": "Gemini account bans 🛑, Nvidia Auto-ontology 🧠, Claude sabotage rumors 🥷",
-          "summary": "TLDR AI 这一期汇总了几条值得注意的动向：Gemini 出现账号封禁相关争议，Nvidia 在自动本体（auto-ontology）方向有新动作，以及围绕 Claude 的破坏行为传闻。三条分别对应平台治理风险、知识结构化基础设施和模型行为可信度，都是做产品选型时要留意的信号。",
-          "url": "https://tldr.tech/ai/2026-11-30"
         }
       ],
       "selected": [
         {
           "date": "2026-12-01",
-          "title": "Anthropic推迟前沿模型发布并转岗百余人至安全团队",
-          "summary": "Anthropic将下一代模型的预训练推迟至少六周，从11月延至1月，以强化滥用防护和模型权重安全。公司同时暂停了部分新前沿模型的广泛发布，并将超过100名员工调入安全项目，包括多名开发团队资深领导。CEO Dario Amodei提出建立强制等待期，防止模型用于自我改进研究，并呼吁政府拥有拦截高风险模型发布的权力。",
+          "title": "Anthropic推迟下一代模型预训练六周并转岗百余人至安全团队",
+          "summary": "Anthropic宣布将下一代AI模型的预训练推迟至少六周，从11月延至1月，以加强滥用防护并提升模型权重安全性。公司同时将超过100名员工调入安全项目，包括来自核心预训练、强化学习和模型运营团队的技术人员及多位资深领导。作为内部安全措施，Anthropic建立了高度隔离的计算集群，并实施14天新模型使用暂停期，禁止在暂停期内使用新模型研究其继任者，以防止不受控的递归自我改进。CEO Dario Amodei在文章《We Must Pace the Frontier, Part 2》中强调，此举是预防性决策而非对安全事件的回应，且大部分措施目前仍是实验性质。此外，Amodei正推动具有约束力的AI立法，提议赋予政府测试和阻止模型发布的权力，并设立60至90天的强制等待期。",
           "url": "https://the-decoder.com/anthropic-pauses-frontier-model-releases-and-shifts-over-100-staff-to-safety-as-amodei-pushes-for-ai-legislation/"
         },
         {
           "date": "2026-12-01",
-          "title": "OpenAI提出共享AI安全标准框架以维持人类控制权",
-          "summary": "OpenAI发布声明，主张在追求超级智能发展的同时，必须确保人类始终保有控制权。公司提出两项原则：一是随着安全信心提升，动态调整超级智能相对于人类的能力上限；二是跨越能力阈值前，必须证明已部署足够的安全保障措施。OpenAI建议以困惑度（perplexity）作为建立共享能力标准的基础，并公开了其进展数据以促进行业透明度。",
-          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future"
-        },
-        {
-          "date": "2026-12-01",
-          "title": "SpaceXSI将Cursor并入Grok Build并停用原品牌",
-          "summary": "SpaceXSI宣布将8月以600亿美元收购的Cursor及其现有AI编码工具整合至Grok Build品牌下。Cursor桌面应用被重写为Grok Build桌面端，新增多人项目、托管应用及本地或云端计算机操作功能。终端应用现支持Anthropic和Google模型，并具备并行智能体工作流。公司计划于2027年将计算能力扩展至10吉瓦以上，并发射首颗Starmind卫星。",
+          "title": "SpaceXSI将Cursor并入Grok Build并弃用原品牌",
+          "summary": "SpaceXSI宣布将其在8月以600亿美元收购的Cursor与现有AI编码产品合并，统一更名为Grok Build。Cursor品牌被弃用，其桌面应用成为Grok Build的核心组件，而原有的Grok Build TUI则作为终端伴侣运行在Cursor的智能体框架上。新版本的Agents Window经过完全重写，加载速度更快且内存占用更低，并新增了多人项目、托管应用以及本地或云端虚拟机上的电脑操作功能。终端应用现在支持Anthropic和Google的模型，并具备并行智能体工作流和动态内存功能。使用Cursor进行Slack或GitHub集成的团队需从12月7日起切换至Build。公司还计划于2027年将计算能力扩展至10吉瓦以上，并发射首颗Starmind卫星。",
           "url": "https://the-decoder.com/spacexsi-absorbs-cursor-into-grok-build-retiring-the-brand-it-bought-for-60-billion-in-august/"
         },
         {
           "date": "2026-12-01",
-          "title": "亚马逊计划2027年底向外部数据中心出售Trainium芯片",
-          "summary": "亚马逊计划从2027年底开始直接向外部数据中心出售自研Trainium AI芯片，此前仅通过AWS内部租赁。CEO Andy Jassy表示，若直接销售，该业务规模可达500亿美元，并有望在2027年底翻倍至1000亿美元。为对抗英伟达CUDA平台，亚马逊利用AI编码代理开发了硬件控制工具，并收购了Decart AI团队。目前该业务已获Pinterest、Uber等客户，但台积电产能仍是主要瓶颈。",
-          "url": "https://the-decoder.com/amazon-plans-to-sell-its-trainium-ai-chips-directly-to-outside-data-centers-starting-in-late-2027/"
+          "title": "Aries Global获General Catalyst 5亿美元非稀释性融资",
+          "summary": "英国初创公司Aries Global从General Catalyst的客户价值基金（CVF）获得5亿美元非稀释性增长融资。Aries由前L Catterton合伙人Michael Mitterlehner和前Snowflake高管Thibaut Ceyrolle创立，专注于收购成熟的B2B软件公司，并通过嵌入AI技术加速其收入增长。与传统的“买入、修复、持有”策略不同，Aries不通过削减成本，而是通过派驻工程师将AI集成到产品中来提升盈利能力。目前，Aries已收购超过10家企业，包括26年历史的法国安全软件公司IS Decisions，此前收购目标多为年经常性收入（ARR）在1500万至2000万美元之间的公司。此次融资将使Aries有能力追求更大规模的收购，目前其正在洽谈一家ARR达2.5亿美元的公司。CVF的融资模式是换取被收购业务产生的收入分成，而非传统股权稀释。",
+          "url": "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/"
         },
         {
           "date": "2026-12-01",
-          "title": "苹果与新闻出版商达成合作以增强Siri AI时效性",
-          "summary": "苹果宣布与多家新闻出版商达成新合作协议，旨在让内置AI助手Siri在回答用户问题时提供更具时效性的信息。根据The Information的报道，出版商将从收入池中获得报酬，其报道内容将被整合进Siri的“广泛世界知识”中。这一举措发生在其他AI公司因使用新闻内容面临诉讼的背景下，苹果通过直接合作试图规避版权风险并提升数据质量。",
-          "url": "https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/"
-        },
-        {
-          "date": "2026-12-01",
-          "title": "谷歌撤回争议AI训练政策，允许用户单独关闭搜索历史用于训练",
-          "summary": "谷歌宣布撤回今年早些时候推出的争议政策，该政策曾允许在未完全关闭搜索历史的情况下，将用户搜索历史用于AI模型训练。新政策将搜索历史记录与AI训练授权解耦，用户可继续保留搜索历史，但单独选择是否允许其用于生成式AI训练。此前，电子前沿基金会等组织批评该政策迫使消费者在隐私与功能间做“全有或全无”的选择，且律所Migliaccio & Rathod LLP已就此展开调查。",
-          "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/"
-        },
-        {
-          "date": "2026-12-01",
-          "title": "前苹果工程师创立的CPU初创公司Nuvacore估值达22亿美元",
-          "summary": "由前苹果工程师创立的芯片初创公司Nuvacore完成逾2亿美元A轮融资，由Coatue领投，估值超过22亿美元。该公司成立仅8个月，计划开发能效更高的CPU，以应对AI智能体对通用处理器需求的增长。CEO Gerard Williams认为，随着AI推理工作负载向通用处理器转移，CPU需求可能最终超过GPU。Nuvacore旨在挑战Intel和Arm等巨头，Arm也是其战略投资者之一。",
-          "url": "https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/"
-        },
-        {
-          "date": "2026-12-01",
-          "title": "范式智能开源Phai-A1与Phai-M1模型，支持本地部署与国产算力",
-          "summary": "范式智能宣布开源首批自研基础模型Phai-A1与Phai-M1，权重已上线Hugging Face与ModelScope。Phai-A1为35B MoE架构，面向代码与Agent场景，支持单张消费级显卡本地运行及百万级上下文；Phai-M1面向影视级视频生成，可在3分钟内生成15秒音画同步高清视频。该系列模型在训练初期即适配国产算力环境，已跑通基于国产算力平台的核心后训练流程，降低开发者迁移成本。",
+          "title": "范式智能开源Phai-A1与Phai-M1基础模型权重",
+          "summary": "范式智能（前第四范式）于11月25日开源首批自研基础模型Phai-A1和Phai-M1，权重已上线Hugging Face与ModelScope，支持本地部署、二次开发及领域微调。Phai-A1是面向代码与Agent场景的35B MoE架构模型，可在单张消费级显卡上运行，官方评测显示其在SWE-bench Verified等六项基准上领先同参数级别模型，并支持原生百万级上下文。Phai-M1面向真人影视级视频生成，能在3分钟内生成15秒音画同步的高清视频，画面与音频在同一流程中协同产生。该系列模型在训练初期即考虑国产算力环境需求，已跑通基于国产算力平台的核心后训练流程。这是该公司成立十二年来首次开放自研基础模型权重。",
           "url": "https://www.qbitai.com/2026/11/513820.html"
         },
         {
           "date": "2026-12-01",
-          "title": "IBM发布Granite Docling V2：两款紧凑视觉语言模型实现端到端文档转换",
-          "summary": "IBM Docling团队发布Granite Docling V2，包含2B和500M两款紧凑视觉语言模型，旨在通过单步处理将任意页面转换为结构化文档。2B模型在十个基准测试中准确率最高，能处理密集页面和复杂表格；500M模型在单GPU上达到18.49页/秒的速度，适合大规模文档转换。两者均输出DocLang格式，保留版面、公式及阅读顺序，支持转换为Markdown、HTML或JSON，并以Apache 2.0许可开源。",
+          "title": "Unsloth 发布 v0.1.926-beta，引入记忆与个性化功能",
+          "summary": "Unsloth 在 v0.1.926-beta 版本中推出了超过 200 项更新，核心变化是加入了记忆与个性化支持。用户现在可以直接在聊天界面中开关记忆功能，并区分个人记忆与项目记忆。此外，聊天偏好、上下文压缩设置和模型配置也能在跨会话时得到保留，不再需要每次重新配置。在性能方面，该版本优化了 LRU MoE 卸载逻辑，使得 MoE 模型性能提升约 2 倍，特别是在 16GB 以下显存的显卡上运行 Inkling-2 时更加流畅。图像与视频生成流程也获得了显著提速，包括 FLUX.3、Qwen-Image 和 Wan 等模型的优化。",
+          "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.926-beta"
+        },
+        {
+          "date": "2026-12-01",
+          "title": "IBM 发布 Granite Docling V2，实现端到端文档转换",
+          "summary": "IBM 的 Docling 团队发布了 Granite Docling V2，这是一组紧凑的视觉语言模型，旨在通过单步操作将页面转换为完整的结构化文档。与传统的 OCR 加规则拼接流水线不同，该模型将版面理解和内容抽取合二为一，能保留表格、公式、代码及阅读顺序等结构信息。新版本包含 2B 和 500M 两个模型，其中 2B 模型在十个基准测试中准确率最高，能处理密集页面和复杂表格；500M 模型则在单 GPU 上达到 18.49 页/秒的速度，适合大规模文档集合转换。两个模型均输出 DocLang 格式，可轻松转换为 Markdown、HTML 或 JSON，适用于搜索、RAG 和智能体场景。",
           "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
         },
         {
           "date": "2026-12-01",
-          "title": "AWS推出AI原生办公套件Quick Docs、Sheets和Slides",
-          "summary": "AWS宣布更新其智能体AI工作区，推出Quick Docs、Quick Sheets和Quick Slides，作为传统办公工具的AI原生替代品。这些应用允许员工与AI智能体在云端协同工作，智能体可直接在文件中更新信息、留下评论并做出修订，且拥有独立光标以便用户追踪其操作。Quick Docs将于12月进入预览，Sheets和Slides将于2027年1月推出，定价为每用户每月20美元。",
-          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/"
+          "title": "Nemotron-CC-Math 发布 1330 亿词元数学预训练数据集",
+          "summary": "NVIDIA 团队在 ICLR 2026 上发表了 Nemotron-CC-Math，这是一个从 Common Crawl 构建的大规模高质量数学预训练数据集。该数据集包含 Nemotron-CC-Math-3+（1330 亿词元）和 Nemotron-CC-Math-4+（520 亿词元）两个版本。其提取管道利用布局感知渲染和 LLM 清洗阶段，能够可靠地恢复 MathJax、KaTeX 等格式的数学结构，并标准化为 LaTeX 表示。实验显示，使用这些语料预训练的 80 亿参数模型在 MATH 基准上获得 4.8 到 12.6 分的提升，在 MBPP+ 代码基准上获得 4.6 到 14.3 分的提升，同时通用知识测试 MMLU 也有改善。Nemotron-CC-Math-4+ 的规模约为此前最高质量数据集 FineMath-4+ 的 5.5 倍。",
+          "url": "https://arxiv.org/abs/2508.15096"
         },
         {
           "date": "2026-12-01",
-          "title": "SWE-sweep基准测试揭示代码智能体自主发现缺陷的能力短板",
-          "summary": "研究团队提出SWE-sweep基准，要求智能体在无问题描述的情况下，自主发现并修复代码库中的缺陷。该基准涵盖100个仓库、22种编程语言及4068个并发漏洞。评估显示，最佳智能体仅修复了4.7%的漏洞，主要瓶颈在于发现缺陷而非修补已知问题。这表明当前智能体在从“解决报告问题”向“自主维护软件”演进时存在显著差距。",
+          "title": "SWE-sweep 基准显示智能体自主找错能力不足",
+          "summary": "研究人员提出了 SWE-sweep 基准，用于评估智能体在没有任何问题描述的情况下，自主发现并修复代码库中缺陷的能力。该基准收录了 100 个仓库中同时存在的 4068 个漏洞，覆盖 22 种编程语言，包括 Python、C++ 和 Lean。评估结果显示，表现最好的智能体仅修复了 4.7% 的漏洞。研究指出，主要瓶颈在于智能体难以在大型代码库中自主发现缺陷，而非修复已知问题。此外，简单的测试时扩展方法虽然有效，但收益递减。",
           "url": "https://arxiv.org/abs/2611.35250"
         },
         {
           "date": "2026-12-01",
-          "title": "Nemotron-CC-Math发布1330亿词元高质量数学预训练数据集",
-          "summary": "NVIDIA发布Nemotron-CC-Math，这是一个从Common Crawl构建的大规模高质量数学语料库，包含1330亿词元的3+版本和520亿词元的4+版本。该数据集通过布局感知渲染和LLM清洗，保留了公式和代码的结构完整性。使用这些语料预训练8B模型后，在MATH和MBPP+等测试中分别获得4.8至12.6及4.6至14.3的提升，同时改善了通用知识表现。",
-          "url": "https://arxiv.org/abs/2508.15096"
+          "title": "亚马逊计划2027年底起向外部数据中心直接销售Trainium芯片",
+          "summary": "亚马逊宣布计划从2027年底开始，直接向外部数据中心出售其自研的Trainium AI芯片，以此正面竞争英伟达、AMD和谷歌的算力市场。此前，亚马逊仅通过AWS数据中心以租赁形式提供这些芯片。CEO Andy Jassy表示，如果亚马逊此前就直接销售芯片（包括给AWS自己），该业务规模将达到500亿美元；鉴于现有芯片业务年增长率超过100%，彭博社估计到2027年底这一估值可能翻倍至1000亿美元。为了对抗英伟达的CUDA软件平台，亚马逊利用AI编码代理构建了两款新的控制工具：一种模式允许对硬件进行精确控制，另一种则自动将PyTorch代码转换为Trainium兼容代码。此外，亚马逊正以75亿美元收购初创公司Decart AI的技术和团队。尽管已赢得Pinterest、Uber和Nasdaq等客户，芯片主管Peter DeSantis指出，制造商台积电的供应能力仍是主要障碍。",
+          "url": "https://the-decoder.com/amazon-plans-to-sell-its-trainium-ai-chips-directly-to-outside-data-centers-starting-in-late-2027/"
+        },
+        {
+          "date": "2026-12-01",
+          "title": "英伟达增设合规高管并强制非美客户使用Fleet Intelligence追踪芯片",
+          "summary": "在Jensen Huang重新担任CEO后，英伟达宣布设立首席合规官和首席安全官等C级职位，以加强芯片管控。公司要求所有非美国新云客户必须使用其开源监控软件Fleet Intelligence，该软件可追踪GPU部署后的活动，并提供实时完整性数据，便于监管机构如美国商务部工业与安全局验证GPU位置。英伟达强调，Fleet Intelligence不直接向英伟达传输数据，也无法单方面识别走私库存，其目的是使数据更易于监管验证。此举发生在英伟达近期陷入丑闻之际，此前有报道称Jensen Huang与Alice Huang的婚外情涉及购买GPU及与中国情报部门的联系，且被禁运至中国的Blackwell GPU被发现在中国某数据中心。这些新措施出台几天后，Jensen Huang将前往国会作证，可能面临关于出口管制违规的严厉质询。",
+          "url": "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/"
+        },
+        {
+          "date": "2026-12-01",
+          "title": "中国电信天翼云与无问芯穹合资成立翼芯智能，聚焦国产推理引擎",
+          "summary": "11月26日，中国电信天翼云与无问芯穹合资设立的北京翼芯智能科技有限公司正式揭牌。该公司旨在打造行业领先的推理技术服务提供商，通过更高性价比和更高吞吐的Token产能，提升国产算力在推理场景下的效能。翼芯智能将重点打磨面向国产芯片的高性能推理引擎，将无问芯穹的异构适配与推理优化能力应用于天翼云资源池的主力国产芯片，并与DeepSeek、GLM、Kimi、千问等主流大模型进行适配优化，形成“国产芯+国产模”的协同闭环。其业务重点面向政务信创、金融私有化部署及智算中心Token服务等领域，提供标准化推理技术服务，以降低AI应用成本并破解国产算力效能瓶颈。",
+          "url": "https://www.qbitai.com/2026/11/513872.html"
         }
       ]
     }
