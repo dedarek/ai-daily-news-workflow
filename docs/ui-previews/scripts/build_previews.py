@@ -11,6 +11,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 from lunar_python import Solar
+from lunar_python.util import HolidayUtil
 from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -24,8 +25,24 @@ ASSET_DIR = OUT_DIR / 'assets'
 MONO_STACK = "'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
 NUM_STACK = "'Helvetica Neue',Arial,sans-serif"
 
-WORKDAY_NOTES = ('写代码', '尝试新工具', '处理报错', '读源码', '测模型', '写脚本')
-WEEKEND_NOTES = ('出门走走', '逛公园', '约朋友吃饭', '睡个懒觉', '去看场电影')
+WORKDAY_NOTES = (
+    '写代码', '翻日志', '测模型', '查权限',
+    '尝试新工具', '看监控', '调提示词', '读安全通告',
+    '处理报错', '排查慢查询', '看评测', '查证书',
+    '读源码', '调告警阈值', '跑推理', '复核白名单',
+    '写脚本', '演练回滚', '清洗样本', '做安全巡检',
+    '补测试', '验证备份', '读论文', '查开放端口',
+    '做原型', '测延迟', '标注数据', '核对资产',
+    '审代码', '复盘故障', '比对模型输出', '检查审计日志',
+)
+REST_DAY_NOTES = (
+    '出门走走', '睡个懒觉', '约朋友吃饭', '逛书店',
+    '去看场电影', '买束花', '逛公园', '听张专辑',
+    '吃顿早茶', '去骑车', '翻本闲书', '试道新菜',
+    '逛菜市场', '拍拍街景', '看日落', '给家里打电话',
+    '爬座小山', '听音乐会', '喝杯好茶', '去看展',
+    '沿河散步', '拼拼图', '逛趟市集', '发会儿呆',
+)
 
 SUMMARY_BULLETS = [
     ('🔥 今日焦点', 'Midjourney 押注 60 秒全身超声扫描仪', '跳出文生图内卷，切入无辐射体检硬件与稀缺真实医疗数据入口。'),
@@ -231,8 +248,10 @@ def swiss_calendar_line(issue_date: str) -> str:
     lunar = Solar.fromYmd(day.year, day.month, day.day).getLunar()
     occasion = lunar.getJieQi() or '、'.join(lunar.getFestivals())
     if not occasion:
-        notes = WORKDAY_NOTES if weekday < 5 else WEEKEND_NOTES
-        occasion = '今日宜' + notes[(day.isocalendar().week + weekday) % len(notes)]
+        holiday = HolidayUtil.getHoliday(issue_date)
+        is_workday = holiday.isWork() if holiday else weekday < 5
+        notes = WORKDAY_NOTES if is_workday else REST_DAY_NOTES
+        occasion = '今日宜' + notes[day.toordinal() % len(notes)]
     return f"周{'一二三四五六日'[weekday]} · 农历{lunar.getMonthInChinese()}月{lunar.getDayInChinese()} · {occasion}"
 
 
