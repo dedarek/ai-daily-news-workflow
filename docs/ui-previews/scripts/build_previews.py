@@ -4,6 +4,7 @@ from __future__ import annotations
 import html
 import json
 import math
+import random
 import re
 import shutil
 import sys
@@ -24,25 +25,6 @@ ASSET_DIR = OUT_DIR / 'assets'
 
 MONO_STACK = "'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
 NUM_STACK = "'Helvetica Neue',Arial,sans-serif"
-
-WORKDAY_NOTES = (
-    '写代码', '翻日志', '测模型',
-    '尝试新工具', '看监控', '调提示词',
-    '处理报错', '排查慢查询', '看评测',
-    '读源码', '调告警阈值', '跑推理',
-    '写脚本', '演练回滚', '清洗样本',
-    '补测试', '验证备份', '读论文',
-    '做原型', '测延迟', '标注数据',
-    '审代码', '复盘故障', '比对模型输出',
-)
-REST_DAY_NOTES = (
-    '出门走走', '睡个懒觉', '约朋友吃饭', '逛书店',
-    '去看场电影', '买束花', '逛公园', '听张专辑',
-    '吃顿早茶', '去骑车', '翻本闲书', '试道新菜',
-    '逛菜市场', '拍拍街景', '看日落', '给家里打电话',
-    '爬座小山', '听音乐会', '喝杯好茶', '去看展',
-    '沿河散步', '拼拼图', '逛趟市集', '发会儿呆',
-)
 
 SUMMARY_BULLETS = [
     ('🔥 今日焦点', 'Midjourney 押注 60 秒全身超声扫描仪', '跳出文生图内卷，切入无辐射体检硬件与稀缺真实医疗数据入口。'),
@@ -250,8 +232,11 @@ def swiss_calendar_line(issue_date: str) -> str:
     if not occasion:
         holiday = HolidayUtil.getHoliday(issue_date)
         is_workday = holiday.isWork() if holiday else weekday < 5
-        notes = WORKDAY_NOTES if is_workday else REST_DAY_NOTES
-        occasion = '今日宜' + notes[day.toordinal() % len(notes)]
+        note_file = OUT_DIR / 'data' / ('workday-notes.txt' if is_workday else 'rest-day-notes.txt')
+        notes = [line.strip() for line in note_file.read_text(encoding='utf-8-sig').splitlines() if line.strip()]
+        if not notes:
+            raise ValueError(f'寄语文件为空：{note_file}')
+        occasion = '今日宜' + random.Random(issue_date).choice(notes)
     return f"周{'一二三四五六日'[weekday]} · 农历{lunar.getMonthInChinese()}月{lunar.getDayInChinese()} · {occasion}"
 
 
