@@ -409,7 +409,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
         <td class="masthead-title" style="padding:26px 30px 22px;font-family:{FONT_STACK};">
           <div style="display:inline-block;background-color:#0052FF;color:#FFFFFF;font-family:{MONO_STACK};font-size:11px;font-weight:700;padding:3px 8px;letter-spacing:1px;margin-bottom:10px;">AI SIGNAL INDEX</div>
           <h1 style="margin:0;font-size:32px;font-weight:700;line-height:1.15;color:#111827;font-family:{FONT_STACK};">每日 AI 热点新闻</h1>
-          <p style="margin:8px 0 0;font-size:13px;color:#4B5563;font-family:{FONT_STACK};">{html.escape(data['display_date'])} &nbsp;/&nbsp; 全网高信噪比情报严选（共 {total} 条）</p>
+          <p style="margin:8px 0 0;font-size:13px;color:#4B5563;font-family:{FONT_STACK};">{html.escape(data['display_date'])}</p>
         </td>
         <td width="130" align="center" valign="middle" style="border-left:1px solid #111827;background-color:#FF3B30;color:#FFFFFF;padding:16px;font-family:{FONT_STACK};">
           <div style="font-family:{NUM_STACK};font-size:42px;line-height:1;font-weight:700;">{total}</div>
