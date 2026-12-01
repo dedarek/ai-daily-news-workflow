@@ -30,6 +30,7 @@ from news_dedup import (
     recent_sent_articles,
 )
 from news_sources import collect_news_sources
+from news_brief import group_brief
 from news_highlights import FONT_STACK, render_highlights, validated_highlights
 from news_sources.base import canonical_url
 from prompt_loader import prompt_template as prompt_template_from_file
@@ -807,24 +808,21 @@ def llm_config() -> tuple[str, list[str]]:
     return endpoint, [DEFAULT_LLM_MODELS]
 
 
-def validated_brief(items: object, articles: list[Article]) -> list[dict]:
-    if not isinstance(items, list) or not items:
-        raise ValueError('brief 需要包含本期有稿栏目的速览')
+def validated_brief(items: object, section: str, article_ids: set[int]) -> list[dict]:
+    if not isinstance(items, list) or not 1 <= len(items) <= 2:
+        raise ValueError(f'{section}需要返回一至两条速览')
     brief = []
     selected = set()
     for item in items:
         article_id = item.get('article_id') if isinstance(item, dict) else None
-        if type(article_id) is not int or not 1 <= article_id <= len(articles) or article_id in selected:
-            raise ValueError('brief contains a repeated or unknown article_id')
+        if type(article_id) is not int or article_id not in article_ids or article_id in selected:
+            raise ValueError(f'{section}引用了重复或非本栏的稿件编号')
         headline, detail = item.get('headline'), item.get('detail')
         if not all(isinstance(text, str) and text.strip() for text in (headline, detail)):
             raise ValueError('brief needs both a headline and a detail')
         selected.add(article_id)
-        brief.append({'article_id': article_id, 'section': articles[article_id - 1].section,
+        brief.append({'article_id': article_id, 'section': section,
                       'headline': headline.strip(), 'detail': detail.strip()})
-    missing = {article.section for article in articles} - {item['section'] for item in brief}
-    if missing:
-        raise ValueError('brief 缺少本期栏目：' + '、'.join(sorted(missing)))
     return brief
 
 
@@ -835,27 +833,30 @@ def generate_digest_summary(
     api_key: str,
     system_prompt: str,
     articles: list[Article],
-) -> tuple[dict, dict, str]:
-    prompt = render_prompt_from_file(
-        NEWS_PROMPTS_FILE,
-        'digest_summary_user',
-        sections_json=json.dumps(list(dict.fromkeys(item.section for item in articles)), ensure_ascii=False),
-        articles_json=json.dumps([{'article_id': index, 'section': item.section, 'title': item.title,
-                                   'body': item.summary} for index, item in enumerate(articles, 1)], ensure_ascii=False),
-    )
-    for attempt in range(2):
-        result, usage, model = request_deepseek_json(
-            endpoint=endpoint, models=models, api_key=api_key, system_prompt=system_prompt,
-            user_prompt=prompt, task_name='digest_summary',
-        )
-        try:
-            brief = validated_brief(result.get('brief'), articles)
-            return {'digest_summary': clean_text(result.get('summary') or '') or ' '.join(item['headline'] for item in brief),
-                    'brief': brief}, usage, model
-        except ValueError as error:
-            if attempt:
-                raise
-            prompt += f'\n上次输出未通过校验：{error}。请重新输出完整 JSON。'
+) -> tuple[dict, list[dict], dict]:
+    groups = {}
+    for article_id, article in enumerate(articles, 1):
+        groups.setdefault(article.section, []).append({'article_id': article_id, 'title': article.title, 'body': article.summary})
+    options = dict(endpoint=endpoint, models=models, api_key=api_key, system_prompt=system_prompt)
+    brief, calls = [], []
+    for section, stories in groups.items():
+        prompt = render_prompt_from_file(NEWS_PROMPTS_FILE, 'section_brief_user', section=section,
+                                         articles_json=json.dumps(stories, ensure_ascii=False))
+        article_ids = {story['article_id'] for story in stories}
+        for attempt in range(2):
+            result, usage, model = request_deepseek_json(**options, user_prompt=prompt, task_name='section_brief')
+            calls.append({'section': section, 'model': model, 'usage': usage})
+            try:
+                brief.extend(validated_brief(result.get('brief'), section, article_ids))
+                break
+            except ValueError as error:
+                if attempt:
+                    raise
+                prompt += f'\n上次输出未通过校验：{error}。请重新输出本栏 JSON。'
+    prompt = render_prompt_from_file(NEWS_PROMPTS_FILE, 'digest_summary_user', articles_json=json.dumps(brief, ensure_ascii=False))
+    result, usage, model = request_deepseek_json(**options, user_prompt=prompt, task_name='digest_summary')
+    summary = clean_text(result.get('summary') or '') or ' '.join(item['headline'] for item in brief)
+    return {'digest_summary': summary, 'brief': brief}, calls, {'model': model, 'usage': usage}
 
 
 def review_cross_day_duplicates(
@@ -1157,6 +1158,72 @@ def call_deepseek(
                     raise RuntimeError('Invalid same-issue dedupe review') from error
                 merge_prompt += f'\n上一份分组无效：{error}。请使用输入中的编号重新分组。'
 
+    articles, editorial_calls = generate_editorial_articles(selected, endpoint, models, api_key, system_prompt)
+    digest, brief_calls, summary_call = generate_digest_summary(
+        endpoint=endpoint, models=models, api_key=api_key, system_prompt=system_prompt, articles=articles,
+    )
+    dialogue, podcast_metadata = generate_podcast_dialogue(articles, api_key)
+    podcast_details = podcast_metadata.get('call_details', {})
+    metadata = {
+        'provider': 'opencode-go',
+        'model_chain': models,
+        'endpoint': endpoint,
+        'calls': (
+            len(selection_calls)
+            + len(merge_reviews)
+            + sum(1 for item in dedupe_reviews if item.get('model'))
+            + len(brief_calls) + 1
+            + len(editorial_calls)
+            + int(podcast_metadata.get('calls', 1))
+        ),
+        'call_details': {
+            'selection': {
+                'model': selection_model,
+                'usage': selection_usage,
+                'selected_count': len(selected),
+                'target_count': min(12, len(candidate_articles)),
+                'degraded': len(selected) < 12,
+            },
+            'selection_attempts': selection_calls,
+            'issue_merge_reviews': merge_reviews,
+            'cross_day_dedupe': {
+                'window_days': 7,
+                'recent_sent_count': len(flatten_recent_sent(recent_sent)),
+                'exact_url_blocks': [
+                    {
+                        'current_url': current_url,
+                        'previous_url': previous.get('url', ''),
+                        'previous_date': previous.get('date', ''),
+                    }
+                    for current_url, previous in exact_matches.items()
+                ],
+                'high_confidence_event_blocks': [
+                    {
+                        'current_url': current_url,
+                        'previous_url': match['previous'].get('url', ''),
+                        'previous_date': match['previous'].get('date', ''),
+                        'actions': match['actions'],
+                        'entities': match['entities'],
+                    }
+                    for current_url, match in event_matches.items()
+                ],
+                'reviews': dedupe_reviews,
+                'final_pass': bool(dedupe_reviews and not dedupe_reviews[-1]['duplicates']) if recent_sent else True,
+            },
+            'editorial_batches': editorial_calls,
+            'section_briefs': brief_calls,
+            'digest_summary': summary_call,
+            'podcast': podcast_details.get('podcast'),
+            'podcast_review': podcast_details.get('podcast_review'),
+            'podcast_attempts': podcast_details.get('podcast_attempts'),
+            'podcast_harness': podcast_metadata.get('harness'),
+        },
+    }
+    return articles, dialogue, digest, metadata
+
+
+def generate_editorial_articles(selected: list[tuple[Article, str]], endpoint: str, models: list[str],
+                              api_key: str, system_prompt: str) -> tuple[list[Article], list[dict]]:
     selected_sections = [section for _, section in selected]
     selected_sources = enrich_articles_with_source_text([source for source, _ in selected])
     selected = list(zip(selected_sources, selected_sections))
@@ -1207,8 +1274,6 @@ def call_deepseek(
             body = clean_text(str(item.get('body', '')))
             if not body:
                 body = clean_text(source.source_text or source.summary or source.title)
-            if len(body) < 80:
-                body = clean_text(f'{body} {source.summary}')
             title = clean_text(str(item.get('title', ''))) or source.title
             review = clean_text(str(item.get('review', ''))) or '基于来源内容整理，重点关注其实际影响与落地限制。'
             article = Article(
@@ -1264,72 +1329,7 @@ def call_deepseek(
     if incomplete:
         raise RuntimeError(f'LLM did not select a valid body highlight for: {incomplete}')
 
-    digest, digest_usage, digest_model = generate_digest_summary(
-        endpoint=endpoint,
-        models=models,
-        api_key=api_key,
-        system_prompt=system_prompt,
-        articles=articles,
-    )
-    dialogue, podcast_metadata = generate_podcast_dialogue(articles, api_key)
-    podcast_details = podcast_metadata.get('call_details', {})
-    metadata = {
-        'provider': 'opencode-go',
-        'model_chain': models,
-        'endpoint': endpoint,
-        'calls': (
-            len(selection_calls)
-            + len(merge_reviews)
-            + sum(1 for item in dedupe_reviews if item.get('model'))
-            + 1
-            + len(editorial_calls)
-            + int(podcast_metadata.get('calls', 1))
-        ),
-        'call_details': {
-            'selection': {
-                'model': selection_model,
-                'usage': selection_usage,
-                'selected_count': len(selected),
-                'target_count': min(12, len(candidate_articles)),
-                'degraded': len(selected) < 12,
-            },
-            'selection_attempts': selection_calls,
-            'issue_merge_reviews': merge_reviews,
-            'cross_day_dedupe': {
-                'window_days': 7,
-                'recent_sent_count': len(flatten_recent_sent(recent_sent)),
-                'exact_url_blocks': [
-                    {
-                        'current_url': current_url,
-                        'previous_url': previous.get('url', ''),
-                        'previous_date': previous.get('date', ''),
-                    }
-                    for current_url, previous in exact_matches.items()
-                ],
-                'high_confidence_event_blocks': [
-                    {
-                        'current_url': current_url,
-                        'previous_url': match['previous'].get('url', ''),
-                        'previous_date': match['previous'].get('date', ''),
-                        'actions': match['actions'],
-                        'entities': match['entities'],
-                    }
-                    for current_url, match in event_matches.items()
-                ],
-                'reviews': dedupe_reviews,
-                'final_pass': bool(dedupe_reviews and not dedupe_reviews[-1]['duplicates'])
-                if recent_sent
-                else True,
-            },
-            'editorial_batches': editorial_calls,
-            'digest_summary': {'model': digest_model, 'usage': digest_usage},
-            'podcast': podcast_details.get('podcast'),
-            'podcast_review': podcast_details.get('podcast_review'),
-            'podcast_attempts': podcast_details.get('podcast_attempts'),
-            'podcast_harness': podcast_metadata.get('harness'),
-        },
-    }
-    return articles, dialogue, digest, metadata
+    return articles, editorial_calls
 
 
 def build_podcast_prompt(articles: list[Article], repair_instruction: str = '') -> str:
@@ -1704,13 +1704,16 @@ def render_html(
         f'<tr><td class="issue-section" style="padding:22px 36px 18px;font-family:{FONT_STACK};">',
     ]
     if brief:
-        parts.append(f'<h2 style="font-size:16px;margin:0 0 8px;">30 秒速览 [{len(brief):02d}]</h2>')
-        for index, item in enumerate(brief, 1):
+        groups = group_brief((section for section, stories in grouped.items() if stories), brief)
+        parts.append(f'<h2 style="font-size:16px;margin:0 0 8px;">30 秒速览 [{len(groups):02d}]</h2>')
+        for index, (section, stories) in enumerate(groups.items(), 1):
             parts.append(
-                f'<p data-role="brief-item" style="color:#374151;font-size:14px;line-height:1.65;margin:0 0 6px;font-family:{FONT_STACK};">'
-                f'<span style="color:#64748b;font-size:12px;">{index:02d} {html.escape(item["section"].split(" ", 1)[-1])}</span> '
-                f'<strong>{html.escape(item["headline"])}</strong> · {html.escape(item["detail"])}</p>'
+                f'<div data-role="brief-section" style="color:#64748b;font-size:12px;">'
+                f'{index:02d} {html.escape(section.split(" ", 1)[-1])}</div>'
             )
+            for item in stories:
+                parts.append(f'<p data-role="brief-item" style="color:#374151;font-size:14px;line-height:1.65;margin:0 0 6px;font-family:{FONT_STACK};">'
+                             f'<strong>{html.escape(item["headline"])}</strong> · {html.escape(item["detail"])}</p>')
     else:
         parts.append(f'<p style="color:#374151;font-size:14px;line-height:1.9;margin:0;font-family:{FONT_STACK};">{html.escape(digest_summary)}</p>')
     parts.append('</td></tr>')

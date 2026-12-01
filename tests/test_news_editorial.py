@@ -1,3 +1,4 @@
+import json
 import sys
 import tempfile
 import unittest
@@ -17,21 +18,36 @@ class EditorialTests(unittest.TestCase):
                     for index, section in enumerate(sections, 1)]
         rows = [{'article_id': index, 'headline': f'标题{index}', 'detail': '补充事实'}
                 for index in range(1, len(articles) + 1)]
-        with patch.object(pipeline, 'request_deepseek_json', side_effect=[
-            ({'summary': '导语', 'brief': rows[:6]}, {}, 'test'),
-            ({'summary': '导语', 'brief': rows}, {}, 'test')]) as model:
-            digest, _, _ = pipeline.generate_digest_summary(endpoint='', models=['test'], api_key='',
+        requests = []
+
+        def reply(**kwargs):
+            if kwargs['task_name'] == 'digest_summary':
+                return {'summary': '导语', 'brief': []}, {}, 'test'
+            prompt = kwargs['user_prompt']
+            stories, _ = json.JSONDecoder().raw_decode(prompt.split('本栏定稿：\n')[1])
+            ids = [story['article_id'] for story in stories]
+            self.assertEqual(len({sections[index - 1] for index in ids}), 1)
+            requests.append(ids)
+            if ids == [2] and requests.count(ids) == 1:
+                return {'brief': rows[:1]}, {}, 'test'
+            return {'brief': [rows[index - 1] for index in ids]}, {}, 'test'
+
+        with patch.object(pipeline, 'request_deepseek_json', side_effect=reply):
+            digest, calls, _ = pipeline.generate_digest_summary(endpoint='', models=['test'], api_key='',
                                                             system_prompt='', articles=articles)
-        self.assertIn('brief 缺少本期栏目', model.call_args.kwargs['user_prompt'])
+        self.assertEqual(requests, [[1], [2], [2], [3], [4], [5], [6], [7], [8, 9]])
+        self.assertEqual(len(calls), len(requests))
         self.assertEqual([item['section'] for item in digest['brief']], sections)
-        for bad in [rows + rows[:1], [{'article_id': 0}], [{'article_id': 1, 'headline': '标题'}]]:
+        for bad in [rows[:1] * 2, [{'article_id': 0}], [{'article_id': 1, 'headline': '标题'}]]:
             with self.assertRaises(ValueError):
-                pipeline.validated_brief(bad, articles)
+                pipeline.validated_brief(bad, sections[0], {1})
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'issue.html'
             pipeline.render_html('2026-12-01', '2026-12-01', articles, path, **digest)
             markup = path.read_text(encoding='utf-8')
             self.assertEqual(markup.count('data-role="brief-item"'), len(rows))
+            self.assertEqual(markup.count('data-role="brief-section"'), len(set(sections)))
+            self.assertIn('30 秒速览 [08]', markup)
             self.assertEqual(markup.count('<p data-role="news-body"'), len(articles))
 
     def test_source_image_survives_short_source_text_and_is_escaped_in_email(self):
@@ -74,7 +90,7 @@ class EditorialTests(unittest.TestCase):
         with (patch.object(pipeline, 'load_recent_titles_for_selection', return_value={}),
               patch.object(pipeline, 'request_deepseek_json', side_effect=respond),
               patch.object(pipeline, 'enrich_articles_with_source_text', side_effect=lambda articles: articles),
-              patch.object(pipeline, 'generate_digest_summary', return_value=({'digest_summary': '摘要', 'brief': []}, {}, 'test')) as digest,
+              patch.object(pipeline, 'generate_digest_summary', return_value=({'digest_summary': '摘要', 'brief': []}, [], {})) as digest,
               patch.object(pipeline, 'generate_podcast_dialogue', return_value=([], {})) as podcast):
             articles, _, _, _ = pipeline.call_deepseek(candidates, 'test', '2026-06-21')
         self.assertEqual([(item.url, item.highlight) for item in articles],

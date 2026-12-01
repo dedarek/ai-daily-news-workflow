@@ -22,6 +22,7 @@ from PIL import Image, ImageDraw, ImageFont
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / 'scripts'))
 from news_highlights import FONT_STACK, render_highlights
+from news_brief import group_brief
 
 SAMPLE_PATH = REPO_ROOT / 'skill' / 'samples' / '2026-06-21.html'
 OUT_DIR = REPO_ROOT / 'docs' / 'ui-previews'
@@ -29,15 +30,6 @@ ASSET_DIR = OUT_DIR / 'assets'
 
 MONO_STACK = "'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
 NUM_STACK = "'Helvetica Neue',Arial,sans-serif"
-
-SUMMARY_BULLETS = [
-    ('🔥 今日焦点', 'Midjourney 押注 60 秒全身超声扫描仪', '跳出文生图内卷，切入无辐射体检硬件与稀缺真实医疗数据入口。'),
-    ('🚀 产品发布', 'VLC 作者推出机器人低延迟传输层 Kyber', '将流媒体时延控制经验迁入远程机器人，补齐实时动作闭环基础设施。'),
-    ('💼 行业动态', '埃森哲下调指引，股价一度重挫约 18%', '企业客户自用生成式 AI 压缩交付成本，传统人力咨询高毛利模式承压。'),
-    ('📜 政策 & 监管', '挪威新学期对小学生基本禁用生成式 AI', '校园 AI 从概念争论转向按年龄分层限制与教师主导的责任边界。'),
-    ('💡 前沿研究', 'Gemma3-4B 借显式坐标框推理追平 27B 模型', '《Thinking with Visual Grounding》将中间推理步骤与图像证据强绑定。'),
-    ('🔓 开源热榜', 'Kilo Code 开源多端协同 Coding Agent 平台', '打通 IDE、CLI 与云端评审链路，竞争重心从单点补全转向完整工程底座。'),
-]
 
 SEC_PALETTE = {
     '🔥 今日焦点': ('焦点', '#DC2626', '#FEF2F2', '#FECACA'),
@@ -245,7 +237,12 @@ def swiss_calendar_line(issue_date: str) -> str:
     return f"周{'一二三四五六日'[weekday]} · 农历{lunar.getMonthInChinese()}月{lunar.getDayInChinese()} · {occasion}"
 
 
-def build_plan_1_aligned(data: dict, with_images: bool = True, *, summary_bullets) -> str:
+def brief_copy(stories: list[dict]) -> str:
+    return '<br>'.join(f'<strong style="color:#111827;font-weight:700;">{html.escape(item["headline"])}</strong>'
+                       f'<span style="color:#6B7280;"> · </span>{html.escape(item["detail"])}' for item in stories)
+
+
+def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
     """方案 1（原汁原味还原 + 精修版 · 瑞士先锋网格志 Swiss Architectural Grid）：
     1. 完整恢复建筑级 2px 直角黑线网格、暖纸灰背景、AI SIGNAL INDEX + 朱红大数字撞色报头、/CODE 栏目横幅、左栏大数字+域名锚点轨、引语式锐评与深黑页脚；
     2. 中文和拉丁字符共用中文优先字体栈，等宽字体用于英文标签；
@@ -258,9 +255,10 @@ def build_plan_1_aligned(data: dict, with_images: bool = True, *, summary_bullet
     calendar_line = swiss_calendar_line(data['issue_date'])
 
     bullet_rows = []
-    for idx, (sec_key, headline, desc) in enumerate(summary_bullets):
+    groups = group_brief((section['title'] for section in active_secs), data['brief']) if data.get('brief') else {}
+    for idx, (sec_key, stories) in enumerate(groups.items()):
         _, section_name, mod_color, _, _, _ = SWISS_PALETTE.get(sec_key, ('NEWS', sec_key, '#374151', '', '', ''))
-        b_bottom = 'border-bottom:1px solid #E5E7EB;' if idx < len(summary_bullets) - 1 else ''
+        b_bottom = 'border-bottom:1px solid #E5E7EB;' if idx < len(groups) - 1 else ''
         # 注意内部闭合使用 </td>\n</tr> 避免触发流水线 insert_after_summary 对字面量 </td></tr> 的提前匹配
         bullet_rows.append(
             f'<tr>'
@@ -270,8 +268,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True, *, summary_bullet
             f'<span style="font-size:12px;color:#111827;">{html.escape(section_name)}</span>'
             f'</td>\n'
             f'<td class="summary-copy" valign="top" style="padding:6px 0 6px 20px;background-color:#FFFFFF;{b_bottom}font-size:14px;line-height:1.55;color:#4B5563;font-family:{FONT_STACK};">'
-            f'<strong style="color:#111827;font-weight:700;">{html.escape(headline)}</strong>'
-            f'<span style="color:#6B7280;"> · </span>{html.escape(desc)}'
+            f'{brief_copy(stories)}'
             f'</td>\n'
             f'</tr>'
         )
@@ -446,7 +443,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True, *, summary_bullet
     </table>
   </td></tr>
 
-{swiss_section_header('BRIEF', '30 秒速览', len(summary_bullets), '#374151') if summary_bullets else swiss_section_header('INTRO', '本期导语', None, '#374151')}
+{swiss_section_header('BRIEF', '30 秒速览', len(groups), '#374151') if groups else swiss_section_header('INTRO', '本期导语', None, '#374151')}
   <tr><td style="padding:22px 36px 18px;padding:12px 30px 10px;background-color:#FFFFFF;">
     <table width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;background-color:#FFFFFF;">
       {''.join(bullet_rows)}
@@ -478,7 +475,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True, *, summary_bullet
 def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
     """方案 2（精修严整版 · 极简信号光谱）：
     1. 统一清爽现代字体栈，正文两端对齐；
-    2. 顶部保留备受欢迎的「今日赛道彩色光谱条」+ 结构化 4 点速览清单；
+    2. 顶部保留「今日赛道彩色光谱条」和按栏目分组的速览；
     3. 去掉任何左右参差缩进，全篇卡片、图片、段落 100% 严格对齐同一左右边界（624px 净宽）；
     4. 正文关键突破用淡黄底标出。
     """
@@ -498,9 +495,10 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
         )
 
     bullet_rows = []
-    for idx, (sec_key, headline, desc) in enumerate(SUMMARY_BULLETS):
+    groups = group_brief((section['title'] for section in active_secs), data['brief'])
+    for idx, (sec_key, stories) in enumerate(groups.items()):
         cn_mod, mod_color, mod_bg, _ = SEC_PALETTE.get(sec_key, ('资讯', '#4F46E5', '#EEF2FF', '#C7D2FE'))
-        b_bottom = 'border-bottom:1px solid #EEF2F6;padding-bottom:8px;margin-bottom:8px;' if idx < len(SUMMARY_BULLETS) - 1 else ''
+        b_bottom = 'border-bottom:1px solid #EEF2F6;padding-bottom:8px;margin-bottom:8px;' if idx < len(groups) - 1 else ''
         bullet_rows.append(
             f'<table width="100%" cellpadding="0" cellspacing="0" style="{b_bottom}">'
             f'<tr>'
@@ -508,7 +506,7 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
             f'<span style="display:inline-block;background-color:{mod_bg};color:{mod_color};font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;">{cn_mod}</span>'
             f'</td>\n'
             f'<td valign="top" style="padding-left:8px;font-size:14px;line-height:1.75;color:#334155;font-family:{FONT_STACK};">'
-            f'<strong style="color:#0F172A;font-weight:700;">{headline}：</strong>{desc}'
+            f'{brief_copy(stories)}'
             f'</td>\n'
             f'</tr></table>'
         )
@@ -652,7 +650,7 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
     <div>{''.join(legend_spans)}</div>
   </td></tr>
 
-  <!-- 结构化 4 点核心看点（保留 padding:22px 36px 18px; 注入锚点） -->
+  <!-- 栏目速览（保留 padding:22px 36px 18px; 注入锚点） -->
   <tr><td style="padding:22px 36px 18px;">
     <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#FFFFFF;border:1px solid #E2E8F0;border-top:3px solid #4F46E5;border-radius:12px;">
       <tr><td style="padding:18px 22px;font-family:{FONT_STACK};">
@@ -729,7 +727,7 @@ def build_index() -> str:
     <div class="tabs">
       <button class="tab active" data-src="__FIRST_PAGE__" data-desc="最新带图日报。">最新日报</button>
       <button class="tab" data-src="plan-1-swiss-grid-img.html" data-desc="瑞士先锋网格带图样刊。">方案 1（瑞士先锋网格 · 带图）</button>
-      <button class="tab" data-src="plan-2-signal-pulse-img.html" data-desc="方案 2【清爽光谱 · 带图版】：顶部栏目色条、4 条导读和等宽原文配图。淡黄底标出正文重点。">⭐ 方案 2（清爽光谱 · 带图）</button>
+      <button class="tab" data-src="plan-2-signal-pulse-img.html" data-desc="方案 2【清爽光谱 · 带图版】：栏目速览和等宽原文配图。淡黄底标出正文重点。">⭐ 方案 2（清爽光谱 · 带图）</button>
       <button class="tab" data-src="plan-1-swiss-grid.html" data-desc="方案 1【瑞士先锋网格志 · 纯文版】：无配图时的瑞士网格排版对照。">方案 1（纯文版）</button>
       <button class="tab" data-src="plan-2-signal-pulse.html" data-desc="方案 2【清爽光谱 · 纯文版】：无配图时的严整排版对照。">方案 2（纯文版）</button>
       <button class="tab" data-src="baseline-current.html" data-desc="当前线上模板（v4）：原版对比参考。">原版对比</button>
@@ -805,13 +803,13 @@ def build_run_preview(report_path: Path, image_urls: list[str]) -> Path:
         sections.setdefault(article['section'], []).append(dict(article, domain=domain, image=image,
                                                   caption=f'原文配图 · {domain}',
                                                   highlights=article.get('highlights') or article.get('highlight')))
-    data = {'issue_date': issue_date, 'digest_summary': report['digest_summary'],
+    data = {'issue_date': issue_date, 'digest_summary': report['digest_summary'], 'brief': report.get('brief'),
             'sections': [{'title': name, 'items': items} for name, items in sections.items() if items]}
     output = OUT_DIR / 'issues' / f'{issue_date}-img.html'
     output.parent.mkdir(exist_ok=True)
-    bullets = [(item['section'], item['headline'], item['detail']) for item in report.get('brief', [])]
-    page = build_plan_1_aligned(data, summary_bullets=bullets)
-    output.write_text('\n'.join(line.rstrip() for line in page.splitlines()) + '\n', encoding='utf-8')
+    for path, with_images in [(output, True), (output.with_name(f'{issue_date}.html'), False)]:
+        page = build_plan_1_aligned(data, with_images)
+        path.write_text('\n'.join(line.rstrip() for line in page.splitlines()) + '\n', encoding='utf-8')
     (OUT_DIR / 'index.html').write_text(build_index(), encoding='utf-8')
     return output
 
@@ -826,14 +824,15 @@ if __name__ == '__main__':
         sys.exit(0)
     make_aligned_banners()
     data = parse_sample(SAMPLE_PATH)
+    data['brief'] = json.loads((OUT_DIR / 'data' / f'{SAMPLE_PATH.stem}-brief.json').read_text(encoding='utf-8'))
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for old in ('plan-1-swiss-rail-img.html', 'plan-3-risograph-zine.html'):
         p = OUT_DIR / old
         if p.exists():
             p.unlink()
     shutil.copy2(SAMPLE_PATH, OUT_DIR / 'baseline-current.html')
-    (OUT_DIR / 'plan-1-swiss-grid-img.html').write_text(build_plan_1_aligned(data, True, summary_bullets=SUMMARY_BULLETS), encoding='utf-8')
-    (OUT_DIR / 'plan-1-swiss-grid.html').write_text(build_plan_1_aligned(data, False, summary_bullets=SUMMARY_BULLETS), encoding='utf-8')
+    (OUT_DIR / 'plan-1-swiss-grid-img.html').write_text(build_plan_1_aligned(data, True), encoding='utf-8')
+    (OUT_DIR / 'plan-1-swiss-grid.html').write_text(build_plan_1_aligned(data, False), encoding='utf-8')
     (OUT_DIR / 'plan-2-signal-pulse-img.html').write_text(build_plan_2_aligned(data, True), encoding='utf-8')
     (OUT_DIR / 'plan-2-signal-pulse.html').write_text(build_plan_2_aligned(data, False), encoding='utf-8')
     (OUT_DIR / 'index.html').write_text(build_index(), encoding='utf-8')

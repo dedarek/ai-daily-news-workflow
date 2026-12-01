@@ -101,10 +101,11 @@ class LlmProviderTests(unittest.TestCase):
                 return {'articles': []}, {}, 'lenovo:test-model'
             if task_name.startswith('issue_merge_'):
                 return {'groups': []}, {}, 'lenovo:test-model'
+            if task_name == 'section_brief':
+                stories = json.loads(kwargs['user_prompt'].split('本栏定稿：\n')[1])
+                return {'brief': [{'article_id': stories[0]['article_id'], 'headline': '标题', 'detail': '补充事实'}]}, {}, 'lenovo:test-model'
             if task_name == 'digest_summary':
-                return {'summary': '今日新闻摘要', 'brief': [
-                    {'article_id': index, 'headline': f'标题{index}', 'detail': '补充事实'}
-                    for index in (1, 2)]}, {}, 'lenovo:test-model'
+                return {'summary': '今日新闻摘要'}, {}, 'lenovo:test-model'
             if task_name.startswith('highlight_repair_'):
                 return {'highlights': [{'url': item.url, 'highlight': '降级编辑输入'}
                                        for item in candidates]}, {}, 'lenovo:test-model'
