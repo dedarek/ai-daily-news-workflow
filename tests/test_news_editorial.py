@@ -135,6 +135,27 @@ class EditorialTests(unittest.TestCase):
         self.assertEqual(digest.call_args.kwargs['articles'], articles)
         self.assertEqual(podcast.call_args.args[0], articles)
 
+    def test_body_length_is_checked_before_annotation(self):
+        source = pipeline.Article('标题', '摘要', 'https://example.org/news', pipeline.SECTION_ORDER[0])
+        body = 'AI 5。' * 110
+        long_draft = {'title': source.title, 'body': body + '超'}
+        for retry_body in (body, long_draft['body']):
+            replies = [(long_draft, {}, 'test'), ({'title': source.title, 'body': retry_body}, {}, 'test'),
+                       ({'highlights': ['AI'], 'review': '锐评'}, {}, 'test')]
+            with (self.subTest(length=len(retry_body)),
+                  patch.object(pipeline, 'enrich_articles_with_source_text', return_value=[source]),
+                  patch.object(pipeline, 'request_deepseek_json', side_effect=replies) as request):
+                args = ([(source, source.section)], '', [], '', '')
+                if len(retry_body) == 550:
+                    articles, _ = pipeline.generate_editorial_articles(*args)
+                    self.assertEqual(articles[0].summary, body)
+                    self.assertEqual(request.call_args.kwargs['task_name'], 'article_annotation')
+                else:
+                    with self.assertRaisesRegex(RuntimeError, '551 个字符'):
+                        pipeline.generate_editorial_articles(*args)
+                    self.assertEqual(request.call_count, 2)
+                self.assertIn('精简至 550', request.call_args_list[1].kwargs['user_prompt'])
+
     def test_source_variants_combine_facts_even_at_candidate_limit(self):
         candidates = [SourceArticle('标题一', '事实一', 'https://example.org/repo'),
                       SourceArticle('标题二', '事实二', 'https://example.org/repo/?utm_source=x#docs')]

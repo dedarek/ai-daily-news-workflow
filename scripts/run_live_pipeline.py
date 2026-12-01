@@ -1254,6 +1254,9 @@ def generate_editorial_articles(selected: list[tuple[Article, str]], endpoint: s
                                     'model': model, 'usage': usage})
             fields = {key: clean_text(result[key]) for key in text_fields if isinstance(result.get(key), str)}
             missing = [key for key in text_fields if not fields.get(key)]
+            body_length = len(fields.get('body', ''))
+            if body_length > 550:
+                missing.append(f'body（共 {body_length} 个字符，请精简至 550 个字符以内，保留完整句子）')
             if stage == 'article_annotation':
                 choice = result.get('choice')
                 excerpts = result.get('highlights')
