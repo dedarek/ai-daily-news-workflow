@@ -222,7 +222,7 @@ def swiss_section_header(code: str, title: str, count: int, accent: str, backgro
 
 def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
     """方案 1（原汁原味还原 + 精修版 · 瑞士先锋网格志 Swiss Architectural Grid）：
-    1. 完整恢复建筑级 2px 直角黑线网格、暖纸灰背景、AI SIGNAL INDEX + 朱红大数字撞色报头、/CODE 栏目横幅、左栏大数字+域名锚点轨、头条社论引语式锐评与深黑页脚；
+    1. 完整恢复建筑级 2px 直角黑线网格、暖纸灰背景、AI SIGNAL INDEX + 朱红大数字撞色报头、/CODE 栏目横幅、左栏大数字+域名锚点轨、引语式锐评与深黑页脚；
     2. 中文和拉丁字符共用中文优先字体栈，等宽字体用于英文标签；
     3. 今日速览与后续栏目共用标题栏和正文对齐线；
     4. 左栏锁死 92px 垂直网格线纹丝不动，右栏有图时嵌直角硬黑框等宽配图 + FIG 图注，正文以淡黄底标出重点。
@@ -254,7 +254,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
     fig_no = 0
     for sec in active_secs:
         icon, _, original_name = sec['title'].partition(' ')
-        en_code, section_name, accent, soft_bg, sep_bg, sep_border = SWISS_PALETTE.get(
+        en_code, section_name, accent, _, sep_bg, sep_border = SWISS_PALETTE.get(
             sec['title'], ('NEWS', original_name, '#0052FF', '#EEF4FF', '#E4EEFF', '#BFDBFE')
         )
         is_focus = sec['title'] == '🔥 今日焦点'
@@ -288,6 +288,15 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
           </td></tr>
         </table>'''
 
+            review_block = f'''<table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #111827;border-bottom:1px solid #111827;background-color:#FBFBFB;">
+          <tr>
+            <td width="34" valign="top" style="padding:10px 0 10px 12px;font-family:{FONT_STACK};font-size:28px;line-height:1;color:#FF3B30;font-weight:700;">“</td>
+            <td style="padding:10px 14px 10px 2px;font-family:{FONT_STACK};">
+              <p style="margin:0;font-size:13px;line-height:1.78;color:#111827;font-weight:700;font-family:{FONT_STACK};">AI锐评：{r}</p>
+            </td>
+          </tr>
+        </table>'''
+
             if is_focus:
                 sec_html_parts.append(f'''
 <tr><td style="padding:26px 30px;background-color:#FFFFFF;">
@@ -306,14 +315,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
         </h3>
         {img_block}
         <p data-role="news-body" style="margin:0 0 16px;font-size:14px;line-height:1.92;color:#374151;font-family:{FONT_STACK};">{b_rich}</p>
-        <table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #111827;border-bottom:1px solid #111827;background-color:#FAFAFA;">
-          <tr>
-            <td width="34" valign="top" style="padding:10px 0 10px 12px;font-family:{FONT_STACK};font-size:28px;line-height:1;color:#FF3B30;font-weight:700;">“</td>
-            <td style="padding:10px 14px 10px 2px;font-family:{FONT_STACK};">
-              <p style="margin:0;font-size:13px;line-height:1.78;color:#111827;font-weight:700;font-family:{FONT_STACK};">AI锐评：{r}</p>
-            </td>
-          </tr>
-        </table>
+        {review_block}
         <p style="margin:10px 0 0;font-family:{FONT_STACK};font-size:11px;color:#9CA3AF;">
           ↗ <a href="{u}" style="color:#0052FF;text-decoration:none;word-break:break-all;">{u}</a>
         </p>
@@ -339,13 +341,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
         </h3>
         {img_block}
         <p data-role="news-body" style="margin:0 0 12px;font-size:14px;line-height:1.9;color:#4B5563;font-family:{FONT_STACK};">{b_rich}</p>
-        <table width="100%" cellpadding="0" cellspacing="0" style="background-color:{soft_bg};border-left:3px solid {accent};">
-          <tr><td style="padding:8px 12px;font-family:{FONT_STACK};">
-            <p style="margin:0;font-size:13px;line-height:1.75;color:#1F2937;font-family:{FONT_STACK};">
-              <strong style="color:{accent};font-weight:700;">AI锐评 //</strong> {r}
-            </p>
-          </td></tr>
-        </table>
+        {review_block}
         <p style="margin:8px 0 0;font-family:{FONT_STACK};font-size:11px;color:#9CA3AF;">
           ↗ <a href="{u}" style="color:#6B7280;text-decoration:none;word-break:break-all;">{u}</a>
         </p>
