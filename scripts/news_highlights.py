@@ -10,7 +10,7 @@ def validated_highlights(body: str, value: object) -> list[str]:
     if not isinstance(value, list):
         return []
     phrases = []
-    for entry in value:
+    for entry in value[:2]:
         phrase = entry.strip() if isinstance(entry, str) else ''
         if not 2 <= len(phrase) <= 28 or phrase not in body:
             return []
@@ -33,8 +33,6 @@ def render_highlights(body: str, value: object) -> str:
     for phrase in validated_highlights(body, value):
         before, _, remaining = remaining.partition(phrase)
         text = html.escape(phrase)
-        marked = ('<span data-role="news-highlight" style="background-color:#FEF6D5;color:#1F2937;'
-                  'font-weight:400;padding:1px 2px;border-radius:2px;'
-                  f'-webkit-box-decoration-break:clone;box-decoration-break:clone;">{text}</span>')
+        marked = f'<strong data-role="news-highlight" style="font-weight:700;">{text}</strong>'
         parts.extend([html.escape(before), marked])
     return ''.join(parts) + html.escape(remaining)
