@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报邮件改版预览台（V3 严整对齐 + 重点高亮版）</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; height: 100vh; display: flex; flex-direction: column;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+    background: #0F172A; color: #F8FAFC;
+  }
+  .bar {
+    padding: 12px 20px; background: #1E293B; border-bottom: 1px solid #334155;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .tabs, .viewports { display: flex; gap: 8px; flex-wrap: wrap; }
+  button.tab, button.vp {
+    border: 1px solid #475569; background: #0F172A; color: #CBD5E1;
+    padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  button.tab.active { background: #2563EB; border-color: #3B82F6; color: #FFFFFF; }
+  button.vp.active { background: #334155; color: #FFFFFF; border-color: #94A3B8; }
+  .desc-bar {
+    padding: 9px 20px; background: #090D16; border-bottom: 1px solid #1E293B;
+    font-size: 12.5px; color: #94A3B8; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .desc-bar strong { color: #F8FAFC; }
+  .stage {
+    flex: 1; display: flex; justify-content: center; align-items: stretch;
+    background: #06090F; overflow: auto;
+  }
+  iframe {
+    border: none; width: 100%; height: 100%; background: #fff;
+    transition: width .22s ease;
+  }
+  iframe.vp-mail { width: 760px; box-shadow: 0 0 48px rgba(0,0,0,.65); }
+  iframe.vp-mobile { width: 390px; box-shadow: 0 0 48px rgba(0,0,0,.65); }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <div style="font-weight:700;font-size:15px;">✨ AI 日报改版预览台（原版瑞士网格已恢复 + 真实配图 + 重点高亮）</div>
+    <div class="tabs">
+      <button class="tab active" data-src="plan-1-swiss-grid-img.html" data-desc="方案 1【瑞士先锋网格志 · 带图版】：已完整还原建筑级黑线网格 + 朱红撞色报头 + 左栏大数字/域名锚点轨 + 社论引语锐评，融合结构化解码、暖黄划重点与硬黑框真实配图。">⭐ 方案 1（瑞士先锋网格 · 带图）</button>
+      <button class="tab" data-src="plan-2-signal-pulse-img.html" data-desc="方案 2【清爽光谱 · 带图版】：顶部赛道彩色光谱条 + 4 条结构化导读 + 正文暖黄划重点 + 等宽真实配图混排。">⭐ 方案 2（清爽光谱 · 带图）</button>
+      <button class="tab" data-src="plan-1-swiss-grid.html" data-desc="方案 1【瑞士先锋网格志 · 纯文版】：无配图时的瑞士网格排版对照。">方案 1（纯文版）</button>
+      <button class="tab" data-src="plan-2-signal-pulse.html" data-desc="方案 2【清爽光谱 · 纯文版】：无配图时的严整排版对照。">方案 2（纯文版）</button>
+      <button class="tab" data-src="baseline-current.html" data-desc="当前线上模板（v4）：原版对比参考。">原版对比</button>
+    </div>
+    <div class="viewports">
+      <button class="vp active" data-vp="vp-mail">邮件宽度 760px</button>
+      <button class="vp" data-vp="full">桌面全宽</button>
+      <button class="vp" data-vp="vp-mobile">手机 390px</button>
+    </div>
+  </div>
+  <div class="desc-bar">
+    <span id="descText"><strong>本版改进：</strong>方案 1【瑞士先锋网格志 · 带图版】：已完整还原建筑级黑线网格 + 朱红撞色报头 + 左栏大数字/域名锚点轨 + 社论引语锐评，融合结构化解码、暖黄划重点与硬黑框真实配图。</span>
+    <span>纯 Table 邮件安全 · Outlook 直发兼容</span>
+  </div>
+  <div class="stage">
+    <iframe id="frame" class="vp-mail" src="plan-1-swiss-grid-img.html"></iframe>
+  </div>
+  <script>
+    const frame = document.getElementById('frame');
+    const desc = document.getElementById('descText');
+    document.querySelectorAll('button.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('button.tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        frame.src = btn.dataset.src + '?t=' + Date.now();
+        desc.innerHTML = '<strong>本版改进：</strong>' + btn.dataset.desc;
+      });
+    });
+    document.querySelectorAll('button.vp').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('button.vp').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        frame.className = btn.dataset.vp === 'full' ? '' : btn.dataset.vp;
+      });
+    });
+  </script>
+</body>
+</html>
