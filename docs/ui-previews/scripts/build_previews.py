@@ -156,7 +156,7 @@ def make_aligned_banners() -> None:
 
 
 def highlight_body(item: dict) -> str:
-    markup = render_highlights(item['summary'], item['highlights'])
+    markup = render_highlights(item['summary'], item['highlights'], item.get('highlight', ''))
     if 'data-role="news-highlight"' not in markup:
         raise ValueError(f'Highlight missing from preview body: {item["url"]}')
     return markup
@@ -447,16 +447,8 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
   {''.join(sec_html_parts)}
 
   <!-- 页脚 -->
-  <tr><td style="padding:20px 30px;background-color:#F8FAFC;color:#4B5563;border-top:2px solid #111827;">
-    <table width="100%" cellpadding="0" cellspacing="0">
-      <tr>
-        <td style="font-size:12px;line-height:1.8;color:#4B5563;font-family:{FONT_STACK};">
-          联系我们：<a href="mailto:yangyc13@lenovo.com" style="color:#0052FF;text-decoration:none;font-weight:700;">yangyc13@lenovo.com</a>
-          &nbsp;｜&nbsp; 技术创新中心：<a href="mailto:-TIC@lenovo.com" style="color:#0052FF;text-decoration:none;font-weight:700;">-TIC@lenovo.com</a>
-        </td>
-        <td align="right" style="font-family:{FONT_STACK};font-size:11px;color:#6B7280;">END OF DISPATCH ■</td>
-      </tr>
-    </table>
+  <tr><td align="center" style="padding:20px 30px;background-color:#F8FAFC;color:#4B5563;border-top:2px solid #111827;font:12px/1.8 {FONT_STACK};">
+    技术创新中心
   </td></tr>
 
 </table>
@@ -659,8 +651,7 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
   <!-- 页脚 -->
   <tr><td style="padding:22px 36px;background-color:#FFFFFF;border-top:1px solid #E2E8F0;text-align:center;font-family:{FONT_STACK};">
     <p style="font-size:12px;color:#64748B;line-height:1.8;margin:0;font-family:{FONT_STACK};">
-      联系我们：<a href="mailto:yangyc13@lenovo.com" style="color:#4F46E5;text-decoration:none;font-weight:700;">yangyc13@lenovo.com</a>
-      &nbsp;｜&nbsp; 技术创新中心：<a href="mailto:-TIC@lenovo.com" style="color:#4F46E5;text-decoration:none;font-weight:700;">-TIC@lenovo.com</a>
+      技术创新中心
     </p>
   </td></tr>
 

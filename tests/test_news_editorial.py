@@ -147,9 +147,8 @@ class EditorialTests(unittest.TestCase):
                 self.assertEqual(markup.count('data-role="news-highlight"'), expected)
                 self.assertIn('&lt;模型&gt;', markup)
                 if expected:
-                    self.assertIn('>A&amp;B</span>', markup)
-                    for rule in ['background-color:#FEF6D5', 'font-weight:400', 'padding:1px 2px', 'border-radius:2px']:
-                        self.assertIn(rule, markup.split('data-role="news-highlight"', 1)[1].split('>', 1)[0])
+                    self.assertIn('>A&amp;B</strong>', markup)
+                self.assertIn('>技术创新中心</p>', markup)
         for invalid in [None, ['重点'], '字' * 29, '字']:
             self.assertEqual(pipeline.validated_highlights('字' * 50, invalid), [])
 
@@ -158,11 +157,12 @@ class EditorialTests(unittest.TestCase):
         article = pipeline.Article('标题', body, 'https://example.org/a', pipeline.SECTION_ORDER[0])
         article.set_highlights({'highlights': ['<样本>', 'A&B']})
         self.assertEqual(article.highlights, ['A&B', '<样本>'])
-        self.assertEqual(article.highlight, 'A&B')
-        markup = pipeline.render_highlights(body, article.highlights)
+        self.assertEqual(article.highlight, '<样本>')
+        markup = pipeline.render_highlights(body, article.highlights, article.highlight)
         self.assertEqual(markup.count('data-role="news-highlight"'), 2)
-        self.assertIn('>A&amp;B</span>，结论仅限于<span ', markup)
-        self.assertIn('>&lt;样本&gt;</span>', markup)
+        self.assertIn('background-color:#FEF6D5', markup)
+        self.assertIn('>A&amp;B</span>，结论仅限于<strong ', markup)
+        self.assertIn('>&lt;样本&gt;</strong>', markup)
         for phrases in [['结论仅限', '仅限于'], ['A&B', 'A&B'], ['A&B', '不是原文']]:
             self.assertEqual(pipeline.validated_highlights(body, phrases), [])
         self.assertEqual(pipeline.validated_highlights('甲乙，丙丁。', ['甲乙', '丙丁']), [])

@@ -27,16 +27,20 @@ def validated_highlights(body: str, value: object) -> list[str]:
     return phrases
 
 
-def render_highlights(body: str, value: object) -> str:
+def render_highlights(body: str, value: object, primary: str = '') -> str:
     parts = []
     remaining = body
-    for phrase in validated_highlights(body, value):
+    phrases = validated_highlights(body, value)
+    if phrases and primary not in phrases:
+        primary = phrases[0]
+    for phrase in phrases:
         before, _, remaining = remaining.partition(phrase)
-        parts.extend([
-            html.escape(before),
-            '<span data-role="news-highlight" style="background-color:#FEF6D5;color:#1F2937;'
-            'font-weight:400;padding:1px 2px;border-radius:2px;'
-            '-webkit-box-decoration-break:clone;box-decoration-break:clone;">',
-            html.escape(phrase), '</span>',
-        ])
+        text = html.escape(phrase)
+        if phrase == primary:
+            marked = f'<strong data-role="news-highlight" style="font-weight:700;color:#111827;">{text}</strong>'
+        else:
+            marked = ('<span data-role="news-highlight" style="background-color:#FEF6D5;color:#1F2937;'
+                      'font-weight:400;padding:1px 2px;border-radius:2px;'
+                      f'-webkit-box-decoration-break:clone;box-decoration-break:clone;">{text}</span>')
+        parts.extend([html.escape(before), marked])
     return ''.join(parts) + html.escape(remaining)

@@ -357,12 +357,13 @@ async function main() {
 
   const raw = await fs.readFile(textPath, "utf8");
   const parsed = parseNewsText(raw);
-  const highlights = new Map(articles.map(article => [articleUrl(article), article.highlights ?? [article.highlight]]));
+  const byUrl = new Map(articles.map(article => [articleUrl(article), article]));
   for (const item of parsed.items) {
-    const phrases = highlights.get(item.url);
+    const article = byUrl.get(item.url);
+    const phrases = article?.highlights ?? [article?.highlight];
     if (Array.isArray(phrases) && phrases.length && phrases.every(phrase => typeof phrase === "string" && phrase && item.summary.includes(phrase))) {
       item.highlights = phrases;
-      item.highlight = phrases[0];
+      item.highlight = phrases.includes(article.highlight) ? article.highlight : phrases[0];
     }
   }
   const audio = audioPath ? await readMedia(audioPath) : null;

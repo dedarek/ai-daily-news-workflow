@@ -100,8 +100,10 @@ class Article:
     image_url: str = ''
 
     def set_highlights(self, item: dict) -> None:
-        self.highlights = validated_highlights(self.summary, item.get('highlights', item.get('highlight')))
-        self.highlight = self.highlights[0] if self.highlights else ''
+        excerpts = item.get('highlights', item.get('highlight'))
+        self.highlights = validated_highlights(self.summary, excerpts)
+        primary = excerpts[0] if self.highlights and isinstance(excerpts, list) else excerpts
+        self.highlight = primary.strip() if self.highlights else ''
 
 
 class DailyPageParser(HTMLParser):
@@ -1738,7 +1740,7 @@ def render_html(
         ])
         for article in section_articles:
             escaped_url = html.escape(article.url, quote=True)
-            body_html = render_highlights(article.summary, article.highlights or article.highlight)
+            body_html = render_highlights(article.summary, article.highlights or article.highlight, article.highlight)
             review = f'AI锐评：{html.escape(article.review)}'
             is_focus = section == '🔥 今日焦点'
             card_style = (
@@ -1780,8 +1782,7 @@ def render_html(
     parts.extend([
         f'<tr><td style="padding:20px 36px;text-align:center;background-color:#f8fafc;font-family:{FONT_STACK};">',
         f'<p style="font-size:12px;color:#9ca3af;margin:0;line-height:1.6;font-family:{FONT_STACK};">',
-        f'每日AI热点新闻 · {html.escape(issue_date)}<br>',
-        f'内容采集日期：{html.escape(content_date)}<br>',
+        '技术创新中心',
         '</p>',
         '</td></tr>',
         '</table>',
