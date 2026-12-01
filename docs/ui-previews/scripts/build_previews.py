@@ -7,6 +7,7 @@ import math
 import re
 import shutil
 import sys
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 from PIL import Image, ImageDraw, ImageFont
@@ -21,6 +22,8 @@ ASSET_DIR = OUT_DIR / 'assets'
 
 MONO_STACK = "'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
 NUM_STACK = "'Helvetica Neue',Arial,sans-serif"
+
+SAMPLE_CALENDAR = {'2026-06-21': ('农历五月初七', '夏至')}
 
 SUMMARY_BULLETS = [
     ('🔥 今日焦点', 'Midjourney 押注 60 秒全身超声扫描仪', '跳出文生图内卷，切入无辐射体检硬件与稀缺真实医疗数据入口。'),
@@ -206,7 +209,7 @@ def parse_sample(path: Path) -> dict:
                     'caption': img_cap,
                 })
         sections.append({'title': sec_title, 'items': items})
-    return {'issue_date': '2026-06-21', 'display_date': display_date, 'sections': sections}
+    return {'issue_date': path.stem, 'display_date': display_date, 'sections': sections}
 
 
 def swiss_section_header(code: str, title: str, count: int, accent: str, background: str = '#F8FAFC') -> str:
@@ -229,6 +232,10 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
     """
     active_secs = [s for s in data['sections'] if s['items']]
     total = sum(len(s['items']) for s in active_secs)
+
+    issue_date = data['issue_date']
+    weekday = '周' + '一二三四五六日'[date.fromisoformat(issue_date).weekday()]
+    calendar_line = ' · '.join((weekday, *SAMPLE_CALENDAR.get(issue_date, ())))
 
     bullet_rows = []
     for idx, (sec_key, headline, desc) in enumerate(SUMMARY_BULLETS):
@@ -405,7 +412,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
         <td class="masthead-title" style="padding:26px 30px 22px;font-family:{FONT_STACK};">
           <div style="display:inline-block;background-color:#0052FF;color:#FFFFFF;font-family:{MONO_STACK};font-size:11px;font-weight:700;padding:3px 8px;letter-spacing:1px;margin-bottom:10px;">AI SIGNAL INDEX</div>
           <h1 style="margin:0;font-size:32px;font-weight:700;line-height:1.15;color:#111827;font-family:{FONT_STACK};">每日 AI 热点新闻</h1>
-          <p style="margin:8px 0 0;font-size:13px;color:#4B5563;font-family:{FONT_STACK};">{html.escape(data['display_date'])}</p>
+          <p style="margin:8px 0 0;font-size:13px;color:#4B5563;font-family:{FONT_STACK};">{calendar_line}</p>
         </td>
         <td width="130" align="center" valign="middle" style="border-left:1px solid #111827;background-color:#FF3B30;color:#FFFFFF;padding:16px;font-family:{FONT_STACK};">
           <div style="font-family:{NUM_STACK};font-size:42px;line-height:1;font-weight:700;">{total}</div>
