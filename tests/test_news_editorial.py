@@ -78,7 +78,7 @@ class EditorialTests(unittest.TestCase):
                 self.assertIn('&lt;模型&gt;', markup)
                 if expected:
                     self.assertIn('>A&amp;B</span>', markup)
-                    for rule in ['background-color:#FEF3C7', 'font-weight:400', 'padding:1px 2px', 'border-radius:2px']:
+                    for rule in ['background-color:#FEF6D5', 'font-weight:400', 'padding:1px 2px', 'border-radius:2px']:
                         self.assertIn(rule, markup.split('data-role="news-highlight"', 1)[1].split('>', 1)[0])
         for invalid in [None, ['重点'], '字' * 29, '字']:
             self.assertEqual(pipeline.validated_highlights('字' * 50, invalid), [])

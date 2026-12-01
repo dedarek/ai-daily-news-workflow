@@ -209,28 +209,26 @@ def parse_sample(path: Path) -> dict:
     return {'issue_date': '2026-06-21', 'display_date': display_date, 'sections': sections}
 
 
+def swiss_section_header(code: str, title: str, count: int, accent: str, background: str = '#F8FAFC') -> str:
+    return f'''
+<tr><td style="padding:0;border-top:2px solid #111827;border-bottom:1px solid #111827;background-color:{background};">
+  <table width="100%" cellpadding="0" cellspacing="0"><tr class="section-heading">
+    <td class="section-code" width="141" style="box-sizing:border-box;width:141px;padding:10px 12px 10px 30px;background-color:{accent};color:#FFFFFF;font-family:{MONO_STACK};font-size:11px;font-weight:700;letter-spacing:1.2px;">/{code}</td>
+    <td class="section-title" style="padding:10px 20px;font-family:{FONT_STACK};"><h2 style="margin:0;font-size:16px;font-weight:700;color:#111827;font-family:{FONT_STACK};">{html.escape(title)}</h2></td>
+    <td class="section-count" align="right" style="padding:10px 30px 10px 0;font-family:{MONO_STACK};font-size:11px;color:#6B7280;">[{count:02d}]</td>
+  </tr></table>
+</td></tr>'''
+
+
 def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
     """方案 1（原汁原味还原 + 精修版 · 瑞士先锋网格志 Swiss Architectural Grid）：
     1. 完整恢复建筑级 2px 直角黑线网格、暖纸灰背景、AI SIGNAL INDEX + 朱红大数字撞色报头、/CODE 栏目横幅、左栏大数字+域名锚点轨、头条社论引语式锐评与深黑页脚；
     2. 中文和拉丁字符共用中文优先字体栈，等宽字体用于英文标签；
-    3. 全局摘要 [00] OVERVIEW 保持无圆角硬黑线通栏舱位，内部做成 4 行瑞士网格结构化解码；
+    3. 今日速览与后续栏目共用标题栏和正文对齐线；
     4. 左栏锁死 92px 垂直网格线纹丝不动，右栏有图时嵌直角硬黑框等宽配图 + FIG 图注，正文以淡黄底标出重点。
     """
     active_secs = [s for s in data['sections'] if s['items']]
     total = sum(len(s['items']) for s in active_secs)
-    top_secs = active_secs[:4]
-
-    stat_cells = []
-    for i, s in enumerate(top_secs):
-        en_code, cn_short, color, _, _, _ = SWISS_PALETTE.get(s['title'], ('NEWS', '资讯', '#111827', '#F3F4F6', '#F1F5F9', '#CBD5E1'))
-        b_right = 'border-right:1px solid #111827;' if i < len(top_secs) - 1 else ''
-        stat_cells.append(
-            f'<td width="25%" style="padding:10px 12px;border-top:1px solid #111827;{b_right}background-color:#FFFFFF;font-family:{FONT_STACK};">'
-            f'<div style="font-size:11px;color:#6B7280;letter-spacing:0.8px;">{en_code}</div>'
-            f'<div style="margin-top:2px;font-size:16px;font-weight:700;color:{color};">'
-            f'{len(s["items"]):02d} <span style="font-family:{FONT_STACK};font-size:11px;font-weight:700;color:#111827;">{cn_short}</span></div>'
-            f'</td>'
-        )
 
     bullet_rows = []
     for idx, (sec_key, headline, desc) in enumerate(SUMMARY_BULLETS):
@@ -239,12 +237,12 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
         # 注意内部闭合使用 </td>\n</tr> 避免触发流水线 insert_after_summary 对字面量 </td></tr> 的提前匹配
         bullet_rows.append(
             f'<tr>'
-            f'<td width="84" valign="top" style="padding:8px 10px;background-color:#F8FAFC;border-right:1px solid #E5E7EB;{b_bottom}white-space:nowrap;font-family:{FONT_STACK};">'
+            f'<td class="summary-label" width="111" valign="top" style="box-sizing:border-box;width:111px;padding:8px 0;border-right:1px solid #E5E7EB;{b_bottom}white-space:nowrap;font-family:{FONT_STACK};">'
             f'<span style="font-family:{FONT_STACK};font-size:11px;font-weight:700;color:#6B7280;">0{idx + 1}</span>'
             f'<span style="display:inline-block;width:6px;height:6px;background-color:{mod_color};vertical-align:middle;margin:0 5px 1px 6px;"></span>'
             f'<span style="font-size:11px;font-weight:700;color:#111827;">{cn_mod}</span>'
             f'</td>\n'
-            f'<td valign="top" style="padding:8px 14px;background-color:#FFFFFF;{b_bottom}font-size:14px;line-height:1.72;color:#4B5563;font-family:{FONT_STACK};">'
+            f'<td class="summary-copy" valign="top" style="padding:8px 0 8px 20px;background-color:#FFFFFF;{b_bottom}font-size:14px;line-height:1.72;color:#4B5563;font-family:{FONT_STACK};">'
             f'<strong style="color:#111827;font-weight:700;">{headline}</strong>'
             f'<span style="color:#9CA3AF;"> · </span>{desc}'
             f'</td>\n'
@@ -260,22 +258,8 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
         )
         is_focus = sec['title'] == '🔥 今日焦点'
 
-        sec_html_parts.append(f'''
-<tr><td style="padding:0;border-top:2px solid #111827;border-bottom:1px solid #111827;background-color:{'#FFF5F5' if is_focus else '#F8FAFC'};">
-  <table width="100%" cellpadding="0" cellspacing="0">
-    <tr>
-      <td width="118" style="padding:10px 16px;background-color:{accent};color:#FFFFFF;font-family:{MONO_STACK};font-size:11px;font-weight:700;letter-spacing:1.2px;">
-        /{en_code}
-      </td>
-      <td style="padding:10px 20px;font-family:{FONT_STACK};">
-        <h2 style="margin:0;font-size:16px;font-weight:700;color:#111827;font-family:{FONT_STACK};">{html.escape(sec["title"])}</h2>
-      </td>
-      <td align="right" style="padding:10px 20px;font-family:{MONO_STACK};font-size:11px;color:#6B7280;">
-        [{len(sec["items"]):02d}]
-      </td>
-    </tr>
-  </table>
-</td></tr>''')
+        sec_html_parts.append(swiss_section_header(en_code, sec['title'], len(sec['items']), accent,
+                                                  '#FFF5F5' if is_focus else '#F8FAFC'))
 
         for idx, item in enumerate(sec['items']):
             num += 1
@@ -389,7 +373,15 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
   td[width="92"] div:first-child {{ font-size: 16px !important; }}
   td[width="92"] div[style*="height:3px"] {{ display: none; }}
   td[width="130"] {{ width: 64px; padding: 8px !important; }}
-  td[width="118"] {{ width: auto; padding: 8px !important; }}
+  .section-heading {{ display: flex; align-items: center; }}
+  .section-title {{ order: -1; flex: 1; padding: 9px 0 !important; }}
+  .section-code {{ width: auto !important; padding: 3px 6px !important; }}
+  .section-count {{ padding: 8px 0 8px 10px !important; }}
+  .summary-label, .summary-copy {{ display: block; width: auto !important; }}
+  .summary-label {{ padding: 8px 0 0 !important; border: 0 !important; }}
+  .summary-copy {{ padding: 2px 0 8px !important; }}
+  .issue-meta, .masthead-title {{ padding-left: 0 !important; }}
+  .issue-brand {{ padding-right: 0 !important; }}
   p[data-role="news-body"] {{ line-height: 1.75 !important; }}
 }}
 </style>
@@ -403,17 +395,17 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
   <tr><td style="padding:0;">
     <table width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid #111827;">
       <tr>
-        <td style="padding:8px 20px;font-family:{MONO_STACK};font-size:11px;font-weight:700;letter-spacing:1px;color:#111827;">
+        <td class="issue-meta" style="padding:8px 30px;font-family:{MONO_STACK};font-size:11px;font-weight:700;letter-spacing:1px;color:#111827;">
           ISSUE // {data['issue_date']}
         </td>
-        <td align="right" style="padding:8px 20px;font-family:{FONT_STACK};font-size:11px;color:#111827;">
+        <td class="issue-brand" align="right" style="padding:8px 30px;font-family:{FONT_STACK};font-size:11px;color:#111827;">
           LENOVO TIC · INTELLIGENCE DISPATCH
         </td>
       </tr>
     </table>
     <table width="100%" cellpadding="0" cellspacing="0">
       <tr>
-        <td style="padding:26px 30px 22px;font-family:{FONT_STACK};">
+        <td class="masthead-title" style="padding:26px 30px 22px;font-family:{FONT_STACK};">
           <div style="display:inline-block;background-color:#0052FF;color:#FFFFFF;font-family:{MONO_STACK};font-size:11px;font-weight:700;padding:3px 8px;letter-spacing:1px;margin-bottom:10px;">AI SIGNAL INDEX</div>
           <h1 style="margin:0;font-size:32px;font-weight:700;line-height:1.15;color:#111827;font-family:{FONT_STACK};">每日 AI 热点新闻</h1>
           <p style="margin:8px 0 0;font-size:13px;color:#4B5563;font-family:{FONT_STACK};">{html.escape(data['display_date'])} &nbsp;/&nbsp; 全网高信噪比情报严选（共 {total} 条）</p>
@@ -424,22 +416,11 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
         </td>
       </tr>
     </table>
-    <table width="100%" cellpadding="0" cellspacing="0"><tr>{''.join(stat_cells)}</tr></table>
   </td></tr>
 
-  <!-- 全局摘要（保留 padding:22px 36px 18px; 流水线注入锚点，不套圆角白框，维持瑞士网格通栏感） -->
-  <tr><td style="padding:22px 36px 18px;padding-left:30px;padding-right:30px;background-color:#F8FAFC;border-top:2px solid #111827;">
-    <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:10px;">
-      <tr>
-        <td style="font-size:12px;font-weight:700;color:#111827;font-family:{FONT_STACK};">
-          <span style="display:inline-block;background-color:#111827;color:#FFFFFF;font-family:{MONO_STACK};font-size:11px;padding:2px 6px;margin-right:7px;letter-spacing:0.8px;">[00] OVERVIEW</span>全局态势解码（30 秒速览）
-        </td>
-        <td align="right" style="font-family:{FONT_STACK};font-size:11px;color:#6B7280;letter-spacing:0.6px;">
-          0{len(SUMMARY_BULLETS)} KEY SIGNALS
-        </td>
-      </tr>
-    </table>
-    <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #111827;background-color:#FFFFFF;">
+{swiss_section_header('BRIEF', '30 秒速览', len(SUMMARY_BULLETS), '#374151')}
+  <tr><td style="padding:22px 36px 18px;padding-left:30px;padding-right:30px;background-color:#FFFFFF;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;background-color:#FFFFFF;">
       {''.join(bullet_rows)}
     </table>
   </td></tr>
