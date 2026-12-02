@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "issue_date": "2026-12-03",
+  "content_date": "2026-12-03",
+  "published_at": "2026-12-02T22:33:17.168413+00:00",
+  "tts_mode": "text-only",
+  "article_count": 11,
+  "podcast_turns": 18,
+  "articles_url": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-03/articles.json",
+  "candidate_articles_url": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-03/candidate-news.json",
+  "podcast_script_url": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-03/podcast-script.json",
+  "podcast_script_text_url": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-03/podcast-script.txt",
+  "podcast_dialogue_text_url": "https://dedarek.github.io/ai-daily-news-workflow/podcast-dialogue/2026-12-03.txt",
+  "podcast_moss_input_url": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-03/podcast-moss-input.txt",
+  "voice_url": null,
+  "voice_timeline_url": null,
+  "html_url": "https://dedarek.github.io/ai-daily-news-workflow/html/2026-12-03.html",
+  "audio_url": null,
+  "video_url": null,
+  "manifest_url": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-03/manifest.json"
+}

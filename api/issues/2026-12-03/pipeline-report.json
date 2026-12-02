@@ -1,0 +1,69 @@
+{
+  "issue_date": "2026-12-03",
+  "content_date": "2026-12-03",
+  "tts_mode": "text-only",
+  "article_count": 11,
+  "candidate_count": 60,
+  "podcast_turns": 18,
+  "voice_turns": 0,
+  "html_bytes": 82767,
+  "podcast_bytes": 0,
+  "video_bytes": 0,
+  "digest_summary": "今日AI行业呈现算力与监管博弈加剧、应用层加速落地的态势。Amazon与Google分别以超大参数开源模型和极速响应Live功能抢占技术高地，阿里与Mistral则通过双流语音架构及自托管嵌入模型降低使用门槛。与此同时，OpenAI Dots转向主动监控，Ora融资解决网页操作低效痛点，显示Agent正从被动响应向高效执行演进。政策端，桑德斯拟推动暂停先进AI立法，叠加黄仁勋承认芯片流向中国，行业面临合规与供应链的双重压力。",
+  "brief": [
+    {
+      "article_id": 1,
+      "section": "🔥 今日焦点",
+      "headline": "Amazon 发布 1.1 万亿参数开源模型 Ergo",
+      "detail": "该模型在内部基准领先 Kimi K3.1 Pro，但在公开基准 DeepSWE 上得分低于后者。"
+    },
+    {
+      "article_id": 2,
+      "section": "🚀 产品发布",
+      "headline": "Google发布Gemini 4 Live，首响时间缩短至0.39秒",
+      "detail": "相比前代Gemini 3.8 Live，新模型响应速度提升三倍，现已在Gemini应用上线。"
+    },
+    {
+      "article_id": 3,
+      "section": "📜 政策 & 监管",
+      "headline": "桑德斯宣布AI为国家紧急状态并计划推动暂停立法",
+      "detail": "他计划在未来几周推动立法，以暂停先进AI并禁止超级智能。"
+    },
+    {
+      "article_id": 4,
+      "section": "💡 前沿研究",
+      "headline": "DeepMind 开源 CellGemma：单 GPU 预测细胞对药物及免疫信号的响应",
+      "detail": "该模型体积仅为前代的六分之一，可在单张 GPU 上运行，降低了学术实验室的使用门槛。"
+    },
+    {
+      "article_id": 5,
+      "section": "🇨🇳 国内 AI",
+      "headline": "阿里发布 Qwen-Audio-3.1-Live，语音助手可在后台执行任务时继续对话",
+      "detail": "该服务采用双流架构，允许在后台处理复杂推理时保持实时语音交互，目前仅在新加坡和北京区域可用。"
+    },
+    {
+      "article_id": 6,
+      "section": "🔓 开源热榜",
+      "headline": "Mistral发布首个开源多模态嵌入模型Clipstral",
+      "detail": "此前Mistral仅通过API提供嵌入服务，现在用户可下载权重在单张H100显卡上自托管部署。"
+    },
+    {
+      "article_id": 7,
+      "section": "🤖 Agent & 工具",
+      "headline": "OpenAI Dots 在欧洲经济区上线，可主动监控日程与价格",
+      "detail": "与被动响应不同，Dots 在云端持续运行，仅在发现日程冲突或价格变动时主动操作。"
+    },
+    {
+      "article_id": 8,
+      "section": "💼 行业动态",
+      "headline": "黄仁勋承认Nvidia芯片流向中国",
+      "detail": "他此前曾宣誓称无证据显示芯片被转售，此次证词与此前声明相悖。"
+    },
+    {
+      "article_id": 9,
+      "section": "💰 商业&融资",
+      "headline": "Ora获7500万美元融资，解决AI智能体操作网页低效问题",
+      "detail": "数据显示，智能体在人类设计网页上消耗令牌量是优化后网页的45倍。"
+    }
+  ]
+}
