@@ -2,7 +2,7 @@
   "schema_version": 1,
   "date": "2026-12-02",
   "status": "ready",
-  "created_at": "2026-12-02T02:19:20.328598+00:00",
+  "created_at": "2026-12-02T03:05:27.995318+00:00",
   "quality": {
     "deterministic": "pass",
     "agent_review": "not_run"
@@ -13,66 +13,54 @@
     "tts_mode": "text-only",
     "article_count": 12,
     "candidate_count": 60,
-    "podcast_turns": 22,
+    "podcast_turns": 16,
     "voice_turns": 0,
-    "html_bytes": 87940,
+    "html_bytes": 84098,
     "podcast_bytes": 0,
     "video_bytes": 0,
-    "digest_summary": "今日AI行业呈现降本与落地并行的趋势。阶跃Step 5降低单任务成本，Mistral与百度开源模型支持本地运行，显示轻量化部署成为产品落地方向。OpenAI Codex扩展至构建测试闭环，Google计划将搜索转型为执行代理，表明Agent正从代码生成向全栈任务执行演进。同时，OpenAI融资缩水及黄仁勋警告芯片限制助长华为，揭示了商业压力与地缘政治对技术路线的深层影响。",
+    "digest_summary": "今日AI行业呈现成本优化与商业压力并存的态势。阶跃星辰通过降低Token消耗实现API成本下降，Mistral与亚马逊则通过开源策略拓展生态，但后者附加了针对大型服务商的协议限制。与此同时，OpenAI因高支出担忧缩减融资规模，显示资本端趋于谨慎。技术层面，Google推进搜索向智能体执行任务转型，而微软研究揭示模型遗忘机制存在对抗性漏洞，英国监管机构亦警告安全护栏滞后于开发速度，行业需在商业化加速与安全合规间寻求平衡。",
     "brief": [
       {
         "article_id": 1,
         "section": "🔥 今日焦点",
-        "headline": "阶跃发布Step 5，单任务成本降36%",
-        "detail": "在Artificial Analysis评测中，其综合智能指数达40分，位居已知参数规模低于万亿的模型全球第一。"
+        "headline": "阶跃星辰发布Step 5，API成本降低36%",
+        "detail": "相比Preview版，该模型单任务加权平均输出Token减少53%，在Artificial Analysis综合智能指数中位居参数低于万亿模型首位。"
       },
       {
-        "article_id": 2,
-        "section": "🔓 开源热榜",
-        "headline": "Amazon发布开源模型Ergo，高营收转售需签协议",
-        "detail": "该模型允许免费商用，但过去12个月总收入超2000万美元的转售商需单独签约。"
-      },
-      {
-        "article_id": 9,
+        "article_id": 3,
         "section": "🚀 产品发布",
-        "headline": "Mistral开源Clipstral，支持单卡运行多模态嵌入",
-        "detail": "此前Mistral仅通过API提供嵌入服务，现在用户可在单张H100显卡上本地运行该模型。"
-      },
-      {
-        "article_id": 4,
-        "section": "🤖 Agent & 工具",
-        "headline": "OpenAI Codex 获浏览器与桌面控制能力，可自主构建并测试 Web 应用",
-        "detail": "Codex 现能自主启动应用并验证改动，将流程从单纯写代码延伸至构建测试闭环。"
+        "headline": "Mistral 开源 Clipstral 多模态嵌入模型",
+        "detail": "此前仅通过 API 提供服务，现在用户可下载权重在单张 H100 上自托管，支持图像视频文本跨格式搜索。"
       },
       {
         "article_id": 5,
-        "section": "💡 前沿研究",
-        "headline": "Anthropic内部模型首次给出攻破特定格难题的量子算法",
-        "detail": "该算法因常数项过大暂无法威胁现有NIST标准，但揭示了结构化格的代数弱点。"
-      },
-      {
-        "article_id": 6,
         "section": "💰 商业&融资",
-        "headline": "OpenAI融资缩水至200亿美元，估值下调至1.25万亿美元",
-        "detail": "受巨额亏损担忧影响，原定300亿美元目标缩减，估值从1.4万亿降至1.25万亿。"
+        "headline": "OpenAI融资遇阻，估值从1.4万亿降至1.25万亿美元",
+        "detail": "因投资者担忧高支出，OpenAI将融资规模从300亿缩减至200亿美元。"
       },
       {
-        "article_id": 7,
+        "article_id": 8,
+        "section": "💼 行业动态",
+        "headline": "Google计划2027年让搜索直接执行购物和发邮件任务",
+        "detail": "过去搜索只给链接，未来智能体将在用户同意下直接完成日常操作。"
+      },
+      {
+        "article_id": 9,
         "section": "📜 政策 & 监管",
-        "headline": "黄仁勋主张限制对华芯片出口将助长华为",
-        "detail": "他警告限制美国供应商会让华为获得受保护的内需市场，从而积累规模并开发竞争技术。"
+        "headline": "英国AI安全研究所警告AI开发速度超越现有安全护栏",
+        "detail": "该机构指出，缺乏独立验证数据证明当前安全措施能可靠应对能力更强的新模型。"
       },
       {
         "article_id": 10,
-        "section": "🇨🇳 国内 AI",
-        "headline": "百度开源文心Unlimited SVG，0.5B参数实现复杂图像矢量重绘",
-        "detail": "该模型能将普通图片转为可编辑SVG，支持独立修改元素且放大不失真，可在本地实时运行。"
+        "section": "💡 前沿研究",
+        "headline": "微软研究发现对抗性提示可恢复72.8%以上已删除信息",
+        "detail": "在Llama-3.2-3B-Instruct上，通过改写提问等策略，模型泄露率接近未执行遗忘操作的基线。"
       },
       {
-        "article_id": 11,
-        "section": "💼 行业动态",
-        "headline": "Google计划2027年将搜索转型为能代发邮件购物的AI代理",
-        "detail": "该计划旨在从被动检索转向主动执行任务，需整合Gemini等服务并调用用户个人数据。"
+        "article_id": 12,
+        "section": "🔓 开源热榜",
+        "headline": "亚马逊开源Ergo模型，年收入超2000万美元的AI服务商需签协议",
+        "detail": "该模型允许免费商用，但规定连续12个月总收入超2000万美元的服务商提供模型即服务时，须与亚马逊签署书面协议。"
       }
     ]
   },
