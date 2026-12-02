@@ -217,3 +217,51 @@ class EditorialTests(unittest.TestCase):
         self.assertEqual(pipeline.validated_highlights(body, ['不是原文', 'A&B']), [])
         self.assertEqual(pipeline.validated_highlights(body, ['<样本>', '样本', 'A&B']), ['<样本>', 'A&B'])
         self.assertEqual(pipeline.validated_highlights('甲乙，丙丁。', ['甲乙', '丙丁']), ['甲乙'])
+
+    def test_article_image_replaces_generic_logo_rewrites_qbitai_and_skips_badges(self):
+        qbitai_html = '''
+        <html><head><meta property="og:image" content="https://www.qbitai.com/wp-content/uploads/imgs/qbitai-logo-1.png"></head>
+        <body>
+          <div class="article_info"><img src="https://i.qbitai.com/wp-content/uploads/2026/12/author.png"></div>
+          <div class="article">
+            <img class="avatar" src="https://i.qbitai.com/wp-content/uploads/2026/12/avatar.png">
+            <img src="https://i.qbitai.com/wp-content/uploads/2026/12/chart.webp">
+            <img src="https://i.qbitai.com/wp-content/uploads/2026/12/step5-bench.png">
+          </div>
+        </body></html>'''
+        parser = pipeline.SourceTextParser()
+        pipeline.extract_source_text(qbitai_html, parser)
+        self.assertEqual(
+            pipeline.select_article_image_url('https://www.qbitai.com/2026/12/999.html', parser.image, parser.body_images),
+            'https://www.qbitai.com/wp-content/uploads/2026/12/step5-bench.png',
+        )
+
+        decoder_short = '''
+        <html><head><meta property="og:image" content="https://the-decoder.com/wp-content/uploads/2026/02/mistral-logo-wall-1200x686.jpg"></head>
+        <body><div class="entry-content"><div class="content-wrapper">
+          <img src="https://the-decoder.com/wp-content/uploads/2026/12/clipstral-02-overview.jpg" width="1800" height="944">
+        </div></div></body></html>'''
+        parser = pipeline.SourceTextParser()
+        pipeline.extract_source_text(decoder_short, parser)
+        self.assertEqual(
+            pipeline.select_article_image_url('https://the-decoder.com/clipstral/', parser.image, parser.body_images),
+            'https://the-decoder.com/wp-content/uploads/2026/12/clipstral-02-overview.jpg',
+        )
+
+        self.assertEqual(
+            pipeline.select_article_image_url(
+                'https://the-decoder.com/kyber/',
+                'https://the-decoder.com/wp-content/uploads/2026/12/nvidia_spacex_kyber.png',
+                [{'src': 'https://the-decoder.com/wp-content/uploads/2026/12/inline.png'}],
+            ),
+            'https://the-decoder.com/wp-content/uploads/2026/12/nvidia_spacex_kyber.png',
+        )
+        badge_hex = 'https://img.shields.io/badge/license-MIT-blue.svg'.encode().hex()
+        self.assertEqual(
+            pipeline.select_article_image_url(
+                'https://github.com/org/repo',
+                'https://opengraph.githubassets.com/hash/org/repo',
+                [{'src': f'https://camo.githubusercontent.com/abcd/{badge_hex}'}],
+            ),
+            '',
+        )

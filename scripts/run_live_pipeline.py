@@ -32,7 +32,7 @@ from news_dedup import (
 from news_sources import collect_news_sources
 from news_brief import brief_text, group_brief, section_heading_html, section_label
 from news_highlights import FONT_STACK, render_highlights, validated_highlights
-from news_images import email_image_url
+from news_images import BODY_CONTAINER_CLASSES, EXCLUDED_CONTAINER_CLASSES, email_image_url, select_article_image_url
 from news_sources.base import canonical_url
 from prompt_loader import prompt_template as prompt_template_from_file
 from prompt_loader import render_prompt as render_prompt_from_file
@@ -181,18 +181,35 @@ class SourceTextParser(HTMLParser):
         self.skip_depth = 0
         self.parts: list[str] = []
         self.image = ''
+        self.body_images: list[dict[str, str | None]] = []
+        self._container_stack: list[tuple[str, bool, bool]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attr_map = dict(attrs)
         if tag == 'meta' and not self.image and not self.skip_depth:
-            meta = dict(attrs)
-            if (meta.get('property') or meta.get('name') or '').lower() in ('og:image', 'twitter:image'):
-                self.image = (meta.get('content') or '').strip()
+            if (attr_map.get('property') or attr_map.get('name') or '').lower() in ('og:image', 'twitter:image'):
+                self.image = (attr_map.get('content') or '').strip()
+        if tag in {'article', 'div', 'section', 'main', 'aside', 'header', 'footer', 'nav'}:
+            tokens = set((attr_map.get('class') or '').lower().split())
+            is_body = bool(tokens & BODY_CONTAINER_CLASSES)
+            is_excluded = tag in {'aside', 'header', 'footer', 'nav'} or bool(tokens & EXCLUDED_CONTAINER_CLASSES)
+            self._container_stack.append((tag, is_body, is_excluded))
+        if tag == 'img' and not self.skip_depth:
+            in_body = any(is_body for _, is_body, _ in self._container_stack)
+            in_excluded = any(is_excluded for _, _, is_excluded in self._container_stack)
+            if in_body and not in_excluded:
+                self.body_images.append(attr_map)
         if tag in {'script', 'style', 'svg', 'noscript'}:
             self.skip_depth += 1
         if tag in {'p', 'li', 'h1', 'h2', 'h3', 'blockquote', 'figcaption'}:
             self.parts.append('。')
 
     def handle_endtag(self, tag: str) -> None:
+        if tag in {'article', 'div', 'section', 'main', 'aside', 'header', 'footer', 'nav'}:
+            for idx in range(len(self._container_stack) - 1, -1, -1):
+                if self._container_stack[idx][0] == tag:
+                    del self._container_stack[idx:]
+                    break
         if tag in {'script', 'style', 'svg', 'noscript'} and self.skip_depth:
             self.skip_depth -= 1
         if tag in {'p', 'li', 'h1', 'h2', 'h3', 'blockquote', 'figcaption'}:
@@ -407,10 +424,7 @@ def fetch_source_text(url: str, fallback: str) -> tuple[str, str, str]:
             encoding = match.group(1)
         parser = SourceTextParser()
         text = extract_source_text(raw.decode(encoding, errors='replace'), parser)
-        image_url = urljoin(page_url, parser.image) if parser.image else ''
-        image = urlparse(image_url)
-        if image.scheme != 'https' or not image.hostname or image.username or image.password:
-            image_url = ''
+        image_url = select_article_image_url(page_url, parser.image, parser.body_images)
         return (text, 'fetched', image_url) if len(text) >= 200 else (fallback, 'fallback', image_url)
     except HTTPError as exc:
         print(
