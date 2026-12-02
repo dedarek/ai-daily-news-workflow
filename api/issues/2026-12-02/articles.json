@@ -1,170 +1,179 @@
 [
   {
-    "title": "OpenAI融资遇阻：估值下调至1.25万亿美元，季度亏损135亿美元",
-    "summary": "据《金融时报》报道，OpenAI正艰难推进其200亿美元融资轮，此前因需求疲软，公司已将目标从300亿美元下调。受竞争对手Anthropic完成史上最大规模AI IPO（超1000亿美元）影响，投资者对OpenAI的估值和资金需求持谨慎态度，导致融资截止日期延长。OpenAI目前寻求以1.25万亿美元估值融资，低于最初1.4万亿美元的预期。尽管OpenAI第三季度年化收入增速超70%，周活用户达12亿，但其上季度运营亏损约135亿美元，约为Anthropic同期亏损（5.67亿美元）的24倍。OpenAI预计2027年收入将达1050亿美元，较2026年的350亿美元大幅增长，但巨额数据中心支出是否合理仍存疑。",
-    "url": "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/",
+    "title": "阶跃发布Step 5：1T以下智能指数全球第一，单任务成本降36%",
+    "summary": "阶跃星辰发布全新旗舰基座模型Step 5，主打Coding与Working场景。该模型延续600B总参数、27B激活参数架构，支持1M上下文。在Artificial Analysis评测中，其综合智能指数达40分，较Preview版提升11分，在已知参数规模低于万亿的模型中位居全球第一。Step 5显著提升了能效，完成评测任务的加权平均输出Token降至约53K，较Preview版减少53%；单任务加权平均API成本降低36%。后训练阶段将任务延迟设为核心优化目标，通过识别并行机会和子Agent协作，在证据充足时果断行动，避免冗余思考。实测显示，Step 5能以低成本生成复杂内容：用5.5元生成《饥饿游戏》风格3D游戏及宣传片，用3.4元在8分钟内完成21页PPT制作，展现了高智能与低Token消耗的结合。",
+    "url": "https://www.qbitai.com/2026/12/514193.html",
     "section": "🔥 今日焦点",
-    "review": "24倍的亏损差距直接解释了投资者对OpenAI估值下调的谨慎态度，显示其当前烧钱速度远超同行，融资难度加大。",
+    "review": "Step 5通过优化后训练策略，在保持600B参数规模下实现了智能指数与成本的双重突破，其“低Token消耗”特性直接降低了企业级Coding与Working场景的落地门槛。",
     "source_text": "",
     "source_text_status": "",
-    "highlight": "约为Anthropic同期亏损（5.67亿美元）的24倍",
+    "highlight": "在已知参数规模低于万亿的模型中位居全球第一",
     "highlights": [
-      "约为Anthropic同期亏损（5.67亿美元）的24倍"
+      "在已知参数规模低于万亿的模型中位居全球第一",
+      "单任务加权平均API成本降低36%"
     ],
-    "image_url": "https://the-decoder.com/wp-content/uploads/2026/10/openai_anthropic.png"
+    "image_url": "https://www.qbitai.com/wp-content/uploads/imgs/qbitai-logo-1.png"
   },
   {
-    "title": "Nvidia发布Kyber Galaxy太空AI系统，计划明年随SpaceX卫星发射",
-    "summary": "Nvidia在GTC大会上发布了Kyber Galaxy，这是一款基于Vera Rubin架构的太空就绪AI系统，计划明年随SpaceX的太阳能卫星进入低地球轨道。该系统将72块Rubin GPU和36块Vera CPU通过NVLink连接，旨在轨道上处理卫星数据并承接地面AI推理任务。Nvidia称其计算密度与地面标准Kyber机架相当，但体积仅为其三分之一，采用无缆设计和抗辐射材料。软件方面，CUDA生态将延伸至轨道，支持TensorRT-LLM等工具。不过，Nvidia提示许多功能仍在开发中，无明确交付承诺。此外，SpaceX在10月签署的400亿美元债务协议中，贷款方对将作为抵押品的AI芯片送入太空表示担忧，要求增加保障措施。",
-    "url": "https://the-decoder.com/nvidia-unveils-kyber-galaxy-to-put-72-rubin-gpus-on-solar-powered-spacex-satellites-while-lenders-balk-at-orbital-collateral/",
-    "section": "🚀 产品发布",
-    "review": "将高价值算力资产置于轨道，直接冲击传统信贷风控逻辑，迫使金融机构重新评估太空资产的流动性与可执行性。",
+    "title": "Amazon发布开源权重模型Ergo，对标中国顶级AI但限制高营收转售",
+    "summary": "Amazon发布开源权重模型Ergo，定位为针对中国顶级开源模型（如Kimi K3.1 Pro）的美国替代方案。该模型专为软件开发和自主智能体设计，拥有1.1万亿参数，每token激活550亿参数，支持100万token上下文。在DeepSWE基准测试中，Ergo得分74.2%，在AutomationBench-AA中得70.0分，略低于Kimi K3.1 Pro，但超过Opus 5.5和GPT-6 Astra等闭源模型。内部测试显示，Ergo平均14.3分钟完成SWE任务，成本1.41美元，比Kimi K3.1 Pro快50%且便宜约10%。用户可通过SGLang或vLLM本地运行，或在Bedrock上以每百万输入token 1美元、输出3美元的价格使用。尽管允许免费商用，但许可证规定，若AI转售商过去12个月总收入超过2000万美元，需与Amazon签署单独书面协议方可提供“模型即服务”，内部使用不受影响。",
+    "url": "https://the-decoder.com/amazon-pitches-open-weight-model-ergo-against-chinas-top-ai-but-restricts-resellers-above-20-million/",
+    "section": "🔓 开源热榜",
+    "review": "Ergo在性能上虽略逊于Kimi K3.1 Pro，但通过成本与速度优势切入市场，其针对高营收转售商的协议限制暴露了开源模型在商业化落地时的合规壁垒，可能阻碍大型云服务商将其作为底层基础设施广泛集成。",
     "source_text": "",
     "source_text_status": "",
-    "highlight": "贷款方对将作为抵押品的AI芯片送入太空表示担忧",
+    "highlight": "若AI转售商过去12个月总收入超过2000万美元",
     "highlights": [
-      "贷款方对将作为抵押品的AI芯片送入太空表示担忧"
+      "若AI转售商过去12个月总收入超过2000万美元",
+      "比Kimi K3.1 Pro快50%且便宜约10%"
+    ],
+    "image_url": "https://the-decoder.com/wp-content/uploads/2026/07/amazon_logo.png"
+  },
+  {
+    "title": "Nvidia发布Kyber Galaxy太空AI系统，计划明年随SpaceX卫星入轨",
+    "summary": "Nvidia在GTC大会上发布Kyber Galaxy，这是基于Vera Rubin架构的太空AI系统，计划明年随SpaceX太阳能卫星进入近地轨道。该系统将72颗Rubin GPU和36颗Vera CPU通过NVLink连接，旨在轨道上处理卫星数据及地球AI推理任务。Nvidia称其算力密度与地面标准机架相当，但体积仅占三分之一，采用无缆设计和抗辐射材料。软件层面，CUDA生态将扩展至轨道，提供TensorRT-LLM等工具。然而，SpaceX在10月签署的400亿美元债务交易中，贷款方反对将作为抵押品的AI芯片送入太空，要求增加保障措施。Nvidia提示，部分功能仍在开发中，暂无明确交付承诺。",
+    "url": "https://the-decoder.com/nvidia-unveils-kyber-galaxy-to-put-72-rubin-gpus-on-solar-powered-spacex-satellites-while-lenders-balk-at-orbital-collateral/",
+    "section": "🚀 产品发布",
+    "review": "金融风控对太空资产抵押的抵触，直接制约了该系统的规模化融资能力；叠加功能未定与无交付承诺，其商业落地面临技术成熟度与资本信任的双重不确定性。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "贷款方反对将作为抵押品的AI芯片送入太空",
+    "highlights": [
+      "贷款方反对将作为抵押品的AI芯片送入太空",
+      "部分功能仍在开发中，暂无明确交付承诺"
     ],
     "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/Nvidia-SpaceX-title-1200x670.png"
   },
   {
     "title": "OpenAI Codex 获浏览器与桌面控制能力，可自主构建并测试 Web 应用",
-    "summary": "OpenAI 宣布其编码智能体 Codex 在 Codex Cloud 中新增浏览器和桌面控制功能。这一更新使 Codex 能够自主构建新功能、测试代码或复现 Bug。任务在 OpenAI 虚拟机上运行，即使用户关闭笔记本电脑，任务仍会继续执行。用户可实时观看 Codex 操作，通过私有预览链接试用生成的 Web 应用，或直接通过 SSH 登录虚拟机。在演示视频中，Codex 构建了一款 2D 格斗游戏，并在智能手机格式的浏览器中进行了测试。另一应用场景是处理支持工单，Codex 获取客户的构建环境和复现步骤后，利用浏览器和桌面诊断 Bug。Plus、Pro 和 Business 客户可从网页或桌面应用启动无需仓库的标准环境。文档指出，并非所有云任务都支持浏览器和桌面访问。自 DevDay 以来，OpenAI 还推出了对 GitLab 和 GitHub Enterprise Cloud 仓库的更广泛支持、通过 Tailscale 访问内部数据库以及通过 OIDC 使用短期凭证。",
+    "summary": "OpenAI 宣布其编程 Agent Codex 现已能在 Codex Cloud 内直接操控浏览器与桌面。这一更新使 Codex 从单纯编写代码延伸至“构建并测试”的闭环：它能自主启动应用、打开页面并验证改动是否生效，从而减少人工回归验证环节。在演示视频中，Codex 构建了一款 2D 格斗游戏，并在智能手机格式的浏览器中完成测试。另一应用场景是处理支持工单：Codex 接收客户的构建环境与复现步骤后，利用浏览器和桌面环境诊断 Bug。用户可实时观看 Codex 工作，通过私有预览链接试用生成的 Web 应用，或直接 SSH 登录虚拟机。目前，浏览器和桌面访问功能并非对所有云端任务开放。此前，OpenAI 已在 DevDay 展示可复用云端环境，并扩展了对 GitLab 和 GitHub Enterprise Cloud 仓库的支持。",
     "url": "https://the-decoder.com/codex-gains-browser-and-desktop-control-letting-it-build-and-test-web-apps-autonomously/",
     "section": "🤖 Agent & 工具",
-    "review": "该限制意味着用户无法假设所有自动化流程都能获得完整的GUI交互能力，在依赖浏览器验证的场景下需额外检查任务配置，否则可能导致测试环节缺失或失败。",
+    "review": "该功能通过闭环测试降低了人工回归成本，但当前仅限部分云端任务可用，且依赖虚拟机环境，大规模普及仍受限于资源分配与权限管控。",
     "source_text": "",
     "source_text_status": "",
-    "highlight": "并非所有云任务都支持浏览器和桌面访问",
+    "highlight": "减少人工回归验证环节",
     "highlights": [
-      "并非所有云任务都支持浏览器和桌面访问"
+      "减少人工回归验证环节",
+      "浏览器和桌面访问功能并非对所有云端任务开放"
     ],
     "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/openai_logo_3x.png"
   },
   {
-    "title": "SpaceXSI 将 Cursor 并入 Grok Build，停用 8 月以 600 亿美元收购的品牌",
-    "summary": "SpaceXSI 宣布将 Cursor 及其现有 AI 编码工具整合至新品牌 Grok Build。在 8 月完成对 Cursor 的收购后，公司合并了双方团队，Cursor 正式成为 Grok Build 桌面应用。原有的 Grok Build TUI 转为终端伴侣，运行于 Cursor 的 agent harness 及第三方模型之上。团队重写了 Agents Window，使其加载更快且内存占用更低，并新增多人协作项目、托管应用及本地或云端 VM 的 computer use 功能。终端应用现支持 Anthropic 和 Google 的模型、并行 agent 工作流及动态内存。使用 Cursor 集成 Slack 或 GitHub 的团队需自 12 月 7 日起切换至 Build。此外，公司计划于 2027 年将计算容量扩展至 10 GW 以上，并发射首颗 Starmind 卫星。",
-    "url": "https://the-decoder.com/spacexsi-absorbs-cursor-into-grok-build-retiring-the-brand-it-bought-for-60-billion-in-august/",
-    "section": "🚀 产品发布",
-    "review": "在 600 亿美元收购 Cursor 仅数月后便将其品牌彻底抹去并入 Grok Build，这种激进的品牌吞并策略背后，竟是公司计划于 2027 年发射首颗 Starmind 卫星的宏大叙事，暗示其野心已远超单纯的 AI 编码工具市场。",
-    "source_text": "",
-    "source_text_status": "",
-    "highlight": "并发射首颗 Starmind 卫星",
-    "highlights": [
-      "并发射首颗 Starmind 卫星"
-    ],
-    "image_url": "https://the-decoder.com/wp-content/uploads/2026/05/grok_xai_logo.png"
-  },
-  {
-    "title": "Anthropic未发布模型破解格密码难题，OpenAI警告或致互联网崩溃",
-    "summary": "Anthropic未发布的Claude模型发现了一种针对结构化格密码的新攻击方法，解决了该领域一个14年的数学难题。格密码是NIST新标准ML-KEM和ML-DSA的基础，旨在抵御未来量子计算机。尽管该算法在理论上更快，但属于“银河系”算法，在现实密钥尺寸下比暴力破解更慢，且依赖尚不存在的强大量子计算机，因此对当前在线银行或WhatsApp等系统无直接威胁。Anthropic已与美国政府及独立密码事件审查组（CIRG）分享草案，CIRG建议继续推进后量子标准迁移，并推荐采用混合设计以增强安全性。与此同时，OpenAI研究主管Mark Chen于11月12日内部通知员工停止使用AI模型处理可能破解加密的数学问题，特别是格问题。他警告称，加密突破可能“融化互联网”，其严重性远超PHP等常见Web技术漏洞。目前OpenAI已将相关AI密码学研究限制在“需知”范围内，以保障防御者能提前获知潜在风险。",
-    "url": "https://the-decoder.com/openai-warns-an-ai-encryption-breakthrough-could-melt-the-internet-as-anthropics-models-find-a-theoretical-weakness/",
+    "title": "Anthropic内部模型产出4篇密码学论文，385个定理通过Lean验证",
+    "summary": "Anthropic披露其内部研究版Claude模型在格密码领域取得四项理论突破，产出4篇论文，385个定理全部通过Lean 4形式化验证。该模型在无人预设定理情况下，首次给出准多项式时间内攻破特定结构化格难题的量子算法，涉及Ring-LWE等核心问题。尽管该“银河级算法”因常数项过大暂无法威胁现有NIST标准，但揭示了结构化格的代数弱点。同时，模型通过引入极小值滤过等框架，补全了非结构化格从最坏情况到平均情况的归约证明，并确立了对偶攻击逆定理。所有证明遵循“零假设主义”，未引用任何已知定理，甚至用约1000行代码从零定义量子随机存取机以精确计算复杂度。国际密码学家建议加速后量子迁移，采用混合加密方案，并优先标准化非结构化格算法。",
+    "url": "https://www.qbitai.com/2026/12/514115.html",
     "section": "💡 前沿研究",
-    "review": "该发现属于理论层面的“银河系”算法，受限于当前算力与密钥尺寸，实际威胁远低于OpenAI渲染的“融化互联网”恐慌，无需立即重构现有加密体系。",
+    "review": "形式化验证确保了理论突破的严谨性，但“常数项过大”这一限制表明该算法短期内无法实际攻击现有标准，其核心价值在于揭示结构化格的代数弱点，从而加速非结构化格算法的标准化进程。",
     "source_text": "",
     "source_text_status": "",
-    "highlight": "在现实密钥尺寸下比暴力破解更慢",
+    "highlight": "385个定理全部通过Lean 4形式化验证",
     "highlights": [
-      "在现实密钥尺寸下比暴力破解更慢"
+      "385个定理全部通过Lean 4形式化验证",
+      "因常数项过大暂无法威胁现有NIST标准"
     ],
-    "image_url": "https://the-decoder.com/wp-content/uploads/2026/10/anthropic_unintended_actions.png"
+    "image_url": "https://www.qbitai.com/wp-content/uploads/imgs/qbitai-logo-1.png"
   },
   {
-    "title": "黄仁勋国会作证：辩护对华芯片销售策略，否认违反国安法",
-    "summary": "英伟达CEO黄仁勋在国会闭门听证会前提交书面证词，重申限制美国供应商对华出口将赋予华为等中国公司受保护的本土市场，助其扩大规模并提升全球影响力。针对Megaspeed被指控通过东南亚将受限英伟达AI芯片转运至中国的指控，黄仁勋表示英伟达已遵守所有出口管制和国家安全法律，未向任何其认为会转运芯片的客户销售受限产品，并否认知悉Megaspeed有此类行为。此外，他否认曾向被美方怀疑为北京情报资产的Alice Huang提供敏感或机密信息，称自己从未收到政府关于她的防御性情报简报。黄仁勋承认并非所有芯片销售都应被允许，但主张在国家安全边界内，美国公司参与竞争并获胜能增强美国实力，且美国应优先获得最先进芯片。",
+    "title": "OpenAI 200亿美元融资遇阻，估值下调至1.25万亿美元",
+    "summary": "据《金融时报》报道，OpenAI 正艰难推进其 200 亿美元融资计划。受投资者对高估值及巨额亏损的担忧影响，公司原定的 300 亿美元融资目标被迫缩减，估值从至少 1.4 万亿美元下调至 1.25 万亿美元，并延长了投资截止日期。这一谨慎态度发生在竞争对手 Anthropic 完成创纪录的 1000 亿美元 IPO 之后。数据显示，OpenAI 上季度运营亏损约 135 亿美元，而同期 Anthropic 亏损仅为 5.67 亿美元。尽管 OpenAI 称其第三季度年化收入增长超 70%，周活跃用户达 12 亿，且预计 2027 年收入将从 2026 年的 350 亿美元增至 1050 亿美元，但投资者仍对其数据中心巨额支出能否带来相应回报持怀疑态度。",
+    "url": "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/",
+    "section": "💰 商业&融资",
+    "review": "OpenAI 单季亏损是 Anthropic 的 24 倍，这种极端的成本效率差距直接导致投资者对其估值逻辑产生怀疑，迫使融资规模缩减。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "上季度运营亏损约 135 亿美元",
+    "highlights": [
+      "上季度运营亏损约 135 亿美元",
+      "同期 Anthropic 亏损仅为 5.67 亿美元"
+    ],
+    "image_url": "https://the-decoder.com/wp-content/uploads/2026/10/openai_anthropic.png"
+  },
+  {
+    "title": "黄仁勋国会作证：限制对华芯片出口将助长华为，否认违反出口管制",
+    "summary": "英伟达CEO黄仁勋在国会听证会前提交书面证词，主张在限制条件下向中国销售AI芯片是确保美国在AI基础设施领域主导地位的最佳策略。他警告，限制美国供应商会让华为等公司获得受保护的内需市场，从而积累规模、开发竞争技术并扩大中国全球影响力。针对Megaspeed被指控通过东南亚将受限芯片转运至中国的指控，黄仁勋否认知情，并强调英伟达遵守所有出口管制法律，未向任何被认为会转运芯片的客户销售。此外，他否认曾向疑似中国情报人员Alice Huang提供敏感信息，称自己从未收到政府关于其身份的安全预警。黄仁勋承认先进技术转让存在风险，国家安全应设定边界，但认为在边界内美国企业竞争获胜能增强国力。",
     "url": "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations/",
     "section": "📜 政策 & 监管",
-    "review": "黄仁勋在国会证词中巧妙地将商业竞争与国家安全绑定，主张美国企业‘获胜’即能增强国力，试图在合规红线内为对华芯片销售保留最大化的战略空间。",
+    "review": "黄仁勋将出口管制重构为“养大对手”的战略失误，试图以市场主导权论证放宽限制的必要性。然而，其否认转运指控的表述仅基于“未向被认为会转运的客户销售”，这种主观判断难以应对客观存在的供应链渗透风险，法律合规与地缘政治现实之间的张力依然显著。",
     "source_text": "",
     "source_text_status": "",
-    "highlight": "美国公司参与竞争并获胜能增强美国实力",
+    "highlight": "限制美国供应商会让华为等公司获得受保护的内需市场",
     "highlights": [
-      "美国公司参与竞争并获胜能增强美国实力"
+      "限制美国供应商会让华为等公司获得受保护的内需市场",
+      "未向任何被认为会转运芯片的客户销售"
     ],
     "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2307679601.jpg?w=1024"
   },
   {
-    "title": "Google 升级“Favorites”功能并开放 AI 搜索流量分析",
-    "summary": "Google 宣布将“Preferred Sources”功能更名为“Favorites”并扩大覆盖范围，同时向出版商开放 AI 搜索流量的详细分析数据。此次更新旨在应对 AI 搜索导致传统点击率下降的问题。新“Favorites”功能整合了用户在 Google Discover 中关注的出版商，使其在搜索、AI Overviews、AI Mode、新闻及头条故事中更突出地展示。Google 称该功能使用量今年增长超七倍，且用户点击率翻倍。然而，出版商整体流量仍在下滑，Axios 数据显示过去一年内 Google 搜索流量下降 40.2%。为帮助出版商量化 AI 带来的影响，Search Console 现提供来自 AI Overviews 和 AI Mode 的点击量、点击率及展示量数据，并新增“Query Groups”功能，展示用户搜索的广泛主题及 AI 展示份额，支持追踪社交和视频内容在 AI 搜索中的表现。",
-    "url": "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+    "title": "SGLang 发布 v1.0.0 稳定版",
+    "summary": "开源推理框架 SGLang 于 12 月 1 日由维护者 Fridge003 在 GitHub 上发布 v1.0.0 版本。此次发布标志着该项目从快速迭代的实验性阶段正式进入稳定版本阶段。对于正在选型推理引擎的团队而言，v1.0.0 意味着 API 接口、核心调度逻辑及缓存机制已趋于定型。下游框架与生产环境部署可以依据这一稳定接口进行集成，后续升级中发生破坏性变更的可能性将显著降低，为生产环境提供了更可靠的稳定性保障。",
+    "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+    "section": "🔓 开源热榜",
+    "review": "v1.0.0 的发布确立了 SGLang 作为生产级推理引擎的契约稳定性，降低了下游集成因底层逻辑变动导致的维护成本，但“显著降低”并非绝对承诺，团队仍需关注后续版本的具体变更日志以规避潜在风险。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "API 接口、核心调度逻辑及缓存机制已趋于定型",
+    "highlights": [
+      "API 接口、核心调度逻辑及缓存机制已趋于定型",
+      "发生破坏性变更的可能性将显著降低"
+    ],
+    "image_url": "https://opengraph.githubassets.com/bc25946be0ecaf1f2439115bc2e312c818f1ab55a7033a07cc070e91e2a3f0c8/sgl-project/sglang"
+  },
+  {
+    "title": "Mistral发布首个开源多模态嵌入模型Clipstral",
+    "summary": "法国AI公司Mistral发布了其首个开源多模态嵌入模型，内部代号为Clipstral。该模型将图像、视频和文本映射到共享向量空间，支持跨格式搜索、去重及无监督分类。Clipstral结合视觉Transformer、视频编码器和文本模型，总参数量12.4亿。它能在原始分辨率和宽高比下处理图像视频，并支持任意长度文本。在37项检索测试中，仅参数量达80亿的Qwen3-VL-Embedding得分更高。此外，模型在35种非英语语言中的表现与英语相当。Mistral表示，该模型可在单张Nvidia H100或H200显卡上运行，权重、代码及技术报告已基于Apache 2.0协议在Hugging Face开放。此前Mistral仅通过API提供嵌入模型，Clipstral是其首个开源及多模态嵌入产品。",
+    "url": "https://the-decoder.com/mistral-releases-its-first-open-multimodal-embedding-model-and-it-rivals-systems-six-times-its-size/",
+    "section": "🚀 产品发布",
+    "review": "12.4亿参数即可在单张H100上运行，且性能对标6倍体量模型，Mistral用极致效率证明了开源多模态嵌入的落地门槛已被彻底打穿。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "该模型可在单张Nvidia H100或H200显卡上运行",
+    "highlights": [
+      "该模型可在单张Nvidia H100或H200显卡上运行"
+    ],
+    "image_url": "https://the-decoder.com/wp-content/uploads/2026/06/mistral-logo-wall-nano-banana-pro-scaled.jpg"
+  },
+  {
+    "title": "百度开源文心Unlimited SVG：0.5B参数实现复杂图像矢量重绘",
+    "summary": "百度文心多模态团队开源了视觉模型文心Unlimited SVG。该模型仅约0.5B激活参数，能将普通图片转换为可编辑的SVG矢量图，支持对图中元素进行独立修改。与像素图不同，SVG基于几何描述，放大不失真。模型可重绘梗图、论文架构图及CAD工程图，并具备“显式视觉逻辑”，能理解遮挡关系并补全被挡部分。技术上，它利用DeepEncoder将2048×2048图片压缩为1024个视觉Token，结合MoE架构降低生成开销，实现本地实时运行。这一进展将高质量图像编辑能力下沉至端侧，适用于文档解析与低成本创意编辑场景。",
+    "url": "https://www.qbitai.com/2026/12/514133.html",
+    "section": "🇨🇳 国内 AI",
+    "review": "0.5B参数实现复杂矢量重绘显著降低了端侧部署门槛，但“补全被挡部分”依赖模型对视觉逻辑的推断，在极端遮挡或抽象图形场景下可能存在幻觉风险。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "仅约0.5B激活参数",
+    "highlights": [
+      "仅约0.5B激活参数",
+      "能理解遮挡关系并补全被挡部分"
+    ],
+    "image_url": "https://www.qbitai.com/wp-content/uploads/imgs/qbitai-logo-1.png"
+  },
+  {
+    "title": "Google拟于2027年将Search转型为个人AI代理",
+    "summary": "据Business Insider报道，Google Search负责人Liz Reid分享了一份内部战略文件，计划从2027年起将传统搜索引擎转型为个人AI代理。该系统不仅提供搜索，还将具备提供建议、制定计划、发送邮件、购物及致电商家等主动执行任务的能力，Discover信息流也将利用AI推荐相关内容。为实现这一目标，Google需紧密整合Search、Gemini、Chrome、Android、Workspace、Drive及Wallet等服务，并在用户同意下调用兴趣、项目、订阅等更多个人上下文数据。此举旨在应对ChatGPT等AI产品的竞争，推动搜索向主动式答案引擎转变。然而，这一模式可能进一步削弱开放网络的内容资助能力，且Google仍需证明该AI搜索产品能维持现有搜索业务的盈利水平。Google方面拒绝置评。",
+    "url": "https://the-decoder.com/google-reportedly-plans-to-turn-search-into-a-personal-ai-agent-that-emails-shops-and-calls-businesses/",
     "section": "💼 行业动态",
-    "review": "尽管 Google 推出新工具试图挽回局面，但近半数的流量流失表明传统搜索模式正被 AI 重构，出版商仅靠优化展示位难以逆转整体颓势。",
+    "review": "当搜索引擎开始替你发邮件、打电话甚至购物，它就不再是信息的索引，而是生活的管家；这种从“被动检索”到“主动执行”的跨越，既是应对ChatGPT的防御战，也是将用户数据彻底私有化的激进尝试。",
     "source_text": "",
     "source_text_status": "",
-    "highlight": "Google 搜索流量下降 40.2%",
+    "highlight": "购物及致电商家等主动执行任务的能力",
     "highlights": [
-      "Google 搜索流量下降 40.2%"
+      "购物及致电商家等主动执行任务的能力"
     ],
-    "image_url": "https://techcrunch.com/wp-content/uploads/2025/06/GettyImages-2206888090.jpg?resize=1200,800"
+    "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/google_ai_agents.png"
   },
   {
-    "title": "印度政府领投Soket AI 2700万美元种子轮",
-    "summary": "印度政府通过IndiaAI Mission领投了班加罗尔初创公司Soket AI的2700万美元种子轮融资。此前，私人投资者因质疑其在印度开发基础模型的可行性而拒绝投资，建议其转向应用层开发。本轮融资中，约2100万美元来自政府支持，包括1760万美元算力、180万美元存储及160万美元现金；其余600万美元来自Bajaj Finserv等私人投资者。政府支持中60%将在下一轮融资时以30%折扣转为股权，40%为无偿赠款。Soket已获Yotta提供的1536块Nvidia H100 GPU一年使用权。基于此支持，Soket开发了263亿参数的Eka-1模型，采用混合架构，每token仅激活约30亿参数以降低算力需求。该模型侧重数学、编码及代理任务，并优先支持22种印度语言及僧伽罗语、普什图语等全球南方语言。目前，Eka-1权重已在Hugging Face以Apache 2.0许可证开源。",
-    "url": "https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/",
-    "section": "💰 商业&融资",
-    "review": "在算力受限背景下，通过稀疏激活架构实现基础模型落地，验证了资源约束下技术路线的可行性，但开源权重能否转化为实际商业竞争力仍需观察。",
+    "title": "Ai2 发布 DR Tulu 2：基于模拟环境训练的开放深度研究智能体",
+    "summary": "Ai2 发布 DR Tulu 2 及 DR-Anything 框架，旨在解决深度研究智能体训练成本高、依赖第三方搜索 API 的瓶颈。DR-Anything 通过预收集网页并在本地构建模拟搜索环境，替代实时网络抓取，使训练过程可控且可复现。仅用 4B 参数且无蒸馏的 DR-Tulu2-4B 在 10 项基准测试中的 9 项上达到开放智能体最先进水平。其平均准确率比最强开放基线 Tongyi DeepResearch 高 9.7 分，比基于 120B 参数的 Nemotron 3 Super 构建的智能体高 8 分以上。实验表明，模拟环境训练可无缝迁移至实时网络搜索，单次训练运行原本需约 5,000 美元搜索费用，现通过本地化环境消除该成本。",
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "section": "🤖 Agent & 工具",
+    "review": "将单次训练约 5,000 美元的搜索成本直接归零，不仅解决了依赖第三方 API 的瓶颈，更让深度研究智能体的训练从“烧钱”转向了可复现的工程化路径。",
     "source_text": "",
     "source_text_status": "",
-    "highlight": "263亿参数的Eka-1模型",
+    "highlight": "000 美元搜索费用",
     "highlights": [
-      "263亿参数的Eka-1模型"
+      "000 美元搜索费用"
     ],
-    "image_url": "https://techcrunch.com/wp-content/uploads/2026/11/soket-ai-co-founders.jpg?resize=1200,800"
-  },
-  {
-    "title": "Aries Global获General Catalyst 5亿美元非稀释融资",
-    "summary": "英国AI整合初创公司Aries Global从General Catalyst的Customer Value Fund（CVF）获得5亿美元非稀释增长融资。该公司由前L Catterton合伙人Michael Mitterlehner和前Snowflake高管Thibaut Ceyrolle创立，通过收购成熟的B2B软件公司并嵌入AI工程师来提升产品与盈利能力。Aries已收购包括法国安全软件公司IS Decisions在内的10多家企业，此前目标多为年经常性收入（ARR）1500万至2000万美元的公司。此次融资旨在支持其收购规模更大的标的，目前正洽谈一家ARR达2.5亿美元的公司。与Bending Spoons等通过削减成本提升利润的“收购-修复-持有”模式不同，Aries强调通过加速收入增长来改善现金流。CVF通常以分享新客户收入为条件融资销售支出，但在Aries案例中，基金通过分享被收购业务产生的收入来资助其收购活动。",
-    "url": "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/",
-    "section": "💰 商业&融资",
-    "review": "从千万级标的跃升至2.5亿美元ARR的收购，标志着AI整合策略从“修补”转向“规模化吞并”，但高估值标的的AI嵌入难度与整合风险将呈指数级上升。",
-    "source_text": "",
-    "source_text_status": "",
-    "highlight": "正洽谈一家ARR达2.5亿美元的公司",
-    "highlights": [
-      "正洽谈一家ARR达2.5亿美元的公司"
-    ],
-    "image_url": "https://techcrunch.com/wp-content/uploads/2026/11/Thibaut-and-Michael-Aries.jpg?resize=1200,800"
-  },
-  {
-    "title": "Google与Molecule.one利用AI自主发现新化学反应",
-    "summary": "Google DeepMind与Molecule.one合作，利用AI系统Gemini 4 Argon和Maria平台，在一个月内自主识别出具有商业价值的化学领域，设计并执行了自动化实验。该实验室专为AI模型构建，旨在让AI主导科研流程。此前，2023年UC Berkeley和CMU的AI实验室需人类提供初始想法，而此次AI不仅提出假设，还完成了从实验设计到结果分析的大部分工作。虽然仍需人类协助，但这一进展显著减少了人工劳动，展示了自动化实验室在加速药物研发和材料科学发现方面的潜力，可能重塑价值1.5万亿美元的制药行业。",
-    "url": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/",
-    "section": "💡 前沿研究",
-    "review": "AI主导全流程虽加速研发，但“仍需人类协助”表明其尚未完全独立，商业化落地仍受限于自动化实验的通用性与可靠性。",
-    "source_text": "",
-    "source_text_status": "",
-    "highlight": "可能重塑价值1.5万亿美元的制药行业",
-    "highlights": [
-      "可能重塑价值1.5万亿美元的制药行业"
-    ],
-    "image_url": "https://techcrunch.com/wp-content/uploads/2026/11/GettyImages-2288910327.jpeg?resize=1200,800"
-  },
-  {
-    "title": "Google 调整 AI 训练政策，允许用户单独关闭搜索历史用于模型训练",
-    "summary": "Google 宣布调整此前备受争议的 AI 训练政策，将用户搜索历史与 AI 模型训练授权解耦。此前，若用户未完全关闭搜索历史，Google 即可利用其搜索、地图、购物、航班、酒店、新闻及翻译等服务的数据训练 AI 模型。虽然旧政策提供退出选项，但并非独立控制，导致用户面临“全有或全无”的选择。新政策允许用户在保留搜索历史记录和访问权限的同时，单独选择是否允许 Google 使用其“未来在搜索服务中的活动”来训练生成式 AI 模型。该设置将在未来数月内全球推出。此次调整发生在电子前沿基金会（EFF）和美国消费者联合会等机构批评该政策加重消费者数据保护负担之后，也紧随 Migliaccio & Rathod LLP 律所于 8 月 26 日发起的调查。该调查旨在审查 Google 是否在用户未明确知情或同意的情况下，使用其图像、文件、音频、视频等媒体数据训练或改进生成式 AI 模型。",
-    "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
-    "section": "📜 政策 & 监管",
-    "review": "从“全有或全无”的强制捆绑到允许单独解耦，Google 在舆论压力下终于承认了用户数据授权的颗粒度不应被粗暴简化。",
-    "source_text": "",
-    "source_text_status": "",
-    "highlight": "导致用户面临“全有或全无”的选择",
-    "highlights": [
-      "导致用户面临“全有或全无”的选择"
-    ],
-    "image_url": "https://techcrunch.com/wp-content/uploads/2019/10/google-search-app-ios.jpg?resize=1200,644"
-  },
-  {
-    "title": "Nvidia 增设高管职位并强制非美客户使用监控软件以加强芯片管控",
-    "summary": "Nvidia 宣布设立首席合规官和首席安全官等 C 级职位，并强制所有非美国 neocloud 客户部署 Fleet Intelligence 软件。该开源监控程序于 5 月推出，用于追踪 GPU 活动、识别瓶颈及提供实时完整性数据，以便监管机构验证 GPU 位置。Nvidia 强调，该软件不直接向公司传输数据，也无法单方面识别走私库存，旨在配合美国商务部工业与安全局（BIS）执行出口管制。此举发生在黄仁勋复任 CEO 后，此前其被曝与曾购买 GPU 且据称联系中国情报机构的前 Megaspeed 高管 Alice Huang 有婚外情，且 Blackwell GPU 被发现位于中国关联数据中心。黄仁勋即将出席国会听证会，回应潜在出口违规问题。",
-    "url": "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/",
-    "section": "💼 行业动态",
-    "review": "Nvidia 将开源监控软件与 BIS 出口管制深度绑定，标志着其合规策略从被动防御转向主动嵌入监管流程，试图在技术层面构建不可逆的合规闭环。",
-    "source_text": "",
-    "source_text_status": "",
-    "highlight": "旨在配合美国商务部工业与安全局（BIS）执行出口管制",
-    "highlights": [
-      "旨在配合美国商务部工业与安全局（BIS）执行出口管制"
-    ],
-    "image_url": "https://techcrunch.com/wp-content/uploads/2026/11/GettyImages-2303769281.jpg?resize=1200,800"
+    "image_url": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/QQq0wmkssD9S-AMbK1H9Q.png"
   }
 ]
