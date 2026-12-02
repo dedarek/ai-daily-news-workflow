@@ -38,6 +38,8 @@ from prompt_loader import prompt_template as prompt_template_from_file
 from prompt_loader import render_prompt as render_prompt_from_file
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / 'docs' / 'ui-previews' / 'scripts'))
+from build_previews import build_plan_1_aligned
 SKILL_DIR = REPO_ROOT / 'skill'
 NEWS_PROMPTS_FILE = SKILL_DIR / 'references' / 'news-prompts.md'
 PODCAST_PROMPTS_FILE = SKILL_DIR / 'references' / 'podcast-prompts.md'
@@ -1637,109 +1639,25 @@ def render_html(
     digest_summary: str,
     brief: list[dict] | None = None,
 ) -> None:
-    dt = datetime.strptime(issue_date, '%Y-%m-%d')
-    weekdays = '一二三四五六日'
-    display_date = f'{dt.year}年{dt.month}月{dt.day}日 星期{weekdays[dt.weekday()]}'
+    datetime.strptime(issue_date, '%Y-%m-%d')
     grouped = {section: [] for section in SECTION_ORDER}
     for article in articles:
-        grouped.setdefault(section_label(article.section), []).append(article)
-
-    parts = [
-        '<!DOCTYPE html>',
-        '<html lang="zh-CN">',
-        '<head>',
-        '<meta charset="UTF-8">',
-        '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
-        f'<title>每日AI热点新闻（博客试运营） — {html.escape(issue_date)}</title>',
-        '<style>@media (max-width:600px){.issue-section{padding-left:14px!important;padding-right:14px!important}.story-body{line-height:1.75!important}}</style>',
-        '</head>',
-        f'<body style="margin:0;padding:0;font-family:{FONT_STACK};background-color:#eef1f5;">',
-        '<table width="100%" cellpadding="0" cellspacing="0" style="padding:24px 0;">',
-        '<tr><td align="center">',
-        '<table width="700" cellpadding="0" cellspacing="0" style="width:100%;max-width:700px;background-color:#ffffff;border:1px solid #c9cdd4;">',
-        f'<tr><td style="background-color:#3b82f6;padding:28px 30px;text-align:center;border-bottom:4px solid #1d4ed8;font-family:{FONT_STACK};">',
-        f'<h1 style="color:#ffffff;margin:0;font-size:22px;font-weight:700;font-family:{FONT_STACK};">📰 每日AI热点新闻（博客试运营）</h1>',
-        f'<p style="color:rgba(255,255,255,0.85);margin:8px 0 0 0;font-size:13px;font-family:{FONT_STACK};">{display_date}</p>',
-        '</td></tr>',
-        f'<tr><td class="issue-section" style="padding:22px 36px 18px;font-family:{FONT_STACK};">',
-    ]
-    if brief:
-        groups = group_brief((section for section, stories in grouped.items() if stories), brief)
-        parts.append(f'<h2 style="font-size:16px;margin:0 0 8px;">30 秒速览 · {len(groups)} 栏</h2>')
-        for index, (section, stories) in enumerate(groups.items(), 1):
-            parts.append(
-                f'<div data-role="brief-section" style="color:#64748b;font-size:12px;">'
-                f'{index:02d} {html.escape(brief_text(section))}</div>'
-            )
-            for item in stories:
-                parts.append(f'<p data-role="brief-item" style="color:#374151;font-size:14px;line-height:1.65;margin:0 0 6px;font-family:{FONT_STACK};">'
-                             f'<strong>{html.escape(item["headline"])}</strong> · {html.escape(item["detail"])}</p>')
-    else:
-        parts.append(f'<p style="color:#374151;font-size:14px;line-height:1.9;margin:0;font-family:{FONT_STACK};">{html.escape(digest_summary)}</p>')
-    parts.append('</td></tr>')
-    for section, section_articles in grouped.items():
-        if not section_articles:
-            continue
-        parts.extend([
-            '<tr><td style="padding:0 36px"><hr style="border:none;border-top:1px solid #e5e7eb;margin:0;"></td></tr>',
-            f'<tr><td class="issue-section" style="padding:22px 36px 26px;font-family:{FONT_STACK};">',
-            f'<h2 style="font-size:16px;font-weight:700;color:#111827;margin:0 0 16px;padding-bottom:8px;border-bottom:2px solid #dbeafe;font-family:{FONT_STACK};">{section_heading_html(section)}</h2>',
-        ])
-        for article in section_articles:
-            escaped_url = html.escape(article.url, quote=True)
-            body_html = render_highlights(article.summary, article.highlight or article.highlights)
-            domain = html.escape(urlparse(article.url).netloc.removeprefix('www.'))
-            review = f'<strong>AI锐评</strong>：{html.escape(article.review)}'
-            is_focus = section == '🔥 今日焦点'
-            card_style = (
-                'margin-bottom:16px;border:1px solid #fca5a5;'
-                if is_focus else
-                'margin-bottom:16px;border:1px solid #e5e7eb;'
-            )
-            cell_style = (
-                'padding:14px 18px;background-color:#ffffff;border-left:4px solid #ef4444;'
-                if is_focus else
-                'padding:14px 18px;background-color:#f8fafc;'
-            )
-            parts.extend([
-                f'<table width="100%" cellpadding="0" cellspacing="0" style="{card_style}">',
-                f'<tr><td style="{cell_style}font-family:{FONT_STACK};">',
-            ])
-            if is_focus:
-                parts.append('<span style="display:inline-block;background-color:#ef4444;color:#ffffff;font-size:11px;padding:2px 10px;font-weight:700;margin-bottom:8px;">焦点</span>')
-            parts.extend([
-                f'<h3 style="font-size:{20 if is_focus else 17}px;font-weight:700;margin:{8 if is_focus else 0}px 0 6px;line-height:1.6;font-family:{FONT_STACK};">',
-                f'<a href="{escaped_url}" style="color:#111827;text-decoration:none;">{html.escape(article.title)}&nbsp;↗</a>',
-                '</h3>',
-            ])
-            if article.image_url:
-                parts.append(
-                    f'<a href="{escaped_url}" title="打开原文" style="text-decoration:none;"><img src="{html.escape(email_image_url(article.image_url), quote=True)}" '
-                    f'alt="{html.escape(article.title, quote=True)}" width="580" '
-                    'style="display:block;width:100%;max-width:580px;height:auto;margin:0 0 10px;border:0;"></a>'
-                )
-            parts.extend([
-                f'<p data-role="news-body" class="story-body" style="font-size:14px;line-height:1.9;color:#374151;margin:0 0 12px;font-family:{FONT_STACK};">{body_html}</p>',
-                f'<table width="100%" cellpadding="0" cellspacing="0"><tr><td style="padding:8px 12px;background-color:#fffbeb;border-left:3px solid #f59e0b;font-family:{FONT_STACK};">',
-                f'<p style="font-size:13px;color:#374151;font-weight:400;margin:0;line-height:1.8;font-family:{FONT_STACK};">{review}</p>',
-                '</td></tr></table>',
-                f'<p style="font-size:11px;margin:8px 0 0;font-family:{FONT_STACK};"><a href="{escaped_url}" style="color:#1D4ED8;text-decoration:underline;">原文 · {domain} ↗</a></p>',
-                '</td></tr></table>',
-            ])
-        parts.append('</td></tr>')
-    parts.extend([
-        f'<tr><td style="padding:20px 36px;text-align:center;background-color:#f8fafc;font-family:{FONT_STACK};">',
-        f'<p style="font-size:12px;color:#9ca3af;margin:0;line-height:1.6;font-family:{FONT_STACK};">',
-        '技术创新中心 · <a href="mailto:TIC@lenovo.com" style="color:#1D4ED8;text-decoration:underline;">TIC@lenovo.com</a>',
-        '</p>',
-        '</td></tr>',
-        '</table>',
-        '</td></tr>',
-        '</table>',
-        '</body>',
-        '</html>',
-    ])
-    output_path.write_text(''.join(parts), encoding='utf-8')
+        grouped.setdefault(section_label(article.section), []).append({
+            'title': article.title,
+            'summary': article.summary,
+            'url': article.url,
+            'domain': urlparse(article.url).netloc.removeprefix('www.'),
+            'review': article.review,
+            'highlights': article.highlights or article.highlight,
+            'image': email_image_url(article.image_url) if article.image_url else None,
+        })
+    page = build_plan_1_aligned({
+        'issue_date': issue_date,
+        'digest_summary': digest_summary,
+        'brief': brief,
+        'sections': [{'title': name, 'items': items} for name, items in grouped.items() if items],
+    })
+    output_path.write_text('\n'.join(line.rstrip() for line in page.splitlines()) + '\n', encoding='utf-8')
 
 
 def encode_reference_audio(path: Path) -> str:

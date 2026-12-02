@@ -40,7 +40,7 @@ Array of article objects:
 }
 ```
 
-`highlights` contains one model-selected excerpt spanning 2–28 characters. `highlight` carries the same excerpt. Render its first occurrence in bold, inheriting the body text color. For older issues with multiple excerpts, prefer `highlight` and otherwise use the first excerpt.
+`highlights` contains 1–3 model-selected excerpts, usually 1–2. Each spans 2–28 characters, and multiple excerpts together cover at most a quarter of the body. `highlight` carries the primary excerpt and is the fallback for older issues. Render the first occurrence of each excerpt in reading order, in bold with the body text color.
 
 ## `podcast-script-YYYY-MM-DD.json`
 

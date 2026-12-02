@@ -5,8 +5,12 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / 'scripts'))
+sys.path.insert(0, str(REPO_ROOT / 'skill' / 'scripts'))
 import run_live_pipeline as pipeline
+import build_content_site
+import send_all
 from news_sources.base import SourceArticle, SourceResult
 from news_sources.collector import merge_round_robin
 
@@ -23,6 +27,10 @@ class EditorialTests(unittest.TestCase):
         self.assertNotIn('🇨🇳', markup)
         self.assertIn('>原文 · techcrunch.com ↗</a>', markup)
         self.assertIn('photo.jpg?resize=1200,800&amp;format=jpeg', markup)
+        with_site = send_all.append_daily_site_link(markup)
+        self.assertLess(with_site.index('data-role="daily-site-entry"'), with_site.index('>国内 AI</h2>'))
+        with_video = build_content_site.insert_video_player_after_summary(markup, 'https://example.org/issue.mp4')
+        self.assertLess(with_video.index('data-role="video-player"'), with_video.index('>国内 AI</h2>'))
 
     def test_brief_strips_emoji_and_normalizes_legacy_finance_label(self):
         article = pipeline.Article('融资', '正文', 'https://example.org/news', '💰 商业 & 融资')
@@ -31,9 +39,10 @@ class EditorialTests(unittest.TestCase):
             output = Path(directory) / 'issue.html'
             pipeline.render_html('2026-12-01', '2026-12-01', [article], output, '', [dict(row, section='💰 商业&融资')])
             page = output.read_text(encoding='utf-8')
-            brief = page.split('30 秒速览 · 1 栏', 1)[1].split('</td></tr>', 1)[0]
-            self.assertIn('01 商业&amp;融资', brief)
-            self.assertIn('融资 5 亿</strong> · 新进展 4.7%', brief)
+            brief = page.split('data-role="summary-section"', 1)[1].split('</td></tr>', 1)[0]
+            self.assertIn('1 栏', page)
+            self.assertIn('商业&amp;融资', brief)
+            self.assertIn('融资 5 亿</strong><span style="color:#6B7280;"> · </span>新进展 4.7%', brief)
             self.assertFalse(any(symbol in brief for symbol in ('💰', '📢', '🇨🇳', '👩', '1️⃣')))
             self.assertIn('💰 商业&amp;融资</h2>', page)
         self.assertEqual(pipeline.normalize_section_label(article.section), '💰 商业&融资')
@@ -75,8 +84,9 @@ class EditorialTests(unittest.TestCase):
             markup = path.read_text(encoding='utf-8')
             self.assertEqual(markup.count('data-role="brief-item"'), len(rows))
             self.assertEqual(markup.count('data-role="brief-section"'), len(set(sections)))
-            self.assertIn('30 秒速览 · 8 栏', markup)
+            self.assertIn('>8 栏<', markup)
             self.assertEqual(markup.count('<p data-role="news-body"'), len(articles))
+            self.assertIn('AI SIGNAL INDEX', markup)
 
     def test_source_image_survives_short_source_text_and_is_escaped_in_email(self):
         source = pipeline.Article('一张图', '来源摘要', 'https://example.org/news/item', pipeline.SECTION_ORDER[0])
@@ -190,18 +200,20 @@ class EditorialTests(unittest.TestCase):
                 self.assertIn('&lt;模型&gt;', markup)
                 if expected:
                     self.assertIn('>A&amp;B</strong>', markup)
-                self.assertIn('>技术创新中心 · <a href="mailto:TIC@lenovo.com"', markup)
+                self.assertIn('技术创新中心 · <a href="mailto:TIC@lenovo.com"', markup)
         for invalid in [None, ['重点'], '字' * 29, '字']:
             self.assertEqual(pipeline.validated_highlights('字' * 50, invalid), [])
 
-    def test_only_primary_highlight_is_rendered(self):
-        body = '方法是使用 A&B，结论仅限于<样本>。' + '正文的其他部分。' * 4
+    def test_highlights_keep_primary_and_render_at_most_three_in_reading_order(self):
+        body = '方法是使用 A&B，结论仅限于<样本>。' + '正文的其他部分。' * 8
         article = pipeline.Article('标题', body, 'https://example.org/a', pipeline.SECTION_ORDER[0])
-        article.set_highlights({'highlights': ['<样本>', 'A&B', '正文的其他部分']})
-        self.assertEqual(article.highlights, ['<样本>'])
+        article.set_highlights({'highlights': ['<样本>', 'A&B', '正文的其他部分', '方法是使用']})
+        self.assertEqual(article.highlights, ['<样本>', 'A&B', '正文的其他部分'])
         self.assertEqual(article.highlight, '<样本>')
         markup = pipeline.render_highlights(body, article.highlights)
-        self.assertEqual(markup.count('data-role="news-highlight"'), 1)
-        self.assertIn('A&amp;B，结论仅限于<strong ', markup)
+        self.assertEqual(markup.count('data-role="news-highlight"'), 3)
+        self.assertIn('A&amp;B</strong>，结论仅限于<strong ', markup)
         self.assertIn('>&lt;样本&gt;</strong>', markup)
         self.assertEqual(pipeline.validated_highlights(body, ['不是原文', 'A&B']), [])
+        self.assertEqual(pipeline.validated_highlights(body, ['<样本>', '样本', 'A&B']), ['<样本>', 'A&B'])
+        self.assertEqual(pipeline.validated_highlights('甲乙，丙丁。', ['甲乙', '丙丁']), ['甲乙'])

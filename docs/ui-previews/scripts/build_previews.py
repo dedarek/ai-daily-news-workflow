@@ -45,13 +45,13 @@ SEC_PALETTE = {
 SWISS_PALETTE = {
     '🔥 今日焦点': ('FOCUS', '今日焦点', '#FF3B30', '#FFF1F0', '#FFE8E6', '#FECDD3'),
     '🚀 产品发布': ('SHIP', '产品发布', '#0052FF', '#EEF4FF', '#E4EEFF', '#BFDBFE'),
-    '💼 行业动态': ('MARKET', '行业动态', '#0F766E', '#F0FDFA', '#DCFCE7', '#99F6E4'),
+    '💼 行业动态': ('INDUSTRY', '行业动态', '#956000', '#FFFAEF', '#FFF4DB', '#E9D4A1'),
     '📜 政策 & 监管': ('POLICY', '政策监管', '#6D28D9', '#F5F3FF', '#EDE9FE', '#DDD6FE'),
-    '💡 前沿研究': ('PAPER', '前沿研究', '#0284C7', '#F0F9FF', '#E0F2FE', '#BAE6FD'),
-    '🔓 开源热榜': ('OSS', '开源热榜', '#059669', '#ECFDF5', '#DDF7EC', '#A7F3D0'),
+    '💡 前沿研究': ('RESEARCH', '前沿研究', '#AD3268', '#FFF4F8', '#FBE5EE', '#EAC0D2'),
+    '🔓 开源热榜': ('OSS', '开源热榜', '#48833D', '#F4FAF2', '#E7F3E3', '#C5DEC0'),
     '🤖 Agent & 工具': ('AGENT', '智能工具', '#4338CA', '#EEF2FF', '#E2E8FF', '#C7D2FE'),
-    '💰 商业&融资': ('FUND', '商业&融资', '#176B59', '#F1FAF6', '#E5F4EE', '#BEDDD0'),
-    '🇨🇳 国内 AI': ('CN', '国内 AI', '#8A402D', '#FFF6F1', '#FCECE5', '#E9C8BD'),
+    '💰 商业&融资': ('BUSINESS', '商业&融资', '#176B59', '#F1FAF6', '#E5F4EE', '#BEDDD0'),
+    '🇨🇳 国内 AI': ('CN AI', '国内 AI', '#8A402D', '#FFF6F1', '#FCECE5', '#E9C8BD'),
 }
 
 
@@ -159,10 +159,7 @@ def make_aligned_banners() -> None:
 
 
 def highlight_body(item: dict) -> str:
-    markup = render_highlights(item['summary'], item.get('highlight') or item['highlights'])
-    if 'data-role="news-highlight"' not in markup:
-        raise ValueError(f'Highlight missing from preview body: {item["url"]}')
-    return markup
+    return render_highlights(item['summary'], item.get('highlights') or item.get('highlight'))
 
 
 def parse_sample(path: Path) -> dict:
@@ -239,8 +236,11 @@ def swiss_calendar_line(issue_date: str) -> str:
 
 
 def brief_copy(stories: list[dict]) -> str:
-    return '<br>'.join(f'<strong style="color:#111827;font-weight:700;">{html.escape(item["headline"])}</strong>'
-                       f'<span style="color:#6B7280;"> · </span>{html.escape(item["detail"])}' for item in stories)
+    return '<br>'.join(
+        f'<span data-role="brief-item"><strong style="color:#111827;font-weight:700;">{html.escape(item["headline"])}</strong>'
+        f'<span style="color:#6B7280;"> · </span>{html.escape(item["detail"])}</span>'
+        for item in stories
+    )
 
 
 def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
@@ -263,9 +263,8 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
         # 注意内部闭合使用 </td>\n</tr> 避免触发流水线 insert_after_summary 对字面量 </td></tr> 的提前匹配
         bullet_rows.append(
             f'<tr>'
-            f'<td class="summary-label" width="110" valign="top" style="width:110px;padding:6px 0;border-right:1px solid #E5E7EB;{b_bottom}white-space:nowrap;font-family:{FONT_STACK};font-size:11px;font-weight:700;line-height:1.5;">'
-            f'<span style="color:#6B7280;">{idx + 1:02d}</span>'
-            f'<span aria-hidden="true" style="display:inline-block;width:16px;height:3px;background-color:{mod_color};vertical-align:middle;margin-left:6px;"></span><br>'
+            f'<td data-role="brief-section" class="summary-label" width="94" valign="top" style="width:94px;padding:6px 0 6px 16px;border-right:1px solid #E5E7EB;{b_bottom}white-space:nowrap;font-family:{FONT_STACK};font-size:11px;font-weight:700;line-height:1.5;">'
+            f'<span aria-hidden="true" style="display:inline-block;width:22px;height:5px;background-color:{mod_color};vertical-align:middle;"></span><br>'
             f'<span style="font-size:14px;color:#111827;">{html.escape(section_name)}</span>'
             f'</td>\n'
             f'<td class="summary-copy" valign="top" style="padding:6px 0 6px 20px;background-color:#FFFFFF;{b_bottom}font-size:14px;line-height:1.7;color:#4B5563;font-family:{FONT_STACK};">'
@@ -275,8 +274,8 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
         )
 
     if not bullet_rows and data.get('digest_summary'):
-        bullet_rows.append(f'<tr><td style="font:14px/1.8 {FONT_STACK};color:#374151;">'
-                           f'{html.escape(data["digest_summary"])}</td></tr>')
+        bullet_rows.append(f'<tr><td style="font-size:14px;line-height:1.8;font-family:{FONT_STACK};color:#374151;">'
+                           f'{html.escape(data["digest_summary"])}\n</td>\n</tr>')
 
     sec_html_parts = []
     num = 0
@@ -443,7 +442,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
   </td></tr>
 
 {swiss_section_header('BRIEF', '30 秒速览', len(groups), '#374151') if groups else swiss_section_header('INTRO', '本期导语', None, '#374151')}
-  <tr><td class="content-pad" style="padding:12px 30px 10px;background-color:#FFFFFF;">
+  <tr><td data-role="summary-section" class="content-pad" style="padding:12px 30px 10px;background-color:#FFFFFF;">
     <table width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;background-color:#FFFFFF;">
       {''.join(bullet_rows)}
     </table>

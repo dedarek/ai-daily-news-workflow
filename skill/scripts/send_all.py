@@ -167,12 +167,12 @@ def public_daily_site_url() -> str:
 def insert_after_summary(html_content: str, block: str) -> str:
     if 'data-role="daily-site-entry"' in html_content:
         return html_content
-    marker = 'padding:22px 36px 18px;'
-    start = html_content.find(marker)
-    if start >= 0:
-        end = html_content.find('</td></tr>', start)
-        if end >= 0:
-            return html_content[:end] + block + html_content[end:]
+    for marker in ('data-role="summary-section"', 'padding:22px 36px 18px;'):
+        start = html_content.find(marker)
+        if start >= 0:
+            end = html_content.find('</td></tr>', start)
+            if end >= 0:
+                return html_content[:end] + block + html_content[end:]
     if '</body>' in html_content:
         return html_content.replace('</body>', block + '</body>')
     return html_content + block
