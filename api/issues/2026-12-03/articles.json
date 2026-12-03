@@ -1,24 +1,24 @@
 [
   {
-    "title": "Amazon 发布 1.1 万亿参数开源模型 Ergo，主打智能体编程",
-    "summary": "Amazon Frontier Model Research 发布首个自研开源权重模型 Ergo。该模型为 1.1 万亿参数 MoE 架构，每 token 激活 55B 参数，支持 1M token 上下文及 128K 最大输出。Ergo 在 Hugging Face 提供下载，支持 vLLM 和 SGLang 自托管，最低需 4 块 NVIDIA GB300 显卡（MXFP4 格式）。在 Amazon 内部基准 FMR-Bench AI SWE 上，Ergo 得分 65.4，领先 Kimi K3.1 Pro 6.8 分；但在公开基准 DeepSWE 上得分为 74.2，低于 Kimi K3.1 Pro 的 77.9。Amazon 称 Ergo 在美国开源权重模型中位列 7 项编程基准之首，但整体表现仍落后于 Kimi K3.1 Pro。模型在 Bedrock 上定价为每百万 token 输入 $1、输出 $3。",
+    "title": "Amazon 发布 1.1T 参数开源权重模型 Ergo，主打智能体编程",
+    "summary": "Amazon Frontier Model Research 发布首个自研开源权重模型 Ergo。该模型为 1.1 万亿参数 MoE 架构，每 token 激活 55B 参数，支持 1M token 上下文。Ergo 在 Hugging Face 开放下载，支持 vLLM 和 SGLang 自托管，也可通过 Bedrock 调用。在 Amazon 内部基准 FMR-Bench AI SWE 上，Ergo 得分 65.4，领先 Kimi K3.1 Pro 6.8 分；但在公开基准 DeepSWE 上得 74.2 分，低于 Kimi K3.1 Pro 的 77.9 分。部署方面，MXFP4 精度最低需 4 块 NVIDIA GB300 GPU。Amazon 称其训练栈在 11 个月内从零构建，预训练 goodput 达 96%。",
     "url": "https://www.marktechpost.com/2026/12/01/amazon-ergo-open-weight-coding-model/",
     "section": "🔥 今日焦点",
-    "review": "Ergo 在自家基准上领先 Kimi K3.1 Pro 6.8 分，却在公开基准 DeepSWE 上以 74.2 落后于对方的 77.9，这种“主场优势”与“客场失利”的反差，揭示了其智能体编程能力在通用场景下的真实短板。",
+    "review": "Ergo 在自家基准上领先 Kimi K3.1 Pro 6.8 分，却在公开基准 DeepSWE 上落后 3.7 分，这种“主场优势”与“客场劣势”的反差，恰恰揭示了当前大模型评测中内部指标与通用能力脱节的尴尬现实。",
     "source_text": "",
     "source_text_status": "",
-    "highlight": "低于 Kimi K3.1 Pro 的 77.9",
+    "highlight": "低于 Kimi K3.1 Pro 的 77.9 分",
     "highlights": [
-      "低于 Kimi K3.1 Pro 的 77.9"
+      "低于 Kimi K3.1 Pro 的 77.9 分"
     ],
     "image_url": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-8989-scaled.png"
   },
   {
     "title": "Google发布Gemini 4 Live实时音频模型，响应速度提升三倍",
-    "summary": "Google发布两款实时音频模型：Gemini 4 Live和Gemini 4 Live Translate。Gemini 4 Live首响时间0.39秒，比前代Gemini 3.8 Live快三倍，支持主动视频功能，能在摄像头画面变化时主动发声。在Tau-Voice 2.0客服基准测试中，其得分79.6%，排名第四，落后于Phonic 1.1、LingX-Live-1和GPT-Live-1 Astra。Gemini 4 Live Translate将70多种语言的实时翻译启动时间缩短至2秒以内，翻译准确率提升。Google测试显示，该模型启动最快（1.83秒），语音匹配度最佳，但翻译延迟（4.81秒）高于前代（4.00秒）和OpenAI GPT-Realtime-Translate（4.43秒）。Gemini 4 Live现已在Gemini应用上线，未来几周将登陆Search Live；翻译功能正在Android和iOS版Google Translate全球推送。两款模型将于12月10日登陆Google AI眼镜，开发者可通过Google AI Studio和Gemini Live API访问。音频输入输出价格维持不变，分别为每百万token 3美元和12美元。",
+    "summary": "Google发布Gemini 4 Live和Gemini 4 Live Translate两款实时音频模型。Gemini 4 Live首字响应时间为0.39秒，比前代Gemini 3.8 Live快三倍，支持在摄像头画面变化时主动发声。在Artificial Analysis的Tau-Voice 2.0客服基准测试中，其得分79.6%，排名第四，落后于Phonic 1.1、LingX-Live-1和GPT-Live-1 Astra。Gemini 4 Live Translate将70多种语言的实时翻译启动时间缩短至2秒以内，在Google自测中结合翻译质量与低延迟表现最佳，但翻译延迟4.81秒高于前代。Gemini 4 Live现已在Gemini应用上线，Translate将在Android和iOS版Google Translate全球推送。音频输入输出价格维持不变，分别为每百万token 3美元和12美元。",
     "url": "https://the-decoder.com/google-launches-real-time-audio-models-gemini-4-live-and-gemini-4-live-translate/",
     "section": "🚀 产品发布",
-    "review": "首响0.39秒、比前代快三倍，Google用极致的低延迟重新定义了实时交互的底线，尽管在客服基准中仅排第四，但速度优势足以让其在多模态竞争中占据先机。",
+    "review": "首字响应0.39秒且较前代提速三倍，Google用硬指标坐实了实时交互的“快”字，但翻译延迟不降反升的短板也暴露了技术权衡的局限。",
     "source_text": "",
     "source_text_status": "",
     "highlight": "比前代Gemini 3.8 Live快三倍",
@@ -28,134 +28,148 @@
     "image_url": "https://the-decoder.com/wp-content/uploads/2026/09/gemini_voice_audio.png"
   },
   {
-    "title": "桑德斯在参议院宣布AI为“国家紧急状态”，呼吁立法暂停先进AI",
-    "summary": "12月2日，美国参议员伯尼·桑德斯在参议院发表演讲，正式宣布人工智能为“国家紧急状态”。他警告称，当前AI产品正缺乏基本安全保障被开发和部署，可能导致人类灭绝。桑德斯引用了Yoshua Bengio和Geoffrey Hinton等AI先驱的观点，指出该技术有显著几率消除或严重损害人类。他还提及OpenAI、Anthropic等公司高管近期表示需放缓AI发展。桑德斯计划在未来几周推动立法，以暂停先进AI并禁止超级智能。此举正值Nvidia CEO黄仁勋就AI芯片流向中国等问题接受国会质询之际。",
-    "url": "https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/",
-    "section": "📜 政策 & 监管",
-    "review": "将AI定性为“国家紧急状态”并关联“人类灭绝”风险，极大提升了立法暂停先进AI的政治紧迫性。此举可能加速监管落地，但也可能引发科技界对过度干预的强烈反弹。",
-    "source_text": "",
-    "source_text_status": "",
-    "highlight": "正式宣布人工智能为“国家紧急状态”",
-    "highlights": [
-      "正式宣布人工智能为“国家紧急状态”",
-      "可能导致人类灭绝"
-    ],
-    "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2304067595.jpg?resize=1200,800&format=jpeg"
-  },
-  {
-    "title": "DeepMind 开源 CellGemma：单 GPU 预测细胞对药物及免疫信号的响应",
-    "summary": "Google DeepMind 发布开源模型 CellGemma，旨在通过计算模拟预测人类细胞对药物、细胞因子及 CRISPR 基因编辑的反应，无需进行物理湿实验。该模型基于 Gemma 4 E4B 构建，体积仅为前代 27B 细胞分析模型的六分之一，训练数据涵盖超过 5.64 亿个细胞状态，且可在单张 GPU 上运行，降低了学术实验室的使用门槛。CellGemma 为近 2 万个人类基因分配独立 token，仅预测偏离平均值的基因活性。在超过 100 万次模拟中，研究者利用该模型发现能增加甲状腺癌细胞表面 GPNMB 蛋白的药物，使原本耐药的肿瘤细胞对 CAR-T 免疫疗法重新敏感。CellGemma 采用 Apache 2.0 许可，已在 Hugging Face、Google Colab 和 Google AI Studio 上线。",
-    "url": "https://the-decoder.com/google-deepminds-new-ai-maps-active-human-genes-to-predict-how-drugs-and-immune-signals-alter-cell-behavior/",
-    "section": "💡 前沿研究",
-    "review": "模型体积大幅缩减至前代六分之一并支持单卡运行，显著降低了生物计算门槛；但在模拟中发现逆转耐药的案例，仍需警惕计算预测与真实湿实验验证之间的差距。",
-    "source_text": "",
-    "source_text_status": "",
-    "highlight": "体积仅为前代 27B 细胞分析模型的六分之一",
-    "highlights": [
-      "体积仅为前代 27B 细胞分析模型的六分之一",
-      "使原本耐药的肿瘤细胞对 CAR-T 免疫疗法重新敏感"
-    ],
-    "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/deepmind_cellgemma.png"
-  },
-  {
     "title": "阿里发布 Qwen-Audio-3.1-Live：全双工语音模型支持边对话边执行后端任务",
-    "summary": "阿里 Qwen 团队发布 Qwen-Audio-3.1-Live，这是一款托管在阿里云上的全双工语音服务。该模型采用“交错双流架构”，将交互分为前景语音层和后台任务层：前景层负责实时听、说及轮次控制，后台层处理复杂推理与工具调用。这种设计允许助手在后台执行任务时继续与用户对话，并在任务完成后整合结果。服务支持自定义后端模型（如 qwen4-max）或接入现有业务 Agent 系统，提供 Responses 和 Client 两种委托模式。官方自报数据显示，其在 FDB-V3 基准测试中 Tool F1 达 92.1，但 pass@1 仅为 58.0，意味着约四成任务首次尝试失败。目前该服务仅在新加坡和北京区域可用，不开放权重，需通过 WebSocket 接入 16 kHz PCM 音频。新加坡地区定价为每秒 0.00071 美元（约每分钟 0.043 美元），低于 OpenAI GPT-Live-1 的每分钟 0.05 美元。目前尚无独立第三方评测及具体延迟数据。",
+    "summary": "阿里 Qwen 团队发布 Qwen-Audio-3.1-Live，这是一款托管在阿里云和新加坡节点的全双工语音服务。该模型采用交错双流架构，前台语音模型负责实时对话与意图识别，后台可配置模型处理复杂推理与工具调用，使助手能在执行任务时保持连续对话。服务支持自定义后端模型及现有业务 Agent 系统，提供 Responses 和 Client 两种委托模式。自测数据显示，其在 FDB-V3 基准上 Tool F1 达 92.1，但 pass@1 仅为 58.0，且目前缺乏独立评测及延迟数据。计费方面，新加坡地区每秒 0.00071 美元，约合每分钟 0.043 美元，低于 OpenAI GPT-Live-1 的每分钟 0.05 美元。该服务仅通过 WebSocket 传输，输入需 16 kHz PCM 音频，最大输入限制为 64K。",
     "url": "https://www.marktechpost.com/2026/12/02/alibaba-qwen-audio-3-1-live-full-duplex-speech-model/",
-    "section": "🇨🇳 国内 AI",
-    "review": "阿里Qwen-Audio-3.1-Live虽以“边聊边干活”的全双工架构和低于OpenAI的定价抢占市场，但官方自报的58.0 pass@1意味着近四成任务首次尝试即失败，在缺乏第三方延迟与稳定性验证前，其“后台执行”的可靠性仍存疑。",
+    "section": "🚀 产品发布",
+    "review": "92.1 的 Tool F1 与 58.0 的 pass@1 存在显著落差，表明模型在复杂任务的一次性成功率上仍有瓶颈。缺乏独立评测和延迟数据使得全双工体验的实际稳定性存疑，企业落地前需自行验证实时性。",
     "source_text": "",
     "source_text_status": "",
-    "highlight": "意味着约四成任务首次尝试失败",
+    "highlight": "pass@1 仅为 58.0",
     "highlights": [
-      "意味着约四成任务首次尝试失败"
+      "pass@1 仅为 58.0",
+      "缺乏独立评测及延迟数据"
     ],
     "image_url": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-8989-3-scaled.png"
   },
   {
-    "title": "Mistral发布首个开源多模态嵌入模型Clipstral",
-    "summary": "法国AI公司Mistral发布其首个开源多模态嵌入模型Mistral Multimodal Embed（内部代号Clipstral）。该模型将图像、视频和文本映射至同一向量空间，支持以句子、照片或视频片段作为查询，并在三种格式间返回检索结果。Clipstral由视觉Transformer、视频编码器和文本模型组成，总参数量12.4亿。它按原始分辨率和宽高比处理图像视频，支持任意长度文本。在37项测试中，其检索表现仅低于参数量达80亿的Qwen3-VL-Embedding。模型在35种额外语言上的表现与英语相当。权重、代码及技术报告以Apache 2.0协议在Hugging Face开放，可在单张Nvidia H100或H200上运行，便于自托管部署。此前Mistral仅通过API提供嵌入模型，Clipstral是其首个开源及多模态嵌入模型。",
+    "title": "Mistral 发布首个开源多模态嵌入模型 Clipstral",
+    "summary": "法国 AI 公司 Mistral 发布了其首个开源多模态嵌入模型 Mistral Multimodal Embed，内部代号为 Clipstral。该模型将图像、视频和文本映射到同一向量空间，支持以句子、照片或视频片段作为查询，并在三种格式间返回结果。Clipstral 由视觉 Transformer、视频编码器和文本模型组成，总参数量为 12.4 亿。它能在原始分辨率和宽高比下处理图像与视频，并支持任意长度的文本。在 37 项基准测试中，Clipstral 的检索表现仅低于参数量达 80 亿的 Qwen3-VL-Embedding。此外，该模型在 35 种非英语语言上的表现与英语相当。Mistral 表示，Clipstral 可在单张 Nvidia H100 或 H200 显卡上运行，权重、代码及技术报告以 Apache 2.0 许可在 Hugging Face 上开放。此前 Mistral 仅通过 API 提供嵌入模型，Clipstral 是其首个开源及多模态嵌入模型。",
     "url": "https://the-decoder.com/mistral-releases-its-first-open-multimodal-embedding-model-and-it-rivals-systems-six-times-its-size/",
-    "section": "🔓 开源热榜",
-    "review": "Mistral终于打破API封闭壁垒，以12.4亿参数的小模型实现多模态嵌入开源，标志着其从纯API服务商向开放生态的关键转折。",
+    "section": "🚀 产品发布",
+    "review": "Mistral 终于打破 API 封闭壁垒，以 12.4 亿参数的轻量级 Clipstral 实现多模态嵌入开源，标志着其从单一文本模型向全栈多模态基础设施的关键跨越。",
     "source_text": "",
     "source_text_status": "",
-    "highlight": "Clipstral是其首个开源及多模态嵌入模型",
+    "highlight": "Clipstral 是其首个开源及多模态嵌入模型",
     "highlights": [
-      "Clipstral是其首个开源及多模态嵌入模型"
+      "Clipstral 是其首个开源及多模态嵌入模型"
     ],
     "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/clipstral-02-overview.jpg"
   },
   {
-    "title": "OpenAI Dots 常驻助手率先登陆欧洲经济区",
-    "summary": "OpenAI 向欧洲经济区、英国及瑞士的付费消费者开放 Dots 常驻式 AI Agent，抢在 Meta Muse 和 Claude Duet 之前落地。与被动响应的 ChatGPT 不同，Dots 在独立云端计算机上持续运行，以只读模式监控邮件、日历等连接服务，仅在出现日程冲突或价格变动等特定事件时主动发起操作。该功能现已覆盖 Plus、Pro 及 Business Standard 套餐，企业版用户可至 2027 年 1 月 13 日免费试用。尽管 Dots 支持通过密码管理器登录，但 ChatGPT Wallet 支付功能仍仅限美国用户，且 1Password 支持目前仅覆盖个人账户。",
-    "url": "https://the-decoder.com/openai-gets-a-head-start-over-meta-and-anthropic-in-bringing-always-on-ai-assistants-to-european-consumers/",
-    "section": "🤖 Agent & 工具",
-    "review": "Dots 的核心竞争力在于从“被动应答”转向“事件驱动”，仅在日程冲突或价格变动时主动介入，这种克制的设计比全天候监控更符合用户预期。",
-    "source_text": "",
-    "source_text_status": "",
-    "highlight": "仅在出现日程冲突或价格变动等特定事件时主动发起操作",
-    "highlights": [
-      "仅在出现日程冲突或价格变动等特定事件时主动发起操作"
-    ],
-    "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/Dots-landscape-scaled.png"
-  },
-  {
-    "title": "黄仁勋闭门听证承认芯片流向中国，遭议员批评",
-    "summary": "Nvidia CEO黄仁勋周二在众议院闭门听证会上作证近12小时。他承认部分Nvidia芯片被转售至中国，这与其2025年宣誓称“无证据显示AI芯片被转售”及听证前声明相悖。面对质询，黄仁勋多次以“不记得”回应关于向Megaspeed销售数量、尽职调查及收入等基础问题。众议院外交事务委员会主席Brian Mast批评其“故意视而不见”，并指出其未披露婚外情等安全许可要求事项。委员会主席John Moolenaar称其对中国间谍威胁“天真”，质疑Nvidia对国家安全重视不足。黄仁勋周四还将出席参议院银行委员会公开作证。",
-    "url": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/",
+    "title": "OpenAI 与 SpaceX 达成新协议，取消对 Cursor 的模型切断计划",
+    "summary": "OpenAI 宣布与 SpaceX 达成新协议，正式取消此前计划于 11 月 12 日切断 Cursor（现更名为 Grok Build）对其模型访问权限的决定。此前，因 SpaceX 收购了 AI 编程产品 Cursor，且 OpenAI 与 SpaceX CEO 马斯克在 2026 年初经历了一场充满争议的诉讼，OpenAI 曾强硬表示将停止支持。新协议不仅保留了 OpenAI 模型在 Grok Build 中的可用性，还扩大了 Astra 模型对更多开发者和企业的访问权限。OpenAI 称该协议加强了对模型及其输出使用的保护，并配合其自身的安全保障措施。尽管双方领导层关系紧张，但考虑到 Cursor 的高人气及 OpenAI 在 IPO 前对收入增长的追求，双方选择维持合作。",
+    "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/",
     "section": "💼 行业动态",
-    "review": "黄仁勋的证词与其2025年宣誓及听证前声明直接矛盾，暴露了Nvidia在出口合规与尽职调查上的重大漏洞。面对基础事实的回避态度不仅削弱了企业信誉，更可能引发更严厉的监管审查与立法限制。",
+    "review": "OpenAI 在 IPO 前夕放弃对抗策略，显示其商业利益已压倒与马斯克的私人恩怨。此举虽保住了 Grok Build 的模型供给，但也暴露了其在面对头部竞品收购时，因营收压力而不得不妥协的脆弱性。",
     "source_text": "",
     "source_text_status": "",
-    "highlight": "承认部分Nvidia芯片被转售至中国",
+    "highlight": "取消此前计划于 11 月 12 日切断 Cursor",
     "highlights": [
-      "承认部分Nvidia芯片被转售至中国",
-      "多次以“不记得”回应"
+      "取消此前计划于 11 月 12 日切断 Cursor",
+      "IPO 前对收入增长的追求"
     ],
-    "image_url": "https://techcrunch.com/wp-content/uploads/2026/09/GettyImages-2294936867.jpg?resize=1200,800&format=jpeg"
+    "image_url": "https://techcrunch.com/wp-content/uploads/2024/12/GettyImages-2188228027_e26224.jpg?resize=1200,917&format=jpeg"
   },
   {
-    "title": "Ora获7500万美元融资，助力网站适配AI智能体",
-    "summary": "旧金山初创公司Ora完成7500万美元融资，投后估值4.35亿美元。本轮由Sequoia和Index领投种子轮，Bessemer领投A轮，Andrew Ng等知名创业者参投。Ora旨在解决AI智能体操作网页时的低效问题，CEO Assaf Elovic称之为“智能体税”。数据显示，智能体在人类设计网页上消耗令牌量是优化后网页的45倍。Ora提供评分工具，帮助商家识别并改进网站对智能体的兼容性，无需重构网站。成立仅六个月，Ora已服务MongoDB、Vercel等客户，超16万家企业使用其评分工具。此外，Ora正与Google、Anthropic、OpenAI及Stripe等合作，制定智能体交互标准。",
+    "title": "桑德斯在参议院宣布AI为“国家紧急状态”，呼吁立法暂停先进AI",
+    "summary": "2026年12月2日，美国参议员伯尼·桑德斯在参议院发表演讲，正式宣布人工智能为“国家紧急状态”。他警告称，AI专家警告该技术可能“消灭全人类”，而国会允许其在缺乏基本安全措施的情况下开发部署。桑德斯引用了约书亚·本吉奥、杰弗里·辛顿等AI先驱的观点，以及Anthropic CEO达里奥·阿莫迪、OpenAI领导层等人近期关于“放慢AI发展速度”的表态，主张通过立法暂停先进AI并禁止超级智能。他提到，今年美国各地有47项与AI数据中心相关的公投，仅1项支持开发的提案通过。桑德斯表示，未来几周将推动相关立法，以控制这一“爆炸性且危险的技术”。",
+    "url": "https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/",
+    "section": "📜 政策 & 监管",
+    "review": "47项公投仅1项通过的数据揭示了公众对AI基础设施扩张的强烈抵触，这与桑德斯推动的“暂停先进AI”立法形成共振，预示监管压力将从舆论转向具体的法律禁令。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "仅1项支持开发的提案通过",
+    "highlights": [
+      "仅1项支持开发的提案通过",
+      "主张通过立法暂停先进AI并禁止超级智能"
+    ],
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2304067595.jpg?resize=1200,800&format=jpeg"
+  },
+  {
+    "title": "克雷数学研究所审查黎曼猜想证明奖金资格",
+    "summary": "克雷数学研究所正在审查一项声称证明黎曼猜想的成果是否符合100万美元奖金资格。该证明由Anthropic数学家Levent Alpöge提出核心思路，AI模型Claude承担了大量推导工作。由于研究所的奖金规则制定于AI普及之前，未涵盖此类人机协作情形，目前无法确定奖金归属Alpöge、Anthropic或双方。规则要求成果发表、等待两年并获领域广泛认可，审查过程可能漫长。此前Lean社区已确认该证明在形式逻辑上正确，但资格审查不代表证明已获最终认可。",
+    "url": "https://the-decoder.com/pre-ai-prize-rules-leave-the-clay-mathematics-institute-unsure-who-gets-1-million-for-the-riemann-proof/",
+    "section": "💡 前沿研究",
+    "review": "现有规则滞后于技术现实，导致核心贡献者（人类或AI）的权益界定陷入法律与逻辑真空。这种制度性模糊不仅影响单一案例的奖金归属，更可能阻碍未来AI深度参与基础科学研究的激励与合规机制建设。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "AI模型Claude承担了大量推导工作",
+    "highlights": [
+      "AI模型Claude承担了大量推导工作",
+      "未涵盖此类人机协作情形"
+    ],
+    "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/clay_institute_riemann.png"
+  },
+  {
+    "title": "DeepMind 开源 CellGemma：单 GPU 预测细胞对药物及免疫信号的响应",
+    "summary": "Google DeepMind 发布开源模型 CellGemma，旨在通过计算机模拟预测人类细胞对药物、细胞因子及 CRISPR 基因编辑的反应，无需进行物理湿实验。该模型基于 Gemma 4 E4B 构建，体积仅为 DeepMind 此前 27B 细胞分析模型的六分之一，在超过 5.64 亿个细胞状态上训练，且可在单张 GPU 上运行，降低了学术实验室的使用门槛。CellGemma 为近 2 万个人类基因分配独立 token，将细胞表示为活跃基因序列，仅预测偏离平均值的基因活性变化。在超过 100 万次模拟中，研究者利用该模型发现能增加甲状腺癌细胞表面蛋白 GPNMB 的药物。GPNMB 作为免疫识别靶点，其表达提升使工程化 CAR-T 细胞在实验室中成功杀伤原本耐药的肿瘤细胞。CellGemma 采用 Apache 2.0 许可证，已在 Hugging Face、Google Colab 和 Google AI Studio 上线。",
+    "url": "https://the-decoder.com/google-deepminds-new-ai-maps-active-human-genes-to-predict-how-drugs-and-immune-signals-alter-cell-behavior/",
+    "section": "💡 前沿研究",
+    "review": "将 5.64 亿细胞状态的预测能力压缩至单张 GPU 可运行，CellGemma 真正打破了生物计算的高门槛，让学术实验室也能低成本探索药物响应。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "且可在单张 GPU 上运行",
+    "highlights": [
+      "且可在单张 GPU 上运行"
+    ],
+    "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/deepmind_cellgemma.png"
+  },
+  {
+    "title": "DeepSeek开源昇腾平台生产推理代码",
+    "summary": "DeepSeek以Apache 2.0协议开放了DeepInfer在华为昇腾平台上的生产推理代码。该方案已承接DeepSeek-V4.1-Flash的真实线上流量。12月1日实测显示，在平均输入约9.84万词元、缓存命中率97.20%的条件下，单流输出速度达每秒137.9词元。",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651077466&idx=1&sn=64b030e7cc4b7fddb26fc361f5f2b81d",
+    "section": "🔓 开源热榜",
+    "review": "DeepSeek将生产级推理代码开源至昇腾平台，实测单流137.9词元/秒的速度，标志着国产算力在长上下文高负载场景下已具备承接真实线上流量的硬实力。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "单流输出速度达每秒137.9词元",
+    "highlights": [
+      "单流输出速度达每秒137.9词元"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "AI2 发布 MolmoWeb 2：基于强化学习的开源视觉网页 Agent",
+    "summary": "AI2 推出 MolmoWeb 2，这是一组基于强化学习（RL）训练的开源视觉网页 Agent，旨在处理长程浏览任务。该系列提供 4B 至 27B 三种规模的模型权重及训练数据，开发者可将其作为基座进行微调。MolmoWeb 2 基于 Qwen3.5 多模态模型构建，在经历两阶段监督微调后，通过 RL 在真实网页环境中进行试错训练。模型依靠模型裁判对完整浏览轨迹的反馈来优化点击、输入等操作，而非单纯模仿演示。这种异步 RL 训练方式使效率提升约三倍。在 Odysseys 基准测试中，27B 模型以 46.0% 的复杂任务完成率超过 Claude Opus 4.6 的 44.5%。此外，该模型在 WebTailBench-Refusals 上拒绝了 95.5% 的有害请求，展现出良好的安全边界。AI2 同时公开了数据生成管道、训练代码及评估工具，为构建自定义 Agent 提供了完整开源方案。",
+    "url": "https://huggingface.co/blog/allenai/molmoweb2",
+    "section": "🤖 Agent & 工具",
+    "review": "MolmoWeb 2 以异步 RL 训练实现效率三倍提升，并在 Odysseys 基准上以 46.0% 的完成率超越 Claude Opus 4.6，证明了强化学习在长程网页任务中的实际效能。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "这种异步 RL 训练方式使效率提升约三倍",
+    "highlights": [
+      "这种异步 RL 训练方式使效率提升约三倍"
+    ],
+    "image_url": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/Tb7Gm0zs0ibw3PsL9fTyU.png"
+  },
+  {
+    "title": "Ora获7500万美元融资，估值4.35亿美元",
+    "summary": "旧金山初创公司Ora完成7500万美元融资，投后估值达4.35亿美元。本轮由红杉资本和Index Ventures领投种子轮，Bessemer领投A轮，Andrew Ng等知名创业者参投。Ora旨在解决AI代理访问网站效率低下的问题，CEO Assaf Elovic称之为“代理税”。内部研究显示，代理在人类设计网站上操作消耗的令牌量是优化网站的45倍。Ora提供评分工具，帮助企业识别并改进网站对AI代理的兼容性，无需重建网站。成立仅六个月，Ora已拥有MongoDB、Vercel等付费客户，超16万家企业使用其评分工具。此外，Ora正与Google、Anthropic、OpenAI及Stripe等合作，制定AI代理与在线服务交互的标准。",
     "url": "https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/",
     "section": "💰 商业&融资",
-    "review": "“智能体税”并非虚言，45倍的令牌消耗差距揭示了当前Web架构与AI交互间的巨大鸿沟，Ora正试图填补这一空白。",
+    "review": "45倍的令牌消耗差异揭示了当前Web架构对AI代理的严重不兼容，直接推高了自动化任务的推理成本。Ora通过标准化评分切入这一痛点，其快速积累的客户量表明市场正急于解决“代理税”问题，但标准制定权仍掌握在巨头手中。",
     "source_text": "",
     "source_text_status": "",
-    "highlight": "智能体在人类设计网页上消耗令牌量是优化后网页的45倍",
+    "highlight": "消耗的令牌量是优化网站的45倍",
     "highlights": [
-      "智能体在人类设计网页上消耗令牌量是优化后网页的45倍"
+      "消耗的令牌量是优化网站的45倍",
+      "超16万家企业使用其评分工具"
     ],
     "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/ora-co-founders.jpg?resize=1200,800&format=jpeg"
   },
   {
-    "title": "Jio与埃森哲合资4.8亿美元进军欧美企业AI市场",
-    "summary": "印度信实集团旗下Jio Platforms与埃森哲宣布成立合资公司，双方各出资2.4亿美元，总额4.8亿美元，旨在开发面向美国和欧洲企业的AI自动化产品。该合资公司预计2027年中至年底开始运营，由前埃森哲首席产品官Senthil Ramani领导。产品将先在信实集团的电信、零售和能源业务中开发测试，再推广至其他客户。在电信领域，计划自动化网络管理和客户服务；在零售领域，覆盖采购、供应链及线上线下业务。产品将运行在客户现有软件系统之上，由工程师与客户团队共同进行集成和测试。埃森哲将利用其全球9000多家客户关系进行销售。双方未披露具体定价模式、所用AI模型或外部客户名单。",
-    "url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/",
-    "section": "💰 商业&融资",
-    "review": "合资方刻意隐瞒底层模型与定价，暗示其竞争力可能依赖埃森哲渠道而非技术壁垒，且先在内部业务测试再对外推广的策略存在市场接受度风险。",
+    "title": "字节跳动智能体获Kaggle膝关节检测竞赛金牌",
+    "summary": "字节跳动Creative AI团队宣布，其自主研究智能体在Kaggle膝关节异常检测竞赛中取得第18名，位列约6400支队伍的前0.3%。该智能体独立完成了从方案选择、代码实现到实验迭代的全过程。参赛前，团队还引导智能体通过实验优化其自身的研究流程。这一结果展示了AI在特定医疗影像分析任务中自主执行科研流程的能力。",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ==&mid=2247524778&idx=2&sn=7089b965cccb2555be5fff9c549a2d3c",
+    "section": "🇨🇳 国内 AI",
+    "review": "前0.3%的排名证实了智能体在特定医疗影像任务中具备闭环科研能力，但“自主”仅限于既定竞赛框架内的执行，尚未证明其能独立定义未知临床问题或处理非结构化数据。",
     "source_text": "",
     "source_text_status": "",
-    "highlight": "双方各出资2.4亿美元",
+    "highlight": "位列约6400支队伍的前0.3%",
     "highlights": [
-      "双方各出资2.4亿美元",
-      "未披露具体定价模式、所用AI模型或外部客户名单"
+      "位列约6400支队伍的前0.3%"
     ],
-    "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/accenture-ceo-julie-sweet-jio-platforms-md-akash-ambani.jpg?resize=1200,800&format=jpeg"
-  },
-  {
-    "title": "Instagram限制未标注的写实AI生成内容推荐",
-    "summary": "Instagram宣布调整政策，要求可能被视为真实照片的AI生成内容必须添加AI披露标签。卡通、数字艺术或仅经轻微修改的内容无需标注。未正确标注的写实AI内容将被限制推荐，不再向新受众展示；反复违规的账号将失去推荐资格。创作者若被误判可申请复核，发布前系统也会检测文件中的AI信号并提前提醒。此外，Instagram推出“Captured with a camera”标签，用于标识经确认由相机拍摄且仅做裁剪、亮度调整等轻微编辑的照片和视频。",
-    "url": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/",
-    "section": "💼 行业动态",
-    "review": "通过限制推荐而非直接删除，Instagram在维持内容生态真实性与避免误伤创作者之间寻求平衡，但“写实”边界的模糊性仍可能导致执行争议。新增相机拍摄标签试图建立信任锚点，却可能加剧AI生成内容与真实摄影之间的对立。",
-    "source_text": "",
-    "source_text_status": "",
-    "highlight": "未正确标注的写实AI内容将被限制推荐",
-    "highlights": [
-      "未正确标注的写实AI内容将被限制推荐",
-      "推出“Captured with a camera”标签"
-    ],
-    "image_url": "https://techcrunch.com/wp-content/uploads/2026/05/instagram-header.jpg?resize=1200,800&format=jpeg"
+    "image_url": ""
   }
 ]
