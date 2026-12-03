@@ -13,9 +13,9 @@ on:
         required: true
         type: boolean
         default: true
-  schedule:
-    # 北京时间(UTC+8)每天(含周末);不回退旧日期
-    - cron: "51 0 * * *"  # 9:51 北京
+  # schedule:  # 暂停自动触发,改为手动执行
+  #   # 北京时间(UTC+8)每天(含周末);不回退旧日期
+  #   - cron: "51 0 * * *"  # 9:51 北京
 
 concurrency:
   group: ai-daily-news-private-delivery
