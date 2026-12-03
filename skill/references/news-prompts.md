@@ -50,16 +50,16 @@ Edit text between markers. Keep placeholder names unchanged.
 ## Cross-day Dedupe Review User Prompt
 
 <!-- prompt:cross_day_dedupe_user:start -->
-逐条比较“今天拟发送”与“此前7天已发送”。即使媒体来源、URL、标题措辞、语言、报道角度或金额小幅更新不同，只要核心主体、动作和对象相同，仍视为同一事件。
+逐条比较“今天拟发送”与“此前7天已发送”。即使媒体来源、URL、标题措辞、语言（如英文原文与中文转述）、报道角度、摘要侧重点或金额/人数小幅更新不同，只要核心主体、核心动作和对象指向同一件事，仍视为同一事件。
 
 只有出现实质性新进展时才可视为新事件，例如正式发布相对于此前传闻、完成交易相对于此前谈判、发布新版本相对于旧版本。单纯换媒体复述、补充分析、价格口径修正或标题改写，不属于新进展。
 
 只输出：
-{"duplicates":[{"current_url":"今天拟发送中的原始URL","previous_url":"此前7天已发送中的原始URL","reason":"为何是同一事件"}]}
+{"duplicates":[{"current_id":"今天拟发送中的id，如C1","previous_id":"此前7天已发送中的id，如P1","reason":"为何是同一事件"}]}
 
 要求：
 - 没有重复时输出 {"duplicates":[]}。
-- URL必须原样复制输入，不能创造或修改。
+- current_id 和 previous_id 必须原样使用输入中的 id，不能创造或修改。
 - 只报告跨天重复，不比较今天内部的新闻。
 
 今天拟发送：

@@ -898,16 +898,29 @@ def review_cross_day_duplicates(
     attempt: int,
     provider_filter: str | None = None,
 ) -> tuple[list[dict[str, str]], dict, str]:
-    current_payload = [
-        {
+    current_payload = []
+    current_by_id: dict[str, str] = {}
+    for index, (source, section) in enumerate(selected, start=1):
+        item_id = f'C{index}'
+        current_by_id[item_id] = source.url
+        current_payload.append({
+            'id': item_id,
             'title': source.title,
             'summary': source.summary,
             'url': source.url,
             'section': section,
-        }
-        for source, section in selected
-    ]
-    recent_payload = flatten_recent_sent(recent_sent)
+        })
+
+    recent_payload = []
+    previous_by_id: dict[str, str] = {}
+    for index, item in enumerate(flatten_recent_sent(recent_sent), start=1):
+        item_id = f'P{index}'
+        previous_by_id[item_id] = item['url']
+        recent_payload.append({
+            'id': item_id,
+            **item,
+        })
+
     prompt = render_prompt_from_file(
         NEWS_PROMPTS_FILE,
         'cross_day_dedupe_user',
@@ -920,7 +933,7 @@ def review_cross_day_duplicates(
 
     usage: dict = {}
     model = ''
-    for review_attempt in range(1, 3):
+    for review_attempt in range(1, 6):
         try:
             result, usage, model = request_deepseek_json(
                 endpoint=endpoint,
@@ -929,11 +942,11 @@ def review_cross_day_duplicates(
                 system_prompt=system_prompt,
                 user_prompt=prompt,
                 task_name=f'cross_day_dedupe_review_{attempt}_{review_attempt}',
-                thinking_enabled=False,
+                thinking_enabled=True,
                 provider_filter=provider_filter,
             )
         except Exception as exc:
-            if review_attempt < 2:
+            if review_attempt < 5:
                 print(
                     'WARN cross_day_dedupe_error_retry '
                     f'attempt={attempt} review_attempt={review_attempt} error={exc}',
@@ -958,8 +971,10 @@ def review_cross_day_duplicates(
                 if not isinstance(item, dict):
                     invalid_items.append(item)
                     continue
-                current_url = str(item.get('current_url', '')).strip()
-                previous_url = str(item.get('previous_url', '')).strip()
+                current_id = str(item.get('current_id', '')).strip()
+                previous_id = str(item.get('previous_id', '')).strip()
+                current_url = current_by_id.get(current_id) or str(item.get('current_url', '')).strip()
+                previous_url = previous_by_id.get(previous_id) or str(item.get('previous_url', '')).strip()
                 reason = clean_text(str(item.get('reason', '')))
                 if current_url not in current_urls or previous_url not in previous_urls or not reason:
                     invalid_items.append(item)
@@ -974,7 +989,7 @@ def review_cross_day_duplicates(
                 })
         if not invalid_items:
             return duplicates, usage, model
-        if review_attempt < 2:
+        if review_attempt < 5:
             print(
                 'WARN cross_day_dedupe_invalid_retry '
                 f'attempt={attempt} review_attempt={review_attempt} '
