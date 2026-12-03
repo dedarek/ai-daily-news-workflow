@@ -300,7 +300,7 @@ def build_message(
     media_kind: str,
 ) -> MIMEMultipart:
     message = MIMEMultipart('mixed', policy=SMTP)
-    message['Subject'] = f'每日AI热点新闻（博客试运营）— {date_str}'
+    message['Subject'] = f'每日AI热点新闻— {date_str}'
     message['From'] = sender
     message['To'] = to_header
 
