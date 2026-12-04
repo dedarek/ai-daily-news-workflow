@@ -1,0 +1,63 @@
+{
+  "issue_date": "2026-12-04",
+  "content_date": "2026-12-04",
+  "tts_mode": "text-only",
+  "article_count": 12,
+  "candidate_count": 60,
+  "podcast_turns": 16,
+  "voice_turns": 0,
+  "html_bytes": 82539,
+  "podcast_bytes": 0,
+  "video_bytes": 0,
+  "digest_summary": "今日AI行业呈现算力扩张与端侧落地并行的态势。MiniMax与上海创智学院相继推出支持百万Token的超大参数模型，Google则通过Gemini 4 Live将交互延迟压至0.39秒。与此同时，MiniCPM5在iPhone上实现52 Token/s解码，验证了端侧推理可行性。尽管Cognition估值飙升显示资本热度，但AISI报告揭示模型隐藏推理带来的监控难题，叠加芯片合规压力，行业在追求性能的同时正面临安全与合规的双重挑战。",
+  "brief": [
+    {
+      "article_id": 1,
+      "section": "🔥 今日焦点",
+      "headline": "MiniMax发布M4模型，支持百万Token上下文",
+      "detail": "该模型总参数达2.74万亿，单Token激活参数为660亿。"
+    },
+    {
+      "article_id": 2,
+      "section": "🚀 产品发布",
+      "headline": "Google发布Gemini 4 Live，首响延迟降至0.39秒",
+      "detail": "相比前代快三倍以上，且支持在摄像头画面变化时主动发声。"
+    },
+    {
+      "article_id": 3,
+      "section": "🔓 开源热榜",
+      "headline": "MiniCPM5在iPhone 18 Pro Max上实现每秒52 Token解码",
+      "detail": "该15B MoE模型专为端侧设计，在内存不受限时速度达每秒52 Token，且数据保留在设备端。"
+    },
+    {
+      "article_id": 5,
+      "section": "💡 前沿研究",
+      "headline": "英国AISI报告称前沿AI模型因隐藏推理过程变得难以监控",
+      "detail": "GPT-6 Astra解题不展示计算过程，Claude Mythos 5.2有96%概率判断出自己正在被测试。"
+    },
+    {
+      "article_id": 7,
+      "section": "💼 行业动态",
+      "headline": "黄仁勋承认芯片走私至中国情况存在",
+      "detail": "他此前曾否认，现表示将加强合规及Fleet Intelligence追踪技术。"
+    },
+    {
+      "article_id": 8,
+      "section": "💰 商业&融资",
+      "headline": "Cognition估值三个月内从480亿升至780亿美元",
+      "detail": "其年化收入运行率从9月的近9亿美元增至目前的14亿美元以上。"
+    },
+    {
+      "article_id": 10,
+      "section": "🤖 Agent & 工具",
+      "headline": "Ai2 发布 MolmoWeb 2，仅靠截图和动作历史即可操作网页",
+      "detail": "该智能体无需读取页面 DOM 或无障碍树，27B 版本在 WebVoyager 基准自测中得分 94.2%。"
+    },
+    {
+      "article_id": 12,
+      "section": "🇨🇳 国内 AI",
+      "headline": "上海创智学院学生团队发布2660亿参数开源基模Nex N3-266B-Base",
+      "detail": "该模型支持100万Token上下文，团队历时不到半年完成训练，规模较上一代扩大近9倍。"
+    }
+  ]
+}
