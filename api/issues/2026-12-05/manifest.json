@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "status": "ready",
+  "created_at": "2026-12-05T06:08:33.264379+00:00",
+  "quality": {
+    "deterministic": "pass",
+    "agent_review": "not_run"
+  },
+  "pipeline_report": {
+    "issue_date": "2026-12-05",
+    "content_date": "2026-12-05",
+    "tts_mode": "text-only",
+    "article_count": 11,
+    "candidate_count": 60,
+    "podcast_turns": 21,
+    "voice_turns": 0,
+    "html_bytes": 72058,
+    "podcast_bytes": 0,
+    "video_bytes": 0,
+    "digest_summary": "开源模型正加速向消费级硬件下沉，阿里Qwen4与MiniMax M4分别通过量化和SSD卸载技术，在单卡及国产芯片上实现高效推理。与此同时，Agent基础设施聚焦安全与效率，谷歌推出沙箱隔离引擎，腾讯架构显著降低长程任务成本。行业层面，Nvidia因内控缺陷申请财报延期，凸显头部厂商在高速扩张下的合规风险。",
+    "brief": [
+      {
+        "article_id": 1,
+        "section": "🔥 今日焦点",
+        "headline": "阿里开源 Qwen4-35B-A3B，单张 24GB 显卡即可运行",
+        "detail": "该模型采用 Apache 2.0 许可，4-bit 量化后仅需约 20.5GB 显存，支持本地部署。"
+      },
+      {
+        "article_id": 2,
+        "section": "🚀 产品发布",
+        "headline": "MiniMax 发布 M4：2.74T 参数开源 MoE 模型，通过 SSD 卸载 KV 缓存突破显存限制",
+        "detail": "该模型将 KV 缓存卸载至 SSD，在华为 Ascend 950DT 上实现每芯片 1589 tokens/s 的推理速度。"
+      },
+      {
+        "article_id": 5,
+        "section": "💼 行业动态",
+        "headline": "Nvidia因内控缺陷申请10-Q延期，正调查黄仁勋及前高管",
+        "detail": "公司承认高管未设合规基调致重大缺陷，警告修复前财报可能出错。"
+      },
+      {
+        "article_id": 9,
+        "section": "💡 前沿研究",
+        "headline": "腾讯发布Apexio架构，长程任务成功率达95%",
+        "detail": "真机测试中，该架构较固定轮询基线降低74%的认知成本。"
+      },
+      {
+        "article_id": 11,
+        "section": "🤖 Agent & 工具",
+        "headline": "谷歌发布 Agent Compute Engine，计划数月内推出预览版",
+        "detail": "该服务通过微虚拟机沙箱隔离运行智能体，并将凭证置于沙箱外按需注入。"
+      }
+    ]
+  },
+  "published_artifacts": {
+    "index": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-05/index.json",
+    "candidate_articles": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-05/candidate-news.json",
+    "articles": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-05/articles.json",
+    "podcast_script": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-05/podcast-script.json",
+    "podcast_script_text": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-05/podcast-script.txt",
+    "podcast_dialogue_text": "https://dedarek.github.io/ai-daily-news-workflow/podcast-dialogue/2026-12-05.txt",
+    "podcast_moss_input": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-05/podcast-moss-input.txt",
+    "voice": null,
+    "voice_timeline": null,
+    "html": "https://dedarek.github.io/ai-daily-news-workflow/html/2026-12-05.html",
+    "audio": null,
+    "video": null,
+    "pipeline_report": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-05/pipeline-report.json"
+  }
+}
