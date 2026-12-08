@@ -58,8 +58,8 @@ def configured_sections() -> list[str]:
 
 SECTION_ORDER = configured_sections()
 SECTION_BY_NAME = {section.split(' ', 1)[-1]: section for section in SECTION_ORDER}
-DEFAULT_LLM_BASE_URL = 'https://aicloud-app.lenovo.com.cn/qwen38-27b/v1'
-DEFAULT_LLM_MODELS = 'qwen38-27b'
+DEFAULT_LLM_BASE_URL = 'https://aicloud-app.lenovo.com.cn/qwen38-flash-next/v1'
+DEFAULT_LLM_MODELS = 'qwen3.8-flash-next'
 DEFAULT_VIDEO_API_BASE_URL = 'http://8.137.39.142:1234/api'
 DEFAULT_VIDEO_API_TOKEN = 'lenovo-ssg-aics-tsd-tic-cd'
 DEFAULT_VIDEO_API_TITLE = 'AI热点新闻'
