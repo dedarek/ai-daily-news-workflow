@@ -24,6 +24,21 @@ class FakeResponse(io.BytesIO):
 
 
 class LlmProviderTests(unittest.TestCase):
+    def test_extract_json_object_accepts_literal_newline_in_string(self) -> None:
+        result = pipeline.extract_json_object('{"body": "第一行\n第二行"}')
+
+    self.assertEqual(result, {'body': '第一行\n第二行'})
+
+    def test_extract_json_object_accepts_trailing_comma(self) -> None:
+        result = pipeline.extract_json_object('{"body": "正文",}')
+
+    self.assertEqual(result, {'body': '正文'})
+
+    def test_extract_json_object_accepts_normal_json(self) -> None:
+        result = pipeline.extract_json_object('{"body": "正常正文"}')
+
+    self.assertEqual(result, {'body': '正常正文'})
+    
     def test_selection_normalizes_section_labels_and_validates_focus(self) -> None:
         candidate_map = {
             f'https://example.test/{index}': pipeline.Article(
