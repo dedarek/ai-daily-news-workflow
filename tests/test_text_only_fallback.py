@@ -164,7 +164,7 @@ class TextOnlyFallbackTests(unittest.TestCase):
                     '--site-dir',
                     str(site),
                     '--base-url',
-                    'https://example.github.io/ai-daily-news-workflow',
+                    'https://dedarek.github.io/ai-daily-news-workflow',
                 ],
                 capture_output=True,
                 text=True,

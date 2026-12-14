@@ -40,16 +40,28 @@ class LlmProviderTests(unittest.TestCase):
         self.assertEqual(result, {'body': '正常正文'})
 
     def test_extract_json_object_repairs_unescaped_quotes_in_string(self) -> None:
-            result = pipeline.extract_json_object(
-                '{"body":"Codex和Responses API中引入"持续模式"，允许配置"}'
-            )
+        result = pipeline.extract_json_object(
+            '{"body":"Codex和Responses API中引入"持续模式"，允许配置"}'
+        )
 
-            self.assertEqual(result, {'body': 'Codex和Responses API中引入"持续模式"，允许配置'})
+        self.assertEqual(result, {'body': 'Codex和Responses API中引入"持续模式"，允许配置'})
 
     def test_extract_json_object_preserves_escaped_quotes_and_sequences(self) -> None:
-                result = pipeline.extract_json_object(r'{"body":"已转义的\"引号\"和\n换行"}')
+        result = pipeline.extract_json_object(r'{"body":"已转义的\"引号\"和\n换行"}')
 
         self.assertEqual(result, {'body': '已转义的"引号"和\n换行'})
+
+    def test_extract_json_object_repairs_ci_log_sample(self) -> None:
+        content = ('{"title":"OpenAI发布GPT-6.3 Astra","body":"OpenAI正式发布。'
+                   'Codex和Responses API中引入"持续模式"，允许模型对单个请求持续推理数小时，'
+                   '在高难度数学问题上得分从67"}')
+        result = pipeline.extract_json_object(content)
+
+        self.assertEqual(
+            result['body'],
+            'OpenAI正式发布。Codex和Responses API中引入"持续模式"，允许模型对单个请求持续推理数小时，'
+            '在高难度数学问题上得分从67',
+        )
 
     def test_selection_normalizes_section_labels_and_validates_focus(self) -> None:
         candidate_map = {
