@@ -38,7 +38,19 @@ class LlmProviderTests(unittest.TestCase):
         result = pipeline.extract_json_object('{"body": "正常正文"}')
 
         self.assertEqual(result, {'body': '正常正文'})
-    
+
+    def test_extract_json_object_repairs_unescaped_quotes_in_string(self) -> None:
+            result = pipeline.extract_json_object(
+                '{"body":"Codex和Responses API中引入"持续模式"，允许配置"}'
+            )
+
+            self.assertEqual(result, {'body': 'Codex和Responses API中引入"持续模式"，允许配置'})
+
+    def test_extract_json_object_preserves_escaped_quotes_and_sequences(self) -> None:
+                result = pipeline.extract_json_object(r'{"body":"已转义的\"引号\"和\n换行"}')
+
+        self.assertEqual(result, {'body': '已转义的"引号"和\n换行'})
+
     def test_selection_normalizes_section_labels_and_validates_focus(self) -> None:
         candidate_map = {
             f'https://example.test/{index}': pipeline.Article(
