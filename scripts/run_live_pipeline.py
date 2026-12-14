@@ -509,7 +509,44 @@ def extract_json_object(text: str) -> dict:
             return json.loads(json_text, strict=False)
         except json.JSONDecodeError:
             without_trailing_commas = re.sub(r',(\s*[}\]])', r'\1', json_text)
-            return json.loads(without_trailing_commas, strict=False)
+            try:
+                return json.loads(without_trailing_commas, strict=False)
+            except json.JSONDecodeError:
+                repaired: list[str] = []
+                in_string = False
+                index = 0
+                while index < len(without_trailing_commas):
+                    char = without_trailing_commas[index]
+                    if not in_string:
+                        repaired.append(char)
+                        if char == '"':
+                            in_string = True
+                        index += 1
+                        continue
+                    if char == '\\':
+                        repaired.append(char)
+                        if index + 1 < len(without_trailing_commas):
+                            repaired.append(without_trailing_commas[index + 1])
+                            index += 2
+                        else:
+                            index += 1
+                        continue
+                    if char == '"':
+                        lookahead = index + 1
+                        while (lookahead < len(without_trailing_commas)
+                               and without_trailing_commas[lookahead].isspace()):
+                                   lookahead += 1
+                                if (lookahead == len(without_trailing_commas)
+                                    or without_trailing_commas[lookahead] in ',}]:'):
+                                        repaired.append(char)
+                                        in_string = False
+                        else:
+                            repaired.append('\"')
+                        index += 1
+                        continue
+                    repaired.append(char)
+                    index += 1
+                return json.loads(''.join(repaired), strict=False)
 
 
 def normalize_bearer_token(raw: str) -> str:
