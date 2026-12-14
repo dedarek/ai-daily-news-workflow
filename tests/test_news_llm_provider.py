@@ -245,6 +245,14 @@ class LlmProviderTests(unittest.TestCase):
             endpoint, _models = pipeline.llm_config()
         self.assertEqual(endpoint, pipeline.DEFAULT_LLM_BASE_URL)
 
+    def test_lenovo_base_url_strips_chat_completions_suffix(self) -> None:
+        env = {
+            'LENOVO_LLM_BASE_URL': 'https://lenovo.test/v1/chat/completions',
+        }
+        with patch.dict(pipeline.os.environ, env, clear=True):
+            endpoint, _models = pipeline.llm_config()
+        self.assertEqual(endpoint, 'https://lenovo.test/v1')
+
 
 if __name__ == '__main__':
     unittest.main()
