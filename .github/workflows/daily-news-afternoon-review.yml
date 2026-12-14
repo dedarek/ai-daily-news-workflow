@@ -92,6 +92,7 @@ jobs:
           LENOVO_LLM_API_KEY: ${{ secrets.LENOVO_LLM_API_KEY || secrets.AI_DAILY_LENOVO_LLM_API_KEY }}
           LENOVO_LLM_BASE_URL: ${{ secrets.LENOVO_LLM_BASE_URL || vars.LENOVO_LLM_BASE_URL }}
           LENOVO_LLM_MODEL: ${{ secrets.LENOVO_LLM_MODEL || vars.LENOVO_LLM_MODEL }}
+          LLM_STREAM: 'false'
         run: |
           test -n "$LENOVO_LLM_API_KEY" || { echo "::error::Missing GitHub Actions secret LENOVO_LLM_API_KEY"; exit 1; }
           python3 scripts/prepare_review_delivery.py \
