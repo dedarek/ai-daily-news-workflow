@@ -232,5 +232,5 @@ jobs:
             --report "published-site/api/issues/$DATE/pipeline-report.json" \
             --audio "published-site/audio/$DATE.mp3" \
             --video "published-site/video/$DATE.mp4" \
-            --endpoint "$AI_DAILY_NEW_SITE_ENDPOINT" > "$RUNNER_TEMP/news-mirror.log" 2>&1
+            --endpoint "$AI_DAILY_NEW_SITE_ENDPOINT"
 
