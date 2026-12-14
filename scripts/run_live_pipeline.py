@@ -755,7 +755,15 @@ def request_deepseek_json(
                     try:
                         result = extract_json_object(content)
                     except (json.JSONDecodeError, RuntimeError) as exc:
-                        raise RuntimeError(f'invalid JSON response: {exc}; content={content[:300]!r}') from exc
+                        error_context = (
+                            f'; error_context={content[max(0, exc.pos - 40):exc.pos + 40]!r}'
+                            if isinstance(exc, json.JSONDecodeError)
+                            else ''
+                        )
+                        raise RuntimeError(
+                            f'invalid JSON response: {exc}; content={content[:300]!r}; '
+                            f'content_len={len(content)}; finish_reason={finish_reason!r}{error_context}'
+                        ) from exc
                     return result, usage, f'{provider_name}:{model}'
                 except HTTPError as exc:
                     error_body = exc.read().decode('utf-8', errors='replace')[:1000]
