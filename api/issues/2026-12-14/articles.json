@@ -1,0 +1,177 @@
+[
+  {
+    "title": "OpenAI发布GPT-6.3 Astra：原生音视频Token编码，支持24小时持续推理，单任务成本仅为Fable 5.2的十分之一",
+    "summary": "OpenAI正式发布新一代旗舰模型GPT-6.3 Astra，主打编程、视觉设计和专业工作场景，已在ChatGPT和Codex中向Plus、Pro、Business、Enterprise和Edu用户推出。这款模型有两个核心升级：一是首次将声音直接编码为Token，并对连续视频帧做联合编码压缩，语气、背景音和画面细微动作都能被模型直接感知，遇到一闪而过的细节还会以更高帧率回看；二是在Codex和Responses API中引入\"持续模式\"，允许模型对单个请求持续推理数小时乃至24小时，不断审视假设、迭代试错。在高难度数学研究问题上，给足24小时后Astra得分从67.3%升至78.5%。智能体编程基准Terminal-Bench 4.1中，Astra以67.3%领先Gemini 4 Neon（61.2%）和Claude Fable 5.2（65.8%）。API定价与上一代GPT-6.2 Astra一致，Plus和Pro用户使用配额翻3倍，单任务成本比Fable 5.2低4倍以上。奥特曼高调宣称\"OpenAI彻底回来了\"。",
+    "url": "https://www.qbitai.com/2026/12/516739.html",
+    "section": "🔥 今日焦点",
+    "review": "24小时持续推理换来11个百分点的提升，代价是数倍的等待时间和算力消耗，对需要即时反馈的交互场景几乎不可用。成本优势建立在\"单任务\"口径上，当任务本身被拉长到24小时，总token消耗和实际账单未必仍然领先。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "允许模型对单个请求持续推理数小时乃至24小时",
+    "highlights": [
+      "允许模型对单个请求持续推理数小时乃至24小时",
+      "得分从67.3%升至78.5%",
+      "单任务成本比Fable 5.2低4倍以上"
+    ],
+    "image_url": "https://www.qbitai.com/wp-content/uploads/2026/12/cd775fe20974ec3cd555e42900c2b343.jpeg"
+  },
+  {
+    "title": "Cloudflare Workers AI 上线决策模型 Clef 2，基于 Qwen4 MoE 骨干，以 Apache 2.0 许可开放",
+    "summary": "Cloudflare 在 Workers AI 平台上发布了决策模型 Clef 2。与生成自由文本的大语言模型不同，Clef 2 的核心功能是为预设选项返回概率，开发者可据此进行分类、路由和打分等决策任务。Clef 2 能接收文本、JSON 和图片作为输入，单次请求最多可包含 32 张图片，前代上限仅为 4 张。模型基于 Qwen4 的 MoE（混合专家）骨干架构构建，权重以 Apache 2.0 许可开放，输入价格为每百万 token 0.24 美元。",
+    "url": "https://www.marktechpost.com/2026/12/12/cloudflare-clef-2-decision-model-workers-ai/",
+    "section": "🚀 产品发布",
+    "review": "Clef 2 不走生成式路线，而是把模型收窄为分类器和路由器，这意味着它只能在你预先定义好的选项里做选择，无法处理开放式输出。0.24 美元每百万 token 的定价在决策类模型中极具攻击性，但图片输入上限从 4 张跳到 32 张的同时，实际推理延迟和准确率是否同步提升，目前缺乏公开基准。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "为预设选项返回概率",
+    "highlights": [
+      "为预设选项返回概率",
+      "单次请求最多可包含 32 张图片，前代上限仅为 4 张"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "Aleph Alpha 发布英德双语 MoE 模型 Bienenelfe-Mini，总参数 119 亿、激活仅 6.5 亿",
+    "summary": "德国 AI 公司 Aleph Alpha 发布了 Bienenelfe-Mini，一个面向英语和德语的稀疏混合专家（MoE）语言模型，以 Apache 2.0 许可开放权重。模型总参数 119 亿，但每个词元仅激活约 6.5 亿参数，原生上下文窗口 262,144 个词元，可通过外推扩展至约 100 万。架构上，全部 50 层均为 MoE 层，每层包含 384 个路由专家和 1 个共享专家，路由器为每个词元选取 6 个路由专家。GGUF 四位量化权重仅约 8 GB，可在笔记本和 CPU 上运行。在 Aleph Alpha 自有评测中，模型综合得分 65.5，高于 Qwen3.5 4B 的 59.4，其中 AIME 2026 英语版达 86.9。模型支持四档推理强度和工具调用。",
+    "url": "https://www.marktechpost.com/2026/12/13/aleph-alpha-bienenelfe-mini-moe-model/",
+    "section": "🚀 产品发布",
+    "review": "119亿总参数只激活6.5亿，MoE的\"虚胖\"策略让笔记本跑起来看似轻巧，但Aleph Alpha自有评测的65.5分能否经第三方复现验证，才是这匹德系黑马真正的试金石。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "但每个词元仅激活约 6.5 亿参数",
+    "highlights": [
+      "但每个词元仅激活约 6.5 亿参数"
+    ],
+    "image_url": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-1902-1-scaled.png"
+  },
+  {
+    "title": "英伟达推出 Nanolize：用 AI Agent 从零重写臃肿代码库，平均减少 45%–59% 代码量",
+    "summary": "英伟达研究院发布 Nanolize，一种利用 AI Agent 从零重建开源项目的方法，平均可将代码量削减 45% 至 59%，同时完整保留原有功能。许多软件项目经年累月堆积了大量可选功能、兼容层和散落的辅助函数，AI 生成代码的普及正在加速这种膨胀。Nanolize 的核心设计在于设置一道隔离墙：负责编写代码的 Agent 与负责设计测试的 Agent 严格分离，防止写代码的一方\"讨好\"测试方而放水，从而保证测试的独立性和可信度。该方法已在 GitHub 上开源，为 AI 驱动的代码自动重构与测试提供了可复用的防作弊范式。",
+    "url": "https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/",
+    "section": "💡 前沿研究",
+    "review": "45%到59%的削减幅度相当可观，但更值得玩味的是背景——AI生成代码正在加速软件膨胀，而英伟达现在用AI来给AI制造的代码债做减法，这本身就是一个时代的隐喻。Nanolize的\"防作弊\"架构设计也暗示了一个现实：让AI自己监督自己，天然不可信。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "平均可将代码量削减 45% 至 59%",
+    "highlights": [
+      "平均可将代码量削减 45% 至 59%"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "英国AI安全研究所发布首批前沿模型技术指南",
+    "summary": "英国AI安全研究所（AISI）发布了针对前沿AI系统安全开发的首批技术指南，共三份讨论稿，分别涉及监控高风险内部AI用途、自动化AI研究中的透明度，以及在项目关键阶段前记录风险。指南要求开发者提出明确且可验证的安全声明，以证据支撑，并接受独立专家和政府审查。在监控方面，开发者需能在系统试图规避监督时及时阻止有害行为；在透明度方面，需持续报告开发进度；在风险记录方面，启动重大训练前须指定一名负责高管。Anthropic、Google DeepMind和OpenAI曾对早期版本提供反馈，但AISI表示这不代表对这些技术实践的背书。AISI同时强调，仅遵循这些指南不足以认定一个开发者是安全的。这些草案尚非最终版本，与《白宫超级智能协议》等现有承诺相衔接。此前AISI曾发布报告指出前沿模型正变得越来越难以监控，并警告AI研究可能加速到任何人无法控制的程度。",
+    "url": "https://the-decoder.com/britains-ai-safety-watchdog-laid-out-its-first-playbook-for-frontier-models/",
+    "section": "📜 政策 & 监管",
+    "review": "监管框架自身承认合规不等于安全，意味着这三份指南更接近最低门槛而非完整安全保证。而\"越来越难以监控\"的判断若成立，当前以行为监控为核心的技术路线本身可能正被其监管对象逐步瓦解。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "仅遵循这些指南不足以认定一个开发者是安全的",
+    "highlights": [
+      "仅遵循这些指南不足以认定一个开发者是安全的",
+      "前沿模型正变得越来越难以监控"
+    ],
+    "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/uk_flag_wireframe-1200x670.png"
+  },
+  {
+    "title": "Anthropic调查近50万Claude用户：62%已察觉对AI过度依赖",
+    "summary": "Anthropic对分布在180个国家的490,074名Claude用户进行了一项调查，发现215,038名参与者在未被直接提问的情况下主动提及了对AI依赖的担忧。在这批主动提及依赖问题的用户中，62%表示已经观察到过度依赖的迹象——其中30%仅看到自身存在该问题，22%仅观察到他人，10%在自身和他人身上均有发现；剩余38%则表示担心这种情况可能发生。受访者最普遍的恐惧是丧失独立思考能力。一位日本用户描述了自己的变化：起初还会先自己思考、梳理要点后再交给AI处理，但最近连这一步都省了，直接提问，感觉像小学生遇到难题只会说\"去问妈妈\"。还有人表示连日常小事和个人消息都不假思索地求助AI。报告指出，AI公司在经济上存在加深用户依赖的动机，这使得上述发现更值得警惕。Anthropic已公布该调查的更多结果。",
+    "url": "https://the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds/",
+    "section": "💼 行业动态",
+    "review": "当AI厂商的商业模型本身依赖用户留存与高频使用，由它们来审视自身产品是否制造依赖，结论的独立性天然存疑——但反过来，Anthropic主动公布这样的数据，在行业里也算稀缺的自我揭短。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "受访者最普遍的恐惧是丧失独立思考能力",
+    "highlights": [
+      "受访者最普遍的恐惧是丧失独立思考能力",
+      "AI公司在经济上存在加深用户依赖的动机"
+    ],
+    "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/ai_dependence.png"
+  },
+  {
+    "title": "前OpenAI与Anthropic安全员工加入非营利组织Encode，推动立法限制前沿AI研发",
+    "summary": "两位前AI安全员工本周宣布加入非营利组织Encode，将推动AI安全的工作从实验室内部转向立法领域。Gavin Weinberg曾就职于Anthropic，Jasmine Wang曾是OpenAI安全团队员工，她称自己在一周前因\"可疑情况\"被解雇。两人将协助Encode就AI政策的技術细节提供建议。Encode成立于2020年，曾联合发起加州SB 53法案（要求大型AI开发者公开安全信息）并协助推动纽约RAISE Act通过。目前Encode正联合发起加州SB 27法案，即\"保持人类对AI控制法案\"，该法案将允许加州对前沿AI研发的计算资源实施限制，包括限制递归自我改进（RSI，即AI参与加速自身研发的过程），并要求开发者在修改前沿模型权重后等待一段待定时间，才能用该模型推进进一步研发。Weinberg透露，他2月加入Anthropic时，Claude模型承担了约1%的研发工作，到8月已增至约26%。评估机构METR在11月报告中估计，AI本身可能贡献了Anthropic模型近期加速改进的约80%，但强调该数字高度不确定。Weinberg表示：\"我们如此接近超人类能力，却在确保其安全方面相距甚远。\"他认为政策是解决这一集体行动问题的最关键手段。",
+    "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+    "section": "💼 行业动态",
+    "review": "从1%到26%，Claude在Anthropic内部承担的研发工作半年内翻了26倍——而两位最了解这一进程的人，如今已坐在实验室围墙之外，试图用立法为这列加速的列车装上刹车。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "到8月已增至约26%",
+    "highlights": [
+      "到8月已增至约26%"
+    ],
+    "image_url": "https://techcrunch.com/wp-content/uploads/2024/08/GettyImages-950173010.jpg?resize=1200,861&format=jpeg"
+  },
+  {
+    "title": "Google据报暂停与数据标注初创公司Mercor的合作",
+    "summary": "据Forbes报道，Google已暂停与AI数据标注初创公司Mercor的合作。Google是Mercor最大的客户之一，有消息称这一决定与Mercor在中国的业务无关。Google发言人拒绝就Forbes的报道置评。此前，Mercor的竞争对手Micro1发博文称，中国AI企业正通过“蒸馏美国模型并从相同的美国供应商购买相同的专家后训练数据”来缩小与美国的差距。一个自称Mercor员工的匿名X账号随后指控该公司允许中国企业蒸馏美国模型。Mercor CEO Brendan Foody回应称“指控不实”，表示公司“严禁蒸馏”，并称“对华销售不到我们收入的1%”。Meta首席AI官Alexandr Wang此前将相关指控称为“相当令人担忧”，并在X上发文“fuck around find out”。Wang在Meta以143亿美元投资其前创办的数据标注公司Scale AI后加入Meta。近期Mercor告诉《经济学人》，正在关闭其中国业务。",
+    "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
+    "section": "💼 行业动态",
+    "review": "AI数据标注行业正被夹在中美博弈的夹缝中求生——竞争对手公开举报、匿名账号指控、Meta高管喊话\"fuck around find out\"，一场围绕\"蒸馏\"的信任危机正在撕裂整个供应链。Mercor虽紧急撇清并关闭中国业务，但Google暂停合作的信号表明，在AI数据赛道上，\"站队\"比技术更重要。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "并在X上发文“fuck around find out”",
+    "highlights": [
+      "并在X上发文“fuck around find out”"
+    ],
+    "image_url": "https://techcrunch.com/wp-content/uploads/2025/10/54888410931_c37fed4674_k.jpg?resize=1200,800&format=jpeg"
+  },
+  {
+    "title": "OpenAI详解Codex持久模式：GPT-6.3 Astra可自主推进多步任务，无需反复提示",
+    "summary": "OpenAI在文档中详细介绍了随GPT-6.3 Astra模型一同推出的Codex持久模式（Persistent Mode）。该模式允许Codex围绕一个目标自主工作较长时间，发现可改进之处时持续迭代，而非在每一步等待用户输入新提示。持久模式默认关闭，用户需在ChatGPT桌面端设置中开启，之后可通过模型选择器中的无穷符号（∞）激活，也可在对话中使用/persistent或/goal命令启动。该模式面向多阶段任务，例如将React Native应用分别迁移为Kotlin和Swift原生应用，Codex可逐功能参考现有代码完成迁移。当任务需要等待反馈时，Codex进入\"Resting\"状态，期间不消耗模型token，仅在检查或响应变化时恢复消耗。OpenAI同时警告，部分任务可能消耗显著更多token，用户或更快触及用量上限。",
+    "url": "https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts/",
+    "section": "🤖 Agent & 工具",
+    "review": "Codex持久模式的核心卖点是让AI自主推进多阶段任务，但OpenAI一边宣称'无需反复提示'，一边警告用户可能更快触及用量上限——自主性越强，账单越厚，这恰恰暴露了当前AI代理落地的最大矛盾：能力与成本的控制权仍不在用户手中。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "期间不消耗模型token",
+    "highlights": [
+      "期间不消耗模型token"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "llmfit 按本地硬件筛选可运行的模型",
+    "summary": "开源工具 llmfit 通过检测 CPU、内存、GPU 和显存等配置，帮助用户快速判断当前硬件能运行哪些大模型。该项目覆盖数百种模型与供应方，支持多种量化方案推荐，并新增集群模式，可针对 Kubernetes 集群或 Ray 面板评估模型部署方案。截至 12 月 13 日，项目在 GitHub 获得约 4 万星标。",
+    "url": "https://github.com/AlexsJones/llmfit",
+    "section": "🔓 开源热榜",
+    "review": "4 万星标说明本地部署选型是真实痛点，但工具给出的「能跑」仅是显存与内存的静态匹配，实际推理速度和质量仍需用户自行验证。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "帮助用户快速判断当前硬件能运行哪些大模型",
+    "highlights": [
+      "帮助用户快速判断当前硬件能运行哪些大模型"
+    ],
+    "image_url": "https://github.com/AlexsJones/llmfit/raw/main/assets/cluster.gif"
+  },
+  {
+    "title": "OpenAI公布12篇数学论文，算术张量几何框架被引入数论",
+    "summary": "OpenAI近日公布了12篇数学论文，其中3篇专门发展算术张量几何。这套框架此前主要用于计算复杂度研究，此次被引入数论领域。它能否迁移到更多数学问题，仍有待检验。",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080250&idx=1&sn=cfca41defa816705678682eed0dac5bf",
+    "section": "💡 前沿研究",
+    "review": "算术张量几何从计算复杂度跨入数论，说明该框架的适用边界正在被试探，但12篇论文中仅3篇涉及这一方向，且迁移能力尚未验证，距离成为通用数学工具还有距离。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "这套框架此前主要用于计算复杂度研究，此次被引入数论领域",
+    "highlights": [
+      "这套框架此前主要用于计算复杂度研究，此次被引入数论领域"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "北大团队用模型生成代码操控双臂真机",
+    "summary": "北京大学 DAGroup 开发了 PyRUA-Coder，这是一个以仅在仿真环境中训练的 270 亿参数模型为底座、通过生成动作代码来实时操控双臂真机的系统。在演示中，机器人能够定位无线充电器的位置，夹起手机并将其对准充电位置完成放置。该系统的一个关键设计是，四个仿真器和一台真机共用一套包含 12 个函数的统一接口，使得模型无需针对特定硬件单独适配即可跨平台工作。值得注意的是，该模型并未在真机数据上训练，而是完全依赖仿真环境中的经验，就能操控此前未见过的真实双臂机器人。",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080178&idx=1&sn=682b28793807fbe176c0e90a603856aa",
+    "section": "🇨🇳 国内 AI",
+    "review": "纯仿真训练即可操控真机的前提是接口足够抽象，但 12 个函数的覆盖范围决定了动作精度的天花板——演示中夹起手机对准充电位这类任务对误差容忍度较高，换到需要毫米级力控的场景，仿真与真机的物理差距是否会成为瓶颈，目前尚无答案。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "仅在仿真环境中训练的 270 亿参数模型",
+    "highlights": [
+      "仅在仿真环境中训练的 270 亿参数模型",
+      "四个仿真器和一台真机共用一套包含 12 个函数的统一接口",
+      "并未在真机数据上训练"
+    ],
+    "image_url": ""
+  }
+]

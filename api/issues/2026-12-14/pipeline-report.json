@@ -1,0 +1,69 @@
+{
+  "issue_date": "2026-12-14",
+  "content_date": "2026-12-14",
+  "tts_mode": "text-only",
+  "article_count": 12,
+  "candidate_count": 59,
+  "podcast_turns": 22,
+  "voice_turns": 0,
+  "html_bytes": 83145,
+  "podcast_bytes": 0,
+  "video_bytes": 0,
+  "digest_summary": "模型能力正从文本生成向原生多模态感知和自主多步执行延伸，OpenAI的GPT-6.3 Astra将声音直接编码为Token并支持持久模式自主迭代，英伟达Nanolize让AI从零重写代码库，北大团队实现仿真训练直接迁移至真机操控。与此同时，行业面临多重压力：Anthropic调查显示62%用户已察觉对AI过度依赖，Google因蒸馏争议暂停与Mercor合作，英国发布安全开发指南要求可验证声明与独立审查。能力跃升与信任危机并行，是当下最突出的张力。",
+  "brief": [
+    {
+      "article_id": 1,
+      "section": "🔥 今日焦点",
+      "headline": "OpenAI发布GPT-6.3 Astra，原生音视频编码并支持24小时持续推理",
+      "detail": "模型首次将声音直接编码为Token，语气和画面细节能被直接感知，单任务成本比Fable 5.2低4倍以上。"
+    },
+    {
+      "article_id": 2,
+      "section": "🚀 产品发布",
+      "headline": "Cloudflare Workers AI 上线决策模型 Clef 2，单次最多处理 32 张图片",
+      "detail": "与生成自由文本不同，Clef 2 为预设选项返回概率，开发者可据此做分类、路由和打分等决策任务。"
+    },
+    {
+      "article_id": 4,
+      "section": "💡 前沿研究",
+      "headline": "英伟达推出 Nanolize：用 AI Agent 从零重写臃肿代码库，平均减少 45%–59% 代码量",
+      "detail": "过去代码膨胀靠人工逐步删减，Nanolize 让 AI 从零重建整个项目，同时保留全部原有功能。"
+    },
+    {
+      "article_id": 5,
+      "section": "📜 政策 & 监管",
+      "headline": "英国AI安全研究所发布首批前沿模型安全开发技术指南",
+      "detail": "三份草案要求开发者提出可验证的安全声明并接受独立审查，Anthropic、Google DeepMind和OpenAI曾参与早期反馈。"
+    },
+    {
+      "article_id": 6,
+      "section": "💼 行业动态",
+      "headline": "Anthropic调查近50万Claude用户：62%已察觉对AI过度依赖",
+      "detail": "在主动提及依赖问题的用户中，62%已观察到过度依赖迹象，最普遍的恐惧是丧失独立思考能力。"
+    },
+    {
+      "article_id": 8,
+      "section": "💼 行业动态",
+      "headline": "Google据报暂停与数据标注公司Mercor的合作",
+      "detail": "此前有匿名指控称Mercor允许中国企业蒸馏美国模型，Mercor否认并正关闭中国业务。"
+    },
+    {
+      "article_id": 9,
+      "section": "🤖 Agent & 工具",
+      "headline": "OpenAI详解Codex持久模式：GPT-6.3 Astra可自主推进多步任务，无需反复提示",
+      "detail": "此前Codex每完成一步都要等用户输入新提示，持久模式下它围绕一个目标自主迭代，等待反馈时暂停且不消耗token。"
+    },
+    {
+      "article_id": 10,
+      "section": "🔓 开源热榜",
+      "headline": "llmfit 按本地硬件筛选可运行的模型",
+      "detail": "用户输入 CPU、内存、GPU 等配置后，工具从数百种模型中列出当前硬件能跑的选项并推荐量化方案。"
+    },
+    {
+      "article_id": 12,
+      "section": "🇨🇳 国内 AI",
+      "headline": "北大团队让仅在仿真中训练的模型生成代码操控双臂真机",
+      "detail": "模型完全没接触过真机数据，就能控制此前未见过的真实双臂机器人完成定位、抓取和放置。"
+    }
+  ]
+}
