@@ -218,6 +218,20 @@ class EditorialTests(unittest.TestCase):
         self.assertEqual(pipeline.validated_highlights(body, ['<样本>', '样本', 'A&B']), ['<样本>', 'A&B'])
         self.assertEqual(pipeline.validated_highlights('甲乙，丙丁。', ['甲乙', '丙丁']), ['甲乙'])
 
+    def test_render_highlights_does_not_encode_quotes_as_numeric_entities(self):
+        body = "让'大模型'和\"跑得动\"成为可能，A&B <模型> 更快。"
+        article = pipeline.Article(
+            '标题', body, 'https://example.org/a', pipeline.SECTION_ORDER[0], review="让'大模型'和\"跑得动\"成为可能"
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'issue.html'
+            pipeline.render_html('2026-12-14', '2026-12-14', [article], output, '摘要')
+            markup = output.read_text(encoding='utf-8')
+
+        self.assertNotIn('&#x', markup)
+        self.assertIn("让'大模型'和\"跑得动\"成为可能", markup)
+        self.assertIn('&lt;模型&gt;', markup)
+
     def test_article_image_replaces_generic_logo_rewrites_qbitai_and_skips_badges(self):
         qbitai_html = '''
         <html><head><meta property="og:image" content="https://www.qbitai.com/wp-content/uploads/imgs/qbitai-logo-1.png"></head>

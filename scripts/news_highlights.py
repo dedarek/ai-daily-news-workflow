@@ -1,4 +1,6 @@
-import html
+def escape_text(value: str) -> str:
+    # HTML text nodes do not require quote escaping; the quality gate forbids &#x entities.
+    return value.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
 
 FONT_STACK = "'PingFang SC','Microsoft YaHei','微软雅黑','Hiragino Sans GB','Helvetica Neue',Arial,sans-serif"
@@ -28,7 +30,7 @@ def render_highlights(body: str, value: object) -> str:
     remaining = body
     for phrase in sorted(validated_highlights(body, value), key=body.index):
         before, _, remaining = remaining.partition(phrase)
-        text = html.escape(phrase)
+        text = escape_text(phrase)
         marked = f'<strong data-role="news-highlight" style="font-weight:700;">{text}</strong>'
-        parts.extend([html.escape(before), marked])
-    return ''.join(parts) + html.escape(remaining)
+        parts.extend([escape_text(before), marked])
+    return ''.join(parts) + escape_text(remaining)

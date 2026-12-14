@@ -21,7 +21,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / 'scripts'))
-from news_highlights import FONT_STACK, render_highlights
+from news_highlights import FONT_STACK, escape_text, render_highlights
 from news_images import email_image_url
 from news_brief import brief_text, group_brief, section_heading_html, section_label
 
@@ -295,7 +295,7 @@ def build_plan_1_aligned(data: dict, with_images: bool = True) -> str:
             u = html.escape(item['url'], quote=True)
             t = html.escape(item['title'])
             b_rich = highlight_body(item)
-            r = html.escape(item['review'])
+            r = escape_text(item['review'])
             d = html.escape(item['domain'])
             img_src = item.get('image') if with_images else None
             cap = html.escape((item.get('caption') or '').strip())
@@ -513,7 +513,7 @@ def build_plan_2_aligned(data: dict, with_images: bool = True) -> str:
             u = html.escape(item['url'], quote=True)
             t = html.escape(item['title'])
             b_rich = highlight_body(item)
-            r = html.escape(item['review'])
+            r = escape_text(item['review'])
             d = html.escape(item['domain'])
             img_src = item.get('image') if with_images else None
             cap = html.escape(item.get('caption') or item['title'])
