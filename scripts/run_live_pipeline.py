@@ -58,8 +58,8 @@ def configured_sections() -> list[str]:
 
 SECTION_ORDER = configured_sections()
 SECTION_BY_NAME = {section.split(' ', 1)[-1]: section for section in SECTION_ORDER}
-DEFAULT_LLM_BASE_URL = 'https://aicloud-app.lenovo.com.cn/qwen38-flash-next/v1'
-DEFAULT_LLM_MODELS = 'qwen3.8-flash-next'
+DEFAULT_LLM_BASE_URL = 'https://aicloud-app.lenovo.com.cn/qwen38-27b/v1'
+DEFAULT_LLM_MODELS = 'qwen38-27b'
 DEFAULT_VIDEO_API_BASE_URL = 'http://8.137.39.142:1234/api'
 DEFAULT_VIDEO_API_TOKEN = 'lenovo-ssg-aics-tsd-tic-cd'
 DEFAULT_VIDEO_API_TITLE = 'AI热点新闻'
@@ -823,7 +823,7 @@ def llm_config() -> tuple[str, list[str]]:
     # os.environ.get's default only applies when the variable is absent;
     # an empty value (secret configured but blank) must fall back too.
     endpoint = (os.environ.get('LENOVO_LLM_BASE_URL') or DEFAULT_LLM_BASE_URL).rstrip('/')
-    return endpoint, [DEFAULT_LLM_MODELS]
+        return endpoint, [os.environ.get('LENOVO_LLM_MODEL') or DEFAULT_LLM_MODELS]
 
 
 def validated_brief(items: object, section: str, article_ids: set[int]) -> list[dict]:
