@@ -501,7 +501,15 @@ def extract_json_object(text: str) -> dict:
     end = text.rfind('}')
     if start < 0 or end <= start:
         raise RuntimeError('LLM response did not contain a JSON object')
-    return json.loads(text[start:end + 1])
+    json_text = text[start:end + 1]
+    try:
+        return json.loads(json_text)
+    except json.JSONDecodeError:
+        try:
+            return json.loads(json_text, strict=False)
+        except json.JSONDecodeError:
+            without_trailing_commas = re.sub(r',(\s*[}\]])', r'\1', json_text)
+            return json.loads(without_trailing_commas, strict=False)
 
 
 def normalize_bearer_token(raw: str) -> str:
@@ -747,7 +755,7 @@ def request_deepseek_json(
                     try:
                         result = extract_json_object(content)
                     except (json.JSONDecodeError, RuntimeError) as exc:
-                        raise RuntimeError(f'invalid JSON response: {exc}') from exc
+                        raise RuntimeError(f'invalid JSON response: {exc}; content={content[:300]!r}') from exc
                     return result, usage, f'{provider_name}:{model}'
                 except HTTPError as exc:
                     error_body = exc.read().decode('utf-8', errors='replace')[:1000]
