@@ -823,6 +823,8 @@ def llm_config() -> tuple[str, list[str]]:
     # os.environ.get's default only applies when the variable is absent;
     # an empty value (secret configured but blank) must fall back too.
     endpoint = (os.environ.get('LENOVO_LLM_BASE_URL') or DEFAULT_LLM_BASE_URL).rstrip('/')
+    if endpoint.endswith('/chat/completions'):
+        endpoint = endpoint.removesuffix('/chat/completions')
     return endpoint, [os.environ.get('LENOVO_LLM_MODEL') or DEFAULT_LLM_MODELS]
 
 
