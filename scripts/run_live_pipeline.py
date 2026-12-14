@@ -512,17 +512,41 @@ def extract_json_object(text: str) -> dict:
             try:
                 return json.loads(without_trailing_commas, strict=False)
             except json.JSONDecodeError:
-                # 模型常在字符串里输出未转义的半角引号；按报错位置逐个转义后重试
-                current = without_trailing_commas
-                for _ in range(len(current)):
-                    try:
-                        return json.loads(current, strict=False)
-                    except json.JSONDecodeError as exc:
-                        quote = exc.pos - 1
-                        if exc.pos <= 0 or quote >= len(current) or current[quote] != '"':
-                            raise
-                        current = current[:quote] + '\\"' + current[quote + 1:]
-                raise
+                repaired: list[str] = []
+                in_string = False
+                index = 0
+                while index < len(without_trailing_commas):
+                    char = without_trailing_commas[index]
+                    if not in_string:
+                        repaired.append(char)
+                        if char == '"':
+                            in_string = True
+                        index += 1
+                        continue
+                    if char == '\\':
+                        repaired.append(char)
+                        if index + 1 < len(without_trailing_commas):
+                            repaired.append(without_trailing_commas[index + 1])
+                            index += 2
+                        else:
+                            index += 1
+                        continue
+                    if char == '"':
+                        lookahead = index + 1
+                        while (lookahead < len(without_trailing_commas)
+                               and without_trailing_commas[lookahead].isspace()):
+                            lookahead += 1
+                        if (lookahead == len(without_trailing_commas)
+                                or without_trailing_commas[lookahead] in ',}]:'):
+                            repaired.append(char)
+                            in_string = False
+                        else:
+                            repaired.append('\\"')
+                        index += 1
+                        continue
+                    repaired.append(char)
+                    index += 1
+                return json.loads(''.join(repaired), strict=False)
 
 
 def normalize_bearer_token(raw: str) -> str:
