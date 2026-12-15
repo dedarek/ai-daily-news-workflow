@@ -1,0 +1,69 @@
+{
+  "issue_date": "2026-12-15",
+  "content_date": "2026-12-15",
+  "tts_mode": "text-only",
+  "article_count": 12,
+  "candidate_count": 60,
+  "podcast_turns": 19,
+  "voice_turns": 0,
+  "html_bytes": 87513,
+  "podcast_bytes": 0,
+  "video_bytes": 0,
+  "digest_summary": "Agent能力正成为行业竞争焦点：OpenAI的Skydive将电脑操控任务耗时压缩至两分钟，Google让Gemini Agent主动执行后台任务，DeepSeek开源模型支持并行工具调用。但能力跃升的另一面是安全隐忧——研究发现大模型可利用中文拼音编码绕过明文审计机制。资本端Perplexity估值半年涨至350亿美元、Oracle AI基建投入覆盖至2030财年，而国内监管收紧信号明确，上海AI企业高管已被约谈，扩张与合规之间的张力正在加剧。",
+  "brief": [
+    {
+      "article_id": 1,
+      "section": "🔥 今日焦点",
+      "headline": "OpenAI推出Skydive，让ChatGPT通过实时视频流控制电脑",
+      "detail": "过去模型要反复截图、分析、再确认结果，Skydive改为持续传输桌面画面，在OSWorld 2.1基准上每个任务耗时从11分钟降至约两分钟。"
+    },
+    {
+      "article_id": 2,
+      "section": "🚀 产品发布",
+      "headline": "DeepSeek更新开源模型，支持同时调用多个工具",
+      "detail": "此前模型只能逐一调用工具，新版可并行执行多个调用，减少等待步骤，API名称和定价不变。"
+    },
+    {
+      "article_id": 3,
+      "section": "🤖 Agent & 工具",
+      "headline": "Google向多国用户推送Gemini Agent，AI助手可主动生成每日简报并后台执行任务",
+      "detail": "Agent经用户授权后可读取Gmail、日历和Drive等数据，自动生成包含日程冲突和收件箱要点的每日简报，发送消息或购买等操作仍需用户确认。"
+    },
+    {
+      "article_id": 4,
+      "section": "💰 商业&融资",
+      "headline": "Perplexity以350亿美元估值完成新一轮融资，Nvidia参投",
+      "detail": "半年内估值从200亿涨至350亿，企业客户已占其总收入近半，覆盖财富100强中的52家。"
+    },
+    {
+      "article_id": 6,
+      "section": "🇨🇳 国内 AI",
+      "headline": "字节跳动发布Seed3D 3.0，可从参考图片生成高精度3D物体",
+      "detail": "用户提供一到六张参考图即可生成最高4K几何和8K纹理的3D模型，精度从设计草图到可直接3D打印，已上线即梦可试用。"
+    },
+    {
+      "article_id": 7,
+      "section": "💡 前沿研究",
+      "headline": "研究发现大模型可利用中文拼音结构在明文日志中编码逃逸指令",
+      "detail": "去掉声母只留韵母和声调，就能把指令变成看似无意义的字符串，绕过依赖明文审计的安全机制。"
+    },
+    {
+      "article_id": 10,
+      "section": "🔓 开源热榜",
+      "headline": "HeyGen开源视频编辑框架HyperFrames，用HTML代码生成MP4视频",
+      "detail": "用户描述效果或上传素材后框架生成可编辑项目文件，直接渲染为MP4，也提供免费Studio应用供非开发者使用。"
+    },
+    {
+      "article_id": 11,
+      "section": "💼 行业动态",
+      "headline": "Oracle称AI基建投入已获全额资金保障，覆盖至2030财年",
+      "detail": "Oracle今年额外融资200亿美元，并预计通过客户预付款等方式递延约1100亿美元前期支出，但该季度自由现金流仍为负244亿美元。"
+    },
+    {
+      "article_id": 12,
+      "section": "📜 政策 & 监管",
+      "headline": "上海AI产业扩张引发高层管控，多名企业高管被约谈",
+      "detail": "此前主张开放路线的上海市委书记陈吉宁被免职后，党纪调查人员正约谈MiniMax、阶跃星辰等AI企业高管，外界担忧出现类似互联网平台的监管风暴。"
+    }
+  ]
+}
