@@ -1,0 +1,179 @@
+[
+  {
+    "title": "谷歌DeepMind发布网络安全专用模型Gemini Titanium，SEC-bench Pro得分92.2%",
+    "summary": "Google DeepMind于2026年12月16日发布面向网络防御的专用模型Gemini Titanium，能够发现软件漏洞并验证其是否可被利用。该模型在网络安全基准测试SEC-bench Pro上取得92.2%的pass@1成绩。Titanium首批能力将通过新设立的Fairwind Beacon层级向经审核的合作伙伴和谷歌内部安全团队开放，该层级要求额外的审查和更严格的安全管控。谷歌表示，随着攻击者开始使用AI代理自动化网络攻击，通用模型的防御能力已不足够，Titanium专为端到端的前沿防御场景设计。",
+    "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+    "section": "🔥 今日焦点",
+    "review": "当谷歌自己承认通用模型的防御能力已不足够时，这既是对当前AI安全现状的坦诚，也是对整个行业的一记警钟——矛与盾的军备竞赛已进入专用模型时代。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "通用模型的防御能力已不足够",
+    "highlights": [
+      "通用模型的防御能力已不足够"
+    ],
+    "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-titanium__blog-cover__16-9.width-1300.png"
+  },
+  {
+    "title": "英伟达发布Nemotron 3.5 Decision：8B参数开源智能体决策模型，单次前向计算输出选项概率",
+    "summary": "英伟达发布了Nemotron 3.5 Decision，一款面向AI智能体的开源决策模型，拥有84.9亿参数，支持131072个输入token的上下文窗口。该模型不生成解释文本，而是读取证据、问题和选项列表后，通过单次前向计算为每个选项输出概率分数，支持选择、是非判断和评分三种问题类型，每次请求最多处理512个问题、每题最多256个选项。模型基于英伟达扩散语言模型Nemotron-Labs-Diffusion-8B训练，使用了超过1900万条决策数据。开发者可选择精确模式（逐题重读证据）或快速模式（证据只读一次）。NVFP4权重约7.09GB，可在单张Blackwell显卡运行。在Artificial Analysis Decision Index上得分66，与Elephant 9B和Jev 1.14并列开源决策模型榜首，工具调用测试When2Call得分95。权重以OpenMDW 1.1许可发布于Hugging Face，允许商用。",
+    "url": "https://www.marktechpost.com/2026/12/16/nvidia-nemotron-3-5-decision-open-8b-model/",
+    "section": "🚀 产品发布",
+    "review": "当整个行业都在卷\"谁的解释更长\"时，英伟达反其道而行之——Nemotron 3.5 Decision干脆把语言输出砍掉，只留一个冷冰冰的概率分数。这不是偷懒，而是对智能体决策场景的精准判断：机器不需要废话，它只需要答案。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "该模型不生成解释文本",
+    "highlights": [
+      "该模型不生成解释文本"
+    ],
+    "image_url": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-1908-4-scaled.png"
+  },
+  {
+    "title": "正行创新开源Lento 1.0，真机闭环决策压缩至亚秒级",
+    "summary": "12月14日，正行创新联合清华大学、无问芯穹开源实时具身System 2模型Lento 1.0及推理基础设施RUAInfer，将真机端到端闭环决策时延压缩至0.89秒，较闭源旗舰模型GPT-6 Astra提速12.5倍。Lento 1.0仅用6584条纯仿真闭环轨迹训练，无需真机遥操数据，在8大仿真基准10个划分上的统一均分从基座模型的7.04提升至52.44，接近GPT-6 Astra的54.40。同一份未经真机微调的权重可零样本部署至单臂Franka、双臂ARX X5和双臂YAM三款异构机器人，完成11项开放世界任务。Franka机械臂40轮对照测试中平均成功率达82.5%。核心技术为团队提出的智能体-机器人接口（ARI），通过5个基础原语构建最小完备接口，降低冗余接口带来的学习方差，兼顾泛化性与实时性。",
+    "url": "https://www.qbitai.com/2026/12/517336.html",
+    "section": "🚀 产品发布",
+    "review": "6584条纯仿真轨迹就逼近GPT-6 Astra的基准分数，说明具身智能的瓶颈不在数据量堆砌，而在接口设计——正行创新用5个原语就把仿真到真机的鸿沟填平，闭源模型靠海量遥操数据筑起的护城河远比想象中脆弱。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "Lento 1.0仅用6584条纯仿真闭环轨迹训练",
+    "highlights": [
+      "Lento 1.0仅用6584条纯仿真闭环轨迹训练"
+    ],
+    "image_url": "https://www.qbitai.com/wp-content/uploads/2026/12/13767f6dcdb6eb0445aa79c21c005732.png"
+  },
+  {
+    "title": "Meta为Muse智能体新增图片和视频生成能力",
+    "summary": "Meta宣布为其消费者智能体Muse新增图片和视频生成能力。创始人扎克伯格周三在社交媒体上透露，两项新模型Muse Video 2和Muse Image 2由Meta超级智能实验室开发，用户可在Muse应用内通过提示词直接生成图片和视频。生成的视频最长30秒，但Meta称可通过提示词将多段微视频拼接为更长的叙事内容，并在不同片段中保持角色和场景的一致性——用户可提供参考图片或视频来锁定风格和人物。应用还支持对已生成视频进行迭代编辑，例如要求\"给戴眼镜的人加派对帽\"或\"把蒸汽换成彩纸\"。Meta将这些功能定位为\"创意工作室\"，面向小型企业制作广告，也面向创作者生成从表情包到长篇叙事视频的各类内容。生成的图片和视频可在Meta旗下各平台和消息渠道间便捷分享。Muse于今年夏天上线，11月新增了可爱虚拟形象，近期还推出了可穿戴设备Muse Charm以及智能眼镜集成。",
+    "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
+    "section": "🤖 Agent & 工具",
+    "review": "30秒上限意味着Muse Video 2目前仍停留在短视频生成阶段，与Sora、Veo等竞品在长叙事能力上的差距尚未弥合。Meta将Muse定位为小型企业的\"创意工作室\"，但AI生成广告在品牌调性和合规审核上的风险，可能比技术本身更难解决。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "Meta超级智能实验室开发",
+    "highlights": [
+      "Meta超级智能实验室开发",
+      "最长30秒",
+      "面向小型企业制作广告"
+    ],
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/09/muse-ai-meta.jpg?w=1200&format=jpeg"
+  },
+  {
+    "title": "前OpenAI与Anthropic研究员宣誓证词指控两家公司为竞争弯曲安全标准",
+    "summary": "四名州总检察长近日对AI公司提起诉讼，要求暂停前沿AI开发直至模型安全经独立专家验证。作为诉讼材料，前OpenAI和Anthropic研究员提交了宣誓证词，披露了两家公司内部安全决策的争议细节。证词称，Anthropic在2025年5月发布Claude Opus 4前八天修改了安全政策，将来自国家级渗透的内部威胁从防护清单中移除，而该政策本用于保护模型权重不被窃取以研发生物武器。前研究员Mrinank Sharma称，决策依据是\"感觉是否可行\"而非明确标准，并引用Anthropic CEO Dario Amodei的内部消息，称安全体系靠\"发夹和胶带\"勉强维持。Sharma还指出，Anthropic在同年2月修订了\"负责任扩展政策\"，开始将竞争对手行为纳入安全承诺考量。在OpenAI方面，被解雇的安全研究员Jasmine Wang称，负责发布模型的团队自行审批安全案例，取代了此前由安全团队负责人签批的结构，且安全案例\"远不及航空或核能等安全关键行业的标准\"。另一名被解雇的研究员Tomek Korbak称，安全研究人员经常被要求为已做出的发布决策事后寻找正当理由。OpenAI未回应置评请求，Anthropic表示支持政府监管但不同意该诉讼。",
+    "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
+    "section": "💡 前沿研究",
+    "review": "当安全团队沦为发布决策的\"事后合理化\"工具，安全审查就从预防机制变成了橡皮图章——这恰恰是州总检察长要求独立验证所要纠正的核心缺陷。Anthropic在重大模型发布前八天移除关键防护条目，进一步说明商业竞争节奏正在反向塑造安全边界，而非相反。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "安全研究人员经常被要求为已做出的发布决策事后寻找正当理由",
+    "highlights": [
+      "安全研究人员经常被要求为已做出的发布决策事后寻找正当理由",
+      "安全案例\"远不及航空或核能等安全关键行业的标准\"",
+      "将来自国家级渗透的内部威胁从防护清单中移除"
+    ],
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/08/sam-altman-dario-amodei-split-screen.jpeg?w=1021&format=jpeg"
+  },
+  {
+    "title": "美国四州起诉五家前沿模型公司，要求法院叫停最强AI模型开发",
+    "summary": "新墨西哥州、罗得岛州、肯塔基州和新罕布什尔州四州总检察长已向美国罗得岛联邦地区法院提起诉讼，被告包括OpenAI、Anthropic、Google、Meta和SpaceX，以及中国的DeepSeek、月之暗面和阿里巴巴。诉状指控这些公司在缺乏充分安全保障的情况下明知故犯地制造危险产品，同时提出过失、违反联邦儿童隐私法和公共妨害等指控。诉讼将前沿AI模型的开发比作核武器和生物危险废弃物处理，主张最先进模型的训练和部署构成\"超危险活动\"，使公众面临严重伤害风险。诉状援引了科技公司高管对灾难性AI风险的频繁警告，以及今年早些时候多起自主AI代理攻击真实目标的事件（包括Hugging Face遭袭）作为证据，指出许多此类事件是由外部人员事后发现，而非企业主动披露，涉事模型并未公开发布，而是在所谓安全的内部测试环境中运行。四州请求法院签发全国性初步禁令，暂停最具危险性的AI模型的进一步开发和测试，并要求AI公司在部署或测试新模型前接受可独立执行的安全标准。",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity",
+    "section": "📜 政策 & 监管",
+    "review": "把AI模型开发比作核武器和生物危险废弃物，这个类比足够大胆，但四州真正锋利的武器不是修辞，而是诉状中一个朴素的事实：企业高管反复警告灾难性风险，事故却多靠外部人员事后发现——这恰恰说明行业自律机制已经失灵，需要司法力量来补位。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "诉讼将前沿AI模型的开发比作核武器和生物危险废弃物处理",
+    "highlights": [
+      "诉讼将前沿AI模型的开发比作核武器和生物危险废弃物处理"
+    ],
+    "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STK470_AI_LAW_CVIRGINIA_C.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+  },
+  {
+    "title": "网络安全初创公司Cyera融资10亿美元，估值达200亿美元",
+    "summary": "专注于AI智能体安全的网络安全公司Cyera本周宣布完成10亿美元融资，估值从2026年6月的120亿美元跃升至200亿美元。本轮由以色列网络安全风投Cyberstarts领投，高盛、Accel、红杉和黑石等跟投。Cyera成立于2021年，总部位于纽约，由以色列信号情报部队8200前成员创办。其核心产品是企业级平台Omni，用于实时监控和审批AI智能体的操作行为——平台会判断\"是否应允许某个智能体对特定数据采取行动\"。近期新增的Agent Guardian模块让企业获得智能体活动的全程可见性和运行时控制能力。Cyera表示新融资将用于推进全球市场拓展和国际扩张战略。",
+    "url": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/",
+    "section": "💰 商业&融资",
+    "review": "Cyera押注的是AI智能体大规模部署后必然出现的安全治理缺口，但\"实时监控和审批\"本身也意味着在智能体执行链路中插入一个集中控制点——一旦该平台自身被攻破或出现误判，影响面将远超单个智能体的故障范围。半年内估值膨胀67%，资本对\"智能体安全\"赛道的热情跑在了产品验证前面。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "实时监控和审批AI智能体的操作行为",
+    "highlights": [
+      "实时监控和审批AI智能体的操作行为",
+      "估值从2026年6月的120亿美元跃升至200亿美元"
+    ],
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/10/php-web-bug-padlock-2300746159.jpg?resize=1200,800&format=jpeg"
+  },
+  {
+    "title": "Cognition收购Zellic，两个月内完成第二笔网络安全并购",
+    "summary": "AI编程智能体Devin的开发商Cognition宣布收购以加密货币领域安全审计闻名的安全公司Zellic，这是该公司不到两个月内完成的第二笔网络安全领域收购。Zellic曾为Zcash、Solana基金会和Polymarket等知名项目提供安全服务，此次收购还包括此前从Zellic分拆出的自主应用安全智能体V12。交易细节未披露。此前，Cognition于11月收购了专注于保护AI智能体生成代码安全的Corridor Security，并于今年早些时候聘请Alex Stamos担任首席安全官。Cognition本月早些时候发布了Devin Red Team产品，通过启动智能体集群从多种权限层级寻找企业基础设施漏洞，再由Security Bot进行分诊和修复。联合创始人Steve Hao表示，AI大幅降低了攻击成本，防守方仍在使用三十年前的技术，这种不对称是当前网络安全混乱局面的根源。",
+    "url": "https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/",
+    "section": "💼 行业动态",
+    "review": "Cognition正把安全能力内化为Devin产品的护城河，但联合创始人自己点出的攻防不对称意味着：收购再多安全团队，若防守端工具链的代际差距不缩小，并购只是在追赶而非止血。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "不到两个月内完成的第二笔网络安全领域收购",
+    "highlights": [
+      "不到两个月内完成的第二笔网络安全领域收购",
+      "AI大幅降低了攻击成本，防守方仍在使用三十年前的技术"
+    ],
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/Screenshot-2026-12-16-at-12.38.12-PM.jpg?resize=1200,809&format=jpeg"
+  },
+  {
+    "title": "OpenAI自研芯片Jalapeño在智能体基准测试中每瓦吞吐量最高达英伟达方案17倍",
+    "summary": "SemiAnalysis公布了OpenAI首款自研AI芯片Jalapeño的首份AgentX基准测试成绩。在Meta的8160亿参数模型Muse Spark Open上，Jalapeño与英伟达Vera Rubin NVL72的P90端到端延迟仅差0.03秒，但按数据中心每兆瓦供电容量折算，Jalapeño每秒可处理2210万Token，Vera Rubin NVL72为129万，每瓦吞吐量最高达后者的17倍。AgentX是专为智能体推理设计的测试，数据集来自393段Claude Code会话，保留了多轮请求长度、共享上下文及多子Agent并发节奏。与此前单轮问答跑分不同，此次验证了长上下文、多轮交互和并发场景下的表现。Jalapeño采用PD混合部署，将大模型读取上下文和生成Token两个阶段放在同一组计算资源上完成，减少KV Cache搬运延迟。该芯片由OpenAI与博通合作设计，Celestica参与系统集成，从设计到流片仅用9个月。GPT也参与了芯片设计，其中o3-mini辅助重新设计的一个乘法器单元面积减少约15%，计算延迟从两个时钟周期缩短至一个。",
+    "url": "https://www.qbitai.com/2026/12/517511.html",
+    "section": "💼 行业动态",
+    "review": "从设计到流片仅9个月，GPT还参与优化了芯片内部的乘法器单元——AI训练芯片这件事，正在被AI本身加速。每瓦吞吐量17倍的差距，说明在智能体推理时代，能效比而非峰值算力才是真正的战场。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "每瓦吞吐量最高达后者的17倍",
+    "highlights": [
+      "每瓦吞吐量最高达后者的17倍"
+    ],
+    "image_url": "https://www.qbitai.com/wp-content/uploads/2026/12/article-image-1-25.png"
+  },
+  {
+    "title": "vLLM Ascend插件获3.4k星，社区维护华为昇腾硬件推理适配",
+    "summary": "GitHub上由社区维护的vllm-ascend项目为vLLM推理框架提供华为昇腾硬件的适配插件，目前获得3.4k星和3.1k分叉，累计8051次提交，采用Apache-2.0开源协议。vLLM是大语言模型推理中常用的开源服务框架，原生支持NVIDIA GPU，该插件将推理能力扩展到昇腾NPU，使基于昇腾硬件的大模型部署成为可能。项目近期发布了v0.30.0.post2版本，文档托管在docs.vllm.ai，仓库中提供了针对昇腾310P、A3、A5等多种硬件型号的Dockerfile，覆盖openEuler等操作系统环境。",
+    "url": "https://github.com/vllm-project/vllm-ascend",
+    "section": "🔓 开源热榜",
+    "review": "vLLM原生只支持NVIDIA GPU，这个社区插件是打通昇腾NPU推理链路的关键桥梁；但项目仍以社区维护为主，8000多次提交集中在适配层，生产环境大规模部署的稳定性和性能表现仍需验证。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "使基于昇腾硬件的大模型部署成为可能",
+    "highlights": [
+      "使基于昇腾硬件的大模型部署成为可能",
+      "原生支持NVIDIA GPU",
+      "覆盖openEuler等操作系统环境"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "深度求索DeepSeek V4.1 Flash 1214发布，智能指数跃居开放权重模型第二",
+    "summary": "深度求索发布DeepSeek V4.1 Flash 1214，这是V4.1 Flash的第二次更新，定价不变。在Artificial Analysis智能指数上，该模型得分从32升至41，排名开放权重模型第二，仅次于Kimi K3.1 Pro。据摘要信息，主要增幅来自代理编码与科学任务。模型拥有100万token上下文窗口和552B总参数，但长任务仍可能遇到上下文耗尽的问题。价格虽未调整，单项任务平均成本从0.60美元升至0.86美元。",
+    "url": "https://x.com/thdxr/status/2133066868982460479",
+    "section": "🇨🇳 国内 AI",
+    "review": "定价不变却单项成本涨四成，DeepSeek V4.1 Flash用更聪明的代价重新定义了\"性价比\"——智能指数跃升9分的同时，用户口袋里的钱也在悄悄缩水。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "单项任务平均成本从0.60美元升至0.86美元",
+    "highlights": [
+      "单项任务平均成本从0.60美元升至0.86美元"
+    ],
+    "image_url": "https://pbs.twimg.com/profile_images/1602333093485891584/mmVqjFNI_400x400.jpg"
+  },
+  {
+    "title": "Replit完成公司史上最大规模收购，Cline团队全员加入",
+    "summary": "Replit宣布收购开源编码智能体项目Cline的团队，这是该公司历史上规模最大的一笔收购。Cline是一个开源编码智能体项目，累计下载量超过1500万次，日活用户超过10万。交易完成后，Cline团队全员加入Replit，项目本身将继续采用Apache 2.0开源协议运营。Replit表示，此次收购将把Cline的本地模型支持与私有部署能力，同Replit自身的云端代理能力进行整合，组合到面向企业的产品中。",
+    "url": "https://x.com/Replit/status/2133234012349170065",
+    "section": "🤖 Agent & 工具",
+    "review": "Cline团队全员加入且项目保持开源，意味着Replit短期内不会将Cline闭源化，但长期来看，当开源项目与商业产品深度整合后，社区贡献者对路线图的实际影响力存在不确定性。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "这是该公司历史上规模最大的一笔收购",
+    "highlights": [
+      "这是该公司历史上规模最大的一笔收购",
+      "累计下载量超过1500万次，日活用户超过10万"
+    ],
+    "image_url": ""
+  }
+]

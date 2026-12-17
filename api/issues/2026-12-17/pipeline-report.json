@@ -1,0 +1,69 @@
+{
+  "issue_date": "2026-12-17",
+  "content_date": "2026-12-17",
+  "tts_mode": "text-only",
+  "article_count": 12,
+  "candidate_count": 35,
+  "podcast_turns": 22,
+  "voice_turns": 0,
+  "html_bytes": 88004,
+  "podcast_bytes": 0,
+  "video_bytes": 0,
+  "digest_summary": "AI安全正从共识走向对抗。前OpenAI与Anthropic研究员公开指控两家公司为竞争弯曲安全标准，美国四州则诉请法院叫停最强模型开发；与此同时，谷歌推出专用网络安全模型，Cyera估值升至200亿美元，Cognition两个月内完成第二笔安全并购。安全能力正成为商业筹码，而信任赤字是行业面临的真实风险。",
+  "brief": [
+    {
+      "article_id": 1,
+      "section": "🔥 今日焦点",
+      "headline": "谷歌DeepMind发布网络安全专用模型，漏洞发现基准得分92.2%",
+      "detail": "与通用模型不同，Titanium专为网络防御设计，首批仅向经审核的合作伙伴和内部安全团队开放。"
+    },
+    {
+      "article_id": 2,
+      "section": "🚀 产品发布",
+      "headline": "英伟达发布Nemotron 3.5 Decision：8B参数开源智能体决策模型，单次前向计算输出选项概率",
+      "detail": "开发者可用它让智能体对选择题、是非题或评分题直接输出概率，无需生成解释文本，权重允许商用。"
+    },
+    {
+      "article_id": 4,
+      "section": "🤖 Agent & 工具",
+      "headline": "Meta为Muse智能体新增图片和视频生成能力",
+      "detail": "用户通过提示词生成的视频最长30秒，但可通过拼接多段微视频保持角色和场景一致，拼出更长的叙事内容。"
+    },
+    {
+      "article_id": 5,
+      "section": "💡 前沿研究",
+      "headline": "前OpenAI与Anthropic研究员宣誓证词指控两家公司为竞争弯曲安全标准",
+      "detail": "证词称Anthropic在发布Claude Opus 4前八天移除了防生物武器窃取的安全条款，OpenAI安全团队则被要求为已定发布决策事后补理由。"
+    },
+    {
+      "article_id": 6,
+      "section": "📜 政策 & 监管",
+      "headline": "美国四州起诉多家AI公司，要求法院叫停最强模型开发",
+      "detail": "诉状将前沿模型训练比作超危险活动，请求全国性禁令暂停最具危险性的AI模型进一步开发。"
+    },
+    {
+      "article_id": 7,
+      "section": "💰 商业&融资",
+      "headline": "网络安全公司Cyera融资10亿美元，估值升至200亿美元",
+      "detail": "估值较2026年6月的120亿美元上升近七成，新资金将用于全球市场拓展。"
+    },
+    {
+      "article_id": 8,
+      "section": "💼 行业动态",
+      "headline": "Cognition收购Zellic，两个月内完成第二笔网络安全并购",
+      "detail": "不到两个月内，这家AI编程公司先后收购了代码安全和加密货币审计方向的安全公司，并聘请了首席安全官。"
+    },
+    {
+      "article_id": 10,
+      "section": "🔓 开源热榜",
+      "headline": "vLLM Ascend插件获3.4k星，社区维护华为昇腾硬件推理适配",
+      "detail": "vLLM原生只支持NVIDIA GPU，该插件将推理能力扩展到昇腾NPU，使基于昇腾硬件的大模型部署成为可能。"
+    },
+    {
+      "article_id": 11,
+      "section": "🇨🇳 国内 AI",
+      "headline": "DeepSeek V4.1 Flash更新后智能指数从32升至41，排名开放权重模型第二",
+      "detail": "定价未变，但因单次任务消耗更多token，单项任务平均成本从0.60美元升至0.86美元。"
+    }
+  ]
+}
