@@ -53,9 +53,9 @@ jobs:
           AI_DAILY_RECIPIENTS_JSON: ${{ secrets.AI_DAILY_RECIPIENTS_JSON }}
         run: |
           ISSUE_URL="$CONTENT_BASE_URL/api/issues/${{ steps.issue.outputs.date }}/manifest.json"
-          STATUS=$(curl -L -s -o /tmp/morning-manifest.json -w "%{http_code}" "$ISSUE_URL")
-          if [ "$STATUS" != "200" ]; then
-            REASON="Morning issue manifest is missing or unreachable: status=$STATUS"
+          MANIFEST_PATH="published-site/api/issues/${{ steps.issue.outputs.date }}/manifest.json"
+          if [ ! -f "$MANIFEST_PATH" ]; then
+            REASON="Morning issue manifest is missing from the checked-out gh-pages branch: $MANIFEST_PATH"
             echo "::error::$REASON"
             python3 scripts/send_admin_alert.py \
               --date "${{ steps.issue.outputs.date }}" \
@@ -64,7 +64,7 @@ jobs:
               --issue-url "$ISSUE_URL" > "$RUNNER_TEMP/news-alert.log" 2>&1 || echo "::warning::Failed to send admin alert"
             exit 1
           fi
-          if ! READY_OUTPUT=$(python3 scripts/check_manifest_ready.py /tmp/morning-manifest.json 2>&1); then
+          if ! READY_OUTPUT=$(python3 scripts/check_manifest_ready.py "$MANIFEST_PATH" 2>&1); then
             REASON="Morning issue manifest is not ready: $READY_OUTPUT"
             echo "::error::$REASON"
             python3 scripts/send_admin_alert.py \
@@ -74,7 +74,7 @@ jobs:
               --issue-url "$ISSUE_URL" > "$RUNNER_TEMP/news-alert.log" 2>&1 || echo "::warning::Failed to send admin alert"
             exit 1
           fi
-          echo "Morning issue is published: $ISSUE_URL"
+          echo "Morning issue is published in the local gh-pages branch file: $MANIFEST_PATH"
           exit 0
 
       - name: Set up Python
@@ -97,6 +97,7 @@ jobs:
           python3 scripts/prepare_review_delivery.py \
             --date "${{ steps.issue.outputs.date }}" \
             --base-url "$CONTENT_BASE_URL" \
+            --published-site-dir published-site \
             --output-dir review-dist \
             --review-warn-only
 
