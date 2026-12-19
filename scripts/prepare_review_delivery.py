@@ -7,6 +7,7 @@ import os
 import re
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import unquote
 from urllib.request import Request, urlopen
 
 from prompt_loader import prompt_template, render_prompt
@@ -26,6 +27,37 @@ def get_bytes(url: str) -> bytes:
 
 def get_json(url: str):
     return json.loads(get_bytes(url).decode('utf-8'))
+
+
+def read_local_file(path: Path, description: str) -> bytes:
+    if not path.is_file():
+        raise RuntimeError(f'Published {description} file is missing: {path}')
+    return path.read_bytes()
+
+
+def local_artifact_path(base: str, published_site_dir: Path, url: str) -> Path:
+    prefix = f'{base}/'
+    if not url.startswith(prefix):
+        raise RuntimeError(f'Published artifact URL is not under --base-url: {url}')
+    relative_path = unquote(url[len(prefix):].split('?', 1)[0].split('#', 1)[0])
+    site_root = published_site_dir.resolve()
+    artifact_path = (site_root / relative_path).resolve()
+    try:
+        artifact_path.relative_to(site_root)
+    except ValueError as exc:
+        raise RuntimeError(f'Published artifact URL resolves outside --published-site-dir: {url}') from exc
+    return artifact_path
+
+
+def get_artifact_bytes(base: str, published_site_dir: Path | None, url: str) -> bytes:
+    if published_site_dir is None:
+        return get_bytes(url)
+    path = local_artifact_path(base, published_site_dir, url)
+    return read_local_file(path, f'artifact for URL {url}')
+
+
+def get_artifact_json(base: str, published_site_dir: Path | None, url: str):
+    return json.loads(get_artifact_bytes(base, published_site_dir, url).decode('utf-8'))
 
 
 def write_podcast_text(path: Path, podcast_script: dict) -> None:
@@ -55,8 +87,16 @@ def email_safe_html(html_bytes: bytes) -> bytes:
     return html_text.encode('utf-8')
 
 
-def load_published_issue(base: str, issue_date: str) -> tuple[dict, dict]:
-    manifest = get_json(f'{base}/api/issues/{issue_date}/manifest.json')
+def load_published_issue(
+    base: str,
+    issue_date: str,
+    published_site_dir: Path | None = None,
+) -> tuple[dict, dict]:
+    if published_site_dir is None:
+        manifest = get_json(f'{base}/api/issues/{issue_date}/manifest.json')
+    else:
+        manifest_path = published_site_dir / 'api' / 'issues' / issue_date / 'manifest.json'
+        manifest = json.loads(read_local_file(manifest_path, 'manifest').decode('utf-8'))
     if manifest.get('date') != issue_date:
         raise RuntimeError(f'Manifest date is {manifest.get("date")}, expected {issue_date}')
     if manifest.get('status') != 'ready':
@@ -71,6 +111,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description='Prepare and LLM-review an already published daily issue')
     parser.add_argument('--date', required=True)
     parser.add_argument('--base-url', required=True)
+    parser.add_argument('--published-site-dir')
     parser.add_argument('--output-dir', default='review-dist')
     parser.add_argument(
         '--review-warn-only',
@@ -83,20 +124,31 @@ def main() -> int:
     base = args.base_url.rstrip('/')
     output_dir = (REPO_ROOT / args.output_dir).resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
-    manifest, published = load_published_issue(base, args.date)
+    published_site_dir = (
+        (REPO_ROOT / args.published_site_dir).resolve()
+        if args.published_site_dir
+        else None
+    )
+    manifest, published = load_published_issue(base, args.date, published_site_dir)
 
-    articles = get_json(published['articles'])
-    candidate_articles = get_json(published['candidate_articles']) if published.get('candidate_articles') else []
-    podcast_script = get_json(published['podcast_script'])
-    voice = get_json(published['voice']) if published.get('voice') else None
-    html_bytes = get_bytes(published['html'])
+    articles = get_artifact_json(base, published_site_dir, published['articles'])
+    candidate_articles = (
+        get_artifact_json(base, published_site_dir, published['candidate_articles'])
+        if published.get('candidate_articles') else []
+    )
+    podcast_script = get_artifact_json(base, published_site_dir, published['podcast_script'])
+    voice = (
+        get_artifact_json(base, published_site_dir, published['voice'])
+        if published.get('voice') else None
+    )
+    html_bytes = get_artifact_bytes(base, published_site_dir, published['html'])
     audio_url = published.get('audio')
-    audio_bytes = get_bytes(audio_url) if audio_url else None
+    audio_bytes = get_artifact_bytes(base, published_site_dir, audio_url) if audio_url else None
     report_from_manifest = manifest.get('pipeline_report') if isinstance(manifest.get('pipeline_report'), dict) else {}
     tts_mode = report_from_manifest.get('tts_mode')
     video_required = tts_mode == 'video-api-audio-video'
     video_url = published.get('video')
-    video_bytes = get_bytes(video_url) if video_url else None
+    video_bytes = get_artifact_bytes(base, published_site_dir, video_url) if video_url else None
     write_json_file(output_dir / f'manifest-{args.date}.json', manifest)
     if report_from_manifest:
         write_json_file(output_dir / f'pipeline-report-{args.date}.json', report_from_manifest)
@@ -157,8 +209,8 @@ def main() -> int:
     api_key = llm_api_key()
     if not api_key:
         raise RuntimeError('LENOVO_LLM_API_KEY is required for afternoon quality review')
-    endpoint = os.environ.get('LENOVO_LLM_BASE_URL', DEFAULT_LLM_BASE_URL).rstrip('/')
-    models = [DEFAULT_LLM_MODELS]
+    endpoint = (os.environ.get('LENOVO_LLM_BASE_URL') or DEFAULT_LLM_BASE_URL).rstrip('/')
+    models = [os.environ.get('LENOVO_LLM_MODEL') or DEFAULT_LLM_MODELS]
     review_prompt = render_prompt(
         NEWS_PROMPTS_FILE,
         'afternoon_review_user',
