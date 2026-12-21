@@ -518,7 +518,7 @@ def extract_json_object(text: str) -> dict:
                 while index < len(without_trailing_commas):
                     char = without_trailing_commas[index]
                     if not in_string:
-                        repaired.append(char)
+                        repaired.append({'，': ',', '：': ':'}.get(char, char))
                         if char == '"':
                             in_string = True
                         index += 1
@@ -536,8 +536,28 @@ def extract_json_object(text: str) -> dict:
                         while (lookahead < len(without_trailing_commas)
                                and without_trailing_commas[lookahead].isspace()):
                             lookahead += 1
-                        if (lookahead == len(without_trailing_commas)
-                                or without_trailing_commas[lookahead] in ',}]:'):
+                        is_closing_quote = (
+                            lookahead == len(without_trailing_commas)
+                            or without_trailing_commas[lookahead] in ',}]:')
+                        if lookahead < len(without_trailing_commas):
+                            delimiter = without_trailing_commas[lookahead]
+                            after_delimiter = lookahead + 1
+                            while (after_delimiter < len(without_trailing_commas)
+                                   and without_trailing_commas[after_delimiter].isspace()):
+                                after_delimiter += 1
+                            if delimiter == '，':
+                                # A wide comma ends a string only when another JSON
+                                # member (or a closing container) follows. This
+                                # keeps punctuation after a repaired inner quote
+                                # inside the string, as in malformed prose values.
+                                is_closing_quote = (
+                                    after_delimiter < len(without_trailing_commas)
+                                    and without_trailing_commas[after_delimiter] in '"}]')
+                            elif delimiter == '：':
+                                is_closing_quote = (
+                                    after_delimiter < len(without_trailing_commas)
+                                    and without_trailing_commas[after_delimiter] in '\"{[-0123456789tfn')
+                        if is_closing_quote:
                             repaired.append(char)
                             in_string = False
                         else:
@@ -546,7 +566,8 @@ def extract_json_object(text: str) -> dict:
                         continue
                     repaired.append(char)
                     index += 1
-                return json.loads(''.join(repaired), strict=False)
+                normalized = re.sub(r',(\s*[}\]])', r'\1', ''.join(repaired))
+                return json.loads(normalized, strict=False)
 
 
 def normalize_bearer_token(raw: str) -> str:
@@ -1558,16 +1579,32 @@ def _generate_podcast_dialogue_loop(
             provider_filter=provider_filter,
         )
         structure_issues = validate_podcast_dialogue(dialogue)
-        review, review_usage, review_model = review_podcast_dialogue(
-            endpoint=endpoint,
-            models=models,
-            api_key=api_key,
-            articles=articles,
-            dialogue=dialogue,
-            structure_issues=structure_issues,
-            attempt=attempt,
-            provider_filter=provider_filter,
-        )
+        review_unavailable = False
+        try:
+            review, review_usage, review_model = review_podcast_dialogue(
+                endpoint=endpoint,
+                models=models,
+                api_key=api_key,
+                articles=articles,
+                dialogue=dialogue,
+                structure_issues=structure_issues,
+                attempt=attempt,
+                provider_filter=provider_filter,
+            )
+        except Exception as exc:
+            review_unavailable = True
+            exception_summary = str(exc).strip()
+            exception_summary = (
+                exception_summary.splitlines()[0][:240]
+                if exception_summary else type(exc).__name__
+            )
+            review = {
+                'pass': False,
+                'issues': [f'podcast review unavailable: {exception_summary}'],
+                'repair_instruction': '',
+            }
+            review_usage = {}
+            review_model = 'unavailable'
 
         attempts.append({
             'attempt': attempt,
@@ -1578,7 +1615,10 @@ def _generate_podcast_dialogue_loop(
             'review_usage': review_usage,
         })
 
-        score = score_of(structure_issues, review)
+        score = score_of(
+            structure_issues,
+            {'issues': []} if review_unavailable else review,
+        )
         candidate = {
             'score': score,
             'attempt': attempt,
@@ -1593,6 +1633,26 @@ def _generate_podcast_dialogue_loop(
         # 同分时优先保留带着更多 Harness 反馈修订过的较新版本。
         if best is None or score <= best['score']:
             best = candidate
+
+        if review_unavailable and not structure_issues:
+            harness = {
+                'attempts': attempt,
+                'best_attempt': attempt,
+                'final_pass': False,
+                'final_issues': review['issues'],
+                'structure_issues': structure_issues,
+                'loop_exhausted': False,
+                'converged': False,
+                'review_unavailable': True,
+            }
+            return dialogue, _podcast_metadata(
+                models,
+                endpoint,
+                attempts,
+                candidate,
+                harness,
+                provider_filter=provider_filter,
+            )
 
         # 通过门禁：LLM Harness 认可，且没有真正的结构损坏
         review_pass = review.get('pass') is True and not structure_issues
@@ -1620,7 +1680,7 @@ def _generate_podcast_dialogue_loop(
             'attempt': attempt,
             'dialogue': dialogue,
             'structure_issues': structure_issues,
-            'review_issues': review.get('issues') or [],
+            'review_issues': [] if review_unavailable else review.get('issues') or [],
             'repair_instruction': review.get('repair_instruction') or '',
         })
 
