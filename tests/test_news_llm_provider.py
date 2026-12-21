@@ -39,6 +39,49 @@ class LlmProviderTests(unittest.TestCase):
 
         self.assertEqual(result, {'body': '正常正文'})
 
+    def test_extract_json_object_repairs_fullwidth_structural_punctuation(self) -> None:
+        result = pipeline.extract_json_object('{"pass"：true，"issues"：[]}')
+
+        self.assertEqual(result, {'pass': True, 'issues': []})
+
+    def test_extract_json_object_preserves_fullwidth_punctuation_in_strings(self) -> None:
+        result = pipeline.extract_json_object(
+            '{"pass"：true，"text"："中文，标点：保留"}'
+        )
+
+        self.assertEqual(result, {'pass': True, 'text': '中文，标点：保留'})
+
+    def test_podcast_loop_accepts_valid_dialogue_when_review_unavailable(self) -> None:
+        dialogue = [{'speaker': 'S1', 'text': '播客内容'}]
+        with (
+            patch.object(pipeline, 'llm_config', return_value=('https://lenovo.test/v1', ['test-model'])),
+            patch.object(
+                pipeline,
+                'generate_podcast_dialogue_once',
+                return_value=(dialogue, {'total_tokens': 5}, 'lenovo:test-model'),
+            ),
+            patch.object(
+                pipeline,
+                'review_podcast_dialogue',
+                side_effect=RuntimeError('malformed review JSON at char 13'),
+            ),
+        ):
+            result, metadata = pipeline._generate_podcast_dialogue_loop([], 'test-key')
+
+        harness = metadata['harness']
+        attempt = metadata['call_details']['podcast_attempts'][0]
+        self.assertEqual(result, dialogue)
+        self.assertFalse(harness['final_pass'])
+        self.assertEqual(
+            harness['final_issues'],
+            ['podcast review unavailable: malformed review JSON at char 13'],
+        )
+        self.assertFalse(harness['loop_exhausted'])
+        self.assertTrue(harness['review_unavailable'])
+        self.assertEqual(attempt['review_model'], 'unavailable')
+        self.assertEqual(attempt['review_usage'], {})
+        self.assertEqual(pipeline.podcast_advisory_acceptance_issues(result), [])
+
     def test_extract_json_object_repairs_unescaped_quotes_in_string(self) -> None:
         result = pipeline.extract_json_object(
             '{"body":"Codex和Responses API中引入"持续模式"，允许配置"}'
