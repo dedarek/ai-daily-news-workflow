@@ -32,7 +32,13 @@ from news_dedup import (
 from news_sources import collect_news_sources
 from news_brief import brief_text, group_brief, section_heading_html, section_label
 from news_highlights import FONT_STACK, render_highlights, validated_highlights
-from news_images import BODY_CONTAINER_CLASSES, EXCLUDED_CONTAINER_CLASSES, email_image_url, select_article_image_url
+from news_images import (
+    BODY_CONTAINER_CLASSES,
+    EXCLUDED_CONTAINER_CLASSES,
+    email_image_url,
+    localize_article_images,
+    select_article_image_url,
+)
 from news_sources.base import canonical_url
 from prompt_loader import prompt_template as prompt_template_from_file
 from prompt_loader import render_prompt as render_prompt_from_file
@@ -2616,6 +2622,7 @@ def main() -> int:
     moss_input_path = output_dir / f'podcast-moss-input-{args.date}.txt'
     voice_path = output_dir / f'voice-{args.date}.json'
     dialogue = apply_tts_warmup(dialogue)
+    localize_article_images(articles, output_dir / 'images' / args.date, args.date)
     render_html(args.date, content_date, articles, html_path, **digest)
     candidate_data_path.write_text(
         json.dumps([asdict(a) for a in candidates], ensure_ascii=False, indent=2),

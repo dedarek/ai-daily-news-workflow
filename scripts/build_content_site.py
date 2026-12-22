@@ -5,7 +5,7 @@ import argparse
 import html
 import json
 import shutil
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from news_public_fields import public_index, public_manifest, public_report
 
@@ -68,6 +68,27 @@ def first_existing(paths: list[Path], label: str) -> Path:
 
 def optional_existing(paths: list[Path]) -> Path | None:
     return next((path for path in paths if path.exists()), None)
+
+
+def sync_issue_images(dist: Path, site: Path, issue_date: str) -> None:
+    issue_day = datetime.strptime(issue_date, '%Y-%m-%d').date()
+    source = dist / 'images' / issue_date
+    image_root = site / 'images'
+    if source.is_dir():
+        shutil.copytree(source, image_root / issue_date, dirs_exist_ok=True)
+
+    if not image_root.is_dir():
+        return
+    cutoff = issue_day - timedelta(days=30)
+    for child in image_root.iterdir():
+        if child.is_symlink() or not child.is_dir():
+            continue
+        try:
+            directory_date = date.fromisoformat(child.name)
+        except ValueError:
+            continue
+        if directory_date.isoformat() == child.name and directory_date < cutoff:
+            shutil.rmtree(child)
 
 
 def render_index(latest: dict, issues: list[dict]) -> str:
@@ -141,6 +162,7 @@ def main() -> int:
     dist = (REPO_ROOT / args.dist_dir).resolve()
     site = Path(args.site_dir).resolve()
     site.mkdir(parents=True, exist_ok=True)
+    sync_issue_images(dist, site, args.date)
     manifest_path = first_existing([dist / f'manifest-{args.date}.json'], 'manifest')
     report_path = first_existing([dist / f'pipeline-report-{args.date}.json'], 'pipeline report')
     articles_path = first_existing(

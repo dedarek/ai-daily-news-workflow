@@ -1,5 +1,10 @@
+import hashlib
+import io
+import os
 import re
+from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit
+from urllib.request import Request, urlopen
 
 BODY_CONTAINER_CLASSES = {
     'article',
@@ -23,6 +28,98 @@ _GENERIC_PATH_RE = re.compile(
     r'|logo-wall|qbitai[-_]?(?:logo|icon)|arxiv-logo',
     re.I,
 )
+
+DEFAULT_IMAGE_BASE_URL = (
+    'https://raw.githubusercontent.com/dedarek/ai-daily-news-workflow/gh-pages/images'
+)
+MAX_IMAGE_BYTES = 8 * 1024 * 1024
+IMAGE_USER_AGENT = (
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) '
+    'AppleWebKit/537.36 (KHTML, like Gecko) '
+    'Chrome/131.0.0.0 Safari/537.36'
+)
+
+
+def _download_image_bytes(url: str) -> bytes:
+    parsed = urlsplit(url)
+    if parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username or parsed.password:
+        raise ValueError('unsupported image URL')
+    request = Request(url, headers={'User-Agent': IMAGE_USER_AGENT})
+    with urlopen(request, timeout=20) as response:
+        content_length = response.headers.get('Content-Length')
+        if content_length:
+            try:
+                declared_size = int(content_length)
+            except ValueError:
+                declared_size = None
+            if declared_size is not None and declared_size > MAX_IMAGE_BYTES:
+                raise ValueError('image response exceeds 8MB limit')
+        content = response.read(MAX_IMAGE_BYTES + 1)
+    if len(content) > MAX_IMAGE_BYTES:
+        raise ValueError('image response exceeds 8MB limit')
+    return content
+
+
+def _jpeg_bytes(image_bytes: bytes) -> bytes:
+    from PIL import Image
+
+    with Image.open(io.BytesIO(image_bytes)) as source:
+        source.load()
+        image = source.convert('RGB')
+    if image.width > 1200:
+        height = max(1, round(image.height * 1200 / image.width))
+        resampling = getattr(Image, 'Resampling', Image).LANCZOS
+        image = image.resize((1200, height), resampling)
+    output = io.BytesIO()
+    image.save(output, format='JPEG', quality=82)
+    return output.getvalue()
+
+
+def localize_article_images(
+    articles,
+    image_dir: Path,
+    issue_date: str,
+    base_url: str | None = None,
+    download_bytes=None,
+) -> None:
+    """Download article images as dated JPEGs and rewrite successful URLs."""
+    base = (base_url or os.environ.get('AI_DAILY_IMAGE_BASE_URL') or DEFAULT_IMAGE_BASE_URL).rstrip('/')
+    if not base:
+        base = DEFAULT_IMAGE_BASE_URL
+    fetch = download_bytes or _download_image_bytes
+    processed: dict[str, str | None] = {}
+
+    for article in articles:
+        original_url = getattr(article, 'image_url', '')
+        if not original_url:
+            continue
+        if original_url in processed:
+            if processed[original_url]:
+                article.image_url = processed[original_url]
+            continue
+
+        filename = f'{hashlib.sha1(original_url.encode("utf-8")).hexdigest()[:16]}.jpg'
+        image_path = image_dir / filename
+        try:
+            if not image_path.is_file() or image_path.stat().st_size == 0:
+                image_dir.mkdir(parents=True, exist_ok=True)
+                temporary_path = image_path.with_suffix('.jpg.tmp')
+                try:
+                    temporary_path.write_bytes(_jpeg_bytes(fetch(original_url)))
+                    temporary_path.replace(image_path)
+                finally:
+                    temporary_path.unlink(missing_ok=True)
+            hosted_url = f'{base}/{issue_date}/{filename}'
+            processed[original_url] = hosted_url
+            article.image_url = hosted_url
+        except Exception as exc:
+            processed[original_url] = None
+            image_hash = hashlib.sha1(original_url.encode('utf-8')).hexdigest()[:16]
+            print(
+                f'WARN image_localization_failed date={issue_date} image_sha1={image_hash} '
+                f'error={type(exc).__name__}',
+                flush=True,
+            )
 
 
 def email_image_url(url: str) -> str:
