@@ -30,7 +30,7 @@ _GENERIC_PATH_RE = re.compile(
 )
 
 DEFAULT_IMAGE_BASE_URL = (
-    'https://raw.githubusercontent.com/dedarek/ai-daily-news-workflow/gh-pages/images'
+    'https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images'
 )
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
 IMAGE_USER_AGENT = (
