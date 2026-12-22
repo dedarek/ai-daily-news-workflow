@@ -1,0 +1,57 @@
+{
+  "issue_date": "2026-12-22",
+  "content_date": "2026-12-22",
+  "tts_mode": "text-only",
+  "article_count": 11,
+  "candidate_count": 43,
+  "podcast_turns": 22,
+  "voice_turns": 0,
+  "html_bytes": 81138,
+  "podcast_bytes": 0,
+  "video_bytes": 0,
+  "digest_summary": "AI能力扩张与安全治理之间的张力正在加剧。Anthropic以空间推理和计算机操控能力推进模型迭代，OpenAI则因高风险评级收紧实验模型访问权限；微软CEO公开批评AI实验室在安全领域的角色矛盾，纽约州立法要求训练数据透明与内容溯源，而一项研究发现头部聊天机器人公司正在阻止外部独立测试心理健康风险。行业正面临一个分水岭：能力竞赛加速的同时，外部监督机制能否跟上。",
+  "brief": [
+    {
+      "article_id": 1,
+      "section": "🔥 今日焦点",
+      "headline": "Anthropic发布Claude Opus 5.6与Sonnet 5.6，强化计算机操控与空间推理能力",
+      "detail": "Opus 5.6在一项限时空间拼图测试中五次全部成功，前代Opus 5.5五次均未完成，两款新模型维持与前代相同的每token定价。"
+    },
+    {
+      "article_id": 2,
+      "section": "🚀 产品发布",
+      "headline": "OpenAI将实验性模型GPT-Ada限制向Voyager计划合作伙伴开放",
+      "detail": "该模型在网络安全和生物化学能力方面达到高风险评级，仅向通过申请的企业和研究团队提供。"
+    },
+    {
+      "article_id": 3,
+      "section": "💼 行业动态",
+      "headline": "微软CEO纳德拉发文抨击AI实验室\"制造网络安全危机再从中牟利\"",
+      "detail": "纳德拉引用摩根大通CEO的话称向AI实验室买安全防御如同\"纵火犯向你卖灭火器\"，呼吁实验室将精力转向防御性技术。"
+    },
+    {
+      "article_id": 4,
+      "section": "📜 政策 & 监管",
+      "headline": "纽约州签署两项AI法案，要求公开训练数据摘要并为AI生成内容嵌入来源标记",
+      "detail": "开发者须在网上公布使用了哪些类型的数据集，大型平台不得删除AI内容中的来源元数据并须向用户展示。"
+    },
+    {
+      "article_id": 5,
+      "section": "💡 前沿研究",
+      "headline": "研究发现AI聊天机器人公司阻止独立测试心理健康风险",
+      "detail": "研究机构调查12款服务，发现它们全部通过法律和技术手段阻止外部研究者测试心理健康风险，合计日活超10亿。"
+    },
+    {
+      "article_id": 6,
+      "section": "🔓 开源热榜",
+      "headline": "Earendil发布开源智能体协作平台Pi Roam，获2500万美元种子轮",
+      "detail": "团队可在Pi Roam上按需启动临时工具供多人在线协作，用完即关，无需永久部署。"
+    },
+    {
+      "article_id": 7,
+      "section": "🤖 Agent & 工具",
+      "headline": "Amazon向AI代理Instinct开放商品目录，结账仍须转交Alexa",
+      "detail": "Instinct的AI助手可浏览Amazon商品并推荐，但用户下单时会被转交给Amazon自有的Alexa购物代理完成。"
+    }
+  ]
+}
