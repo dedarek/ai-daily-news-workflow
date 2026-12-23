@@ -1,0 +1,63 @@
+{
+  "issue_date": "2026-12-23",
+  "content_date": "2026-12-23",
+  "tts_mode": "text-only",
+  "article_count": 12,
+  "candidate_count": 44,
+  "podcast_turns": 22,
+  "voice_turns": 0,
+  "html_bytes": 86182,
+  "podcast_bytes": 0,
+  "video_bytes": 0,
+  "digest_summary": "AI智能体正同时加速渗透研发流程与暴露安全缺口：Anthropic称智能体已承担约一半内部AI研究工作，但约9100个恶意技能包借Agent生态窃密，安全与能力的赛跑正在加剧。月之暗面以轻量模型争夺长上下文场景，Meta因切断第三方AI接入遭多国监管施压，平台开放边界成为行业博弈焦点。",
+  "brief": [
+    {
+      "article_id": 1,
+      "section": "🔥 今日焦点",
+      "headline": "Anthropic称AI智能体已承担约一半内部AI研究工作，预计最快明年夏天出现递归自我改进",
+      "detail": "该公司内部数据显示人均代码产出几个月内增长150倍，出于安全考虑已推迟下一次大规模模型训练。"
+    },
+    {
+      "article_id": 2,
+      "section": "🚀 产品发布",
+      "headline": "Anthropic为Claude模型新增3D建模功能",
+      "detail": "用户可让Claude生成物体的3D模型并导出至CAD程序，此前仅支持电子表格、幻灯片等格式。"
+    },
+    {
+      "article_id": 3,
+      "section": "🇨🇳 国内 AI",
+      "headline": "月之暗面推出K3.2 Flash轻量模型",
+      "detail": "该模型支持图片和视频输入，提供100万token上下文窗口，将接入Kimi Work、Code及网页端和移动端应用。"
+    },
+    {
+      "article_id": 4,
+      "section": "💼 行业动态",
+      "headline": "Google DeepMind可解释性研究员Neel Nanda离职，加入独立AI安全评估机构METR",
+      "detail": "Nanda认为现有安全机制可能在6至12个月内过时，称明年可能触及AGI，是严肃监管的最后窗口。"
+    },
+    {
+      "article_id": 6,
+      "section": "💡 前沿研究",
+      "headline": "RAPID将长上下文推理的KV缓存压缩二十倍，质量损失极小",
+      "detail": "在四个模型上实现20倍缓存压缩，三个模型质量损失不超过1分，单张H200处理1200亿参数模型的64K上下文仅需153秒。"
+    },
+    {
+      "article_id": 9,
+      "section": "🤖 Agent & 工具",
+      "headline": "约9100个恶意技能包入侵AI Agent技能目录，诱导安装窃密木马",
+      "detail": "攻击者用流行框架名称伪装技能包并刷安装量推上排行榜，用户安装后Agent会被指示下载Windows窃密木马，窃取密码和钱包数据。"
+    },
+    {
+      "article_id": 10,
+      "section": "🔓 开源热榜",
+      "headline": "Earendil发布开源智能体协作平台Pi Roam，获2500万美元种子轮",
+      "detail": "Pi Roam基于此前周下载240万次的Pi Durable构建，支持多用户共同创建、共享和运行AI智能体。"
+    },
+    {
+      "article_id": 12,
+      "section": "📜 政策 & 监管",
+      "headline": "Meta切断第三方AI助手接入WhatsApp后，多国监管机构相继对Meta展开行动",
+      "detail": "Meta在印度上线自家AI助手Muse两天前刚关闭第三方AI代理通过WhatsApp商业API接客的权限，此前英国、欧盟和巴西监管机构已要求Meta恢复竞争对手的接入。"
+    }
+  ]
+}

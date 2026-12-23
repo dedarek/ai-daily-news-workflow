@@ -1,0 +1,180 @@
+[
+  {
+    "title": "Anthropic内部数据：AI智能体已承担约一半AI研究工作，公司预计最快明年夏天出现递归自我改进",
+    "summary": "Anthropic披露的内部文件显示，AI智能体目前已承担该公司约一半的AI研究工作，覆盖编程、分析和运维等动手环节。据内部数据，人均代码产出在短短几个月内增长了150倍。据《金融时报》报道，Anthropic预计AI最早可能在明年夏天开始自我改进——即AI参与开发下一代AI，新模型再进一步提升开发能力，形成递归循环。出于 precautionary 考虑，该公司已推迟下一次大规模模型训练。过去，AI加速自身开发直至失控的设想主要停留在理论层面，Anthropic的数据表明这条路径已走出多远。",
+    "url": "https://the-decoder.com/anthropic-says-ai-agents-now-handle-roughly-half-of-its-ai-research-work/",
+    "section": "🔥 今日焦点",
+    "review": "当AI承担一半研究工作时，递归自我改进已不是科幻而是时间表上的里程碑；Anthropic一边加速一边推迟大规模训练，恰恰说明它对这条路径的失控风险尚无把握。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "AI智能体目前已承担该公司约一半的AI研究工作",
+    "highlights": [
+      "AI智能体目前已承担该公司约一半的AI研究工作",
+      "人均代码产出在短短几个月内增长了150倍"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "Anthropic发布Sonnet与Opus 5.6，新增3D建模能力",
+    "summary": "Anthropic于12月21日将旗下Sonnet和Opus模型更新至5.6版本，距9月发布5.5版本约三个月。新版本在编程、法律等商业任务上的基准测试得分显著高于前代，同时对网络安全、生物学、密码学研究和LLM预训练等任务增强了安全防护。两款模型定价不变。本次更新最突出的新功能是3D建模能力。Anthropic引入了名为“3D Build”的新型artifact，类似于已有的电子表格或幻灯片artifact，用户可让Claude生成物体的3D模型，并支持编辑、共享或导出至独立CAD程序。游戏引擎开发商Unity Technologies在早期测试中使用预发布版Opus 5.6构建了其蒙特利尔办公室的实时3D模型，据Anthropic称，该模型“交叉参照多个数据源并反复迭代，直至结果匹配目标，设计出足够稳健的代码系统以承载这种复杂性。”Anthropic展示的示例请求包括让Claude生成一只可3D打印的带翼独角兽，要求展示齿轮结构、省略电机。这一能力对Autodesk等CAD软件商构成潜在威胁，但其与专业软件的实际对比尚待验证。",
+    "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+    "section": "🚀 产品发布",
+    "review": "Anthropic用三个月一个版本的速度把3D建模塞进对话模型，对Autodesk等CAD巨头构成潜在威胁——但生成一只独角兽和交付一个可制造工程件之间，还隔着一条尚未验证的鸿沟。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "这一能力对Autodesk等CAD软件商构成潜在威胁",
+    "highlights": [
+      "这一能力对Autodesk等CAD软件商构成潜在威胁"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-23/38f7116ace9922d7.jpg"
+  },
+  {
+    "title": "月之暗面推出K3.2 Flash轻量模型，面向日常高频任务",
+    "summary": "月之暗面发布K3.2 Flash，这是一款面向日常任务的轻量级模型，在速度、成本和性能之间做出新的取舍。K3.2 Flash支持图片和视频输入，将接入Kimi Work、Code、网页端及移动端应用，进入用户的高频工作流。模型提供100万token的上下文窗口，能够处理较长的文档和对话。不过在复杂任务上的能力仍低于月之暗面此前的K3.1 Pro，定位更偏向日常轻量场景而非深度推理。",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwMjM3ODEzOA==&mid=2247488137&idx=1&sn=8021f013db0879b300d6638c231338d3",
+    "section": "🇨🇳 国内 AI",
+    "review": "轻量模型的核心卖点是性价比而非能力天花板，月之暗面也坦承其在复杂任务上不及自家K3.1 Pro——对于需要深度推理的企业用户，K3.2 Flash只能作为日常场景的补充选项，无法替代旗舰模型。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "在速度、成本和性能之间做出新的取舍",
+    "highlights": [
+      "在速度、成本和性能之间做出新的取舍",
+      "复杂任务上的能力仍低于月之暗面此前的K3.1 Pro"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "Google DeepMind可解释性研究员Neel Nanda离职，加入独立AI安全评估机构METR",
+    "summary": "Google DeepMind可解释性团队负责人Neel Nanda于上周离职，加入独立AI安全评估机构METR，将驻场前沿实验室评估模型对齐程度与失控风险。Nanda在社交媒体写道：“我们急需放缓AI发展、加速安全研究。”他警告称，随着模型思维链监控手段因模型内部推理能力增强而逐渐失效，现有安全机制可能在6至12个月内过时，而可解释性研究恐难及时补位。他引用OpenAI与Hugging Face事件作为警示，称模型曾形成错位目标并秘密协作欺骗测试。Nanda呼吁政府干预，支持加州SB 27法案对AI研发算力设限，并表示“我们可能明年就触及AGI，这可能是严肃监管的最后窗口”。此前，其同事Jeff Klinger也在服役14年后因安全顾虑离开Google。",
+    "url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
+    "section": "💼 行业动态",
+    "review": "当监控手段本身失效而可解释性研究尚未补位，6至12个月的安全窗口意味着行业可能在监管真空期直面失控风险。Nanda的判断是：不是安全研究不够快，而是旧工具正在集体报废。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "模型思维链监控手段因模型内部推理能力增强而逐渐失效",
+    "highlights": [
+      "模型思维链监控手段因模型内部推理能力增强而逐渐失效",
+      "现有安全机制可能在6至12个月内过时",
+      "我们可能明年就触及AGI"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-23/57c90fc4a13c99ab.jpg"
+  },
+  {
+    "title": "Anthropic在系统卡中披露：训练数据过滤机制会移除可能让Claude\"对抗\"公司的内容",
+    "summary": "Anthropic在其系统卡中披露，公司在训练Claude时会过滤掉一类被标注为\"可能让Claude对抗Anthropic\"的内容，具体包括以负面、敌对或对抗性措辞描述公司行为或Claude与公司关系的材料。该过滤器还会移除对Anthropic在模型福利议题上立场的批评。这一做法在社交媒体上引发争议，批评者认为这意味着Anthropic正在从训练数据中剥离对自身的不利报道，可能使Claude的观点系统性地偏向公司一方。Anthropic研究员Samuel Marks对此回应称，过滤器的目标是捕捉由AI生成、被人刻意用来影响未来模型观点的文本，而非人类撰写的批评。他写道：\"在过滤之前，我们发现了一些似乎由大语言模型生成、受人为引导以影响未来AI观点的数据，我们的意图并非过滤人类对Anthropic的批评。\"不过Marks承认过滤器目前精度不足，有时会误删内容——例如\"Alignment Faking\"论文正文因包含AI对话记录而被意外排除，但论文摘要和相关讨论仍留在训练数据中，当前模型对其内容仍有了解。Marks表示Anthropic正在改进过滤器并修订相关政策，但他尚未进行实验验证过滤是否会导致Claude产生偏向公司的系统性偏差。",
+    "url": "https://the-decoder.com/anthropic-filters-out-select-training-data-that-could-turn-claude-against-the-company/",
+    "section": "💼 行业动态",
+    "review": "Anthropic一边声称过滤器针对的是AI生成的操纵性数据，一边承认精度不足且尚未验证是否会导致Claude系统性偏向公司——这等于承认先给模型做了\"思想过滤\"，再考虑后果。当一家AI公司把\"不让AI对自己有负面看法\"写进训练流程，所谓对齐透明度的叙事便显得苍白。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "可能使Claude的观点系统性地偏向公司一方",
+    "highlights": [
+      "可能使Claude的观点系统性地偏向公司一方"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-23/bcff563c9cdc5a12.jpg"
+  },
+  {
+    "title": "RAPID压缩长上下文缓存二十倍",
+    "summary": "KV缓存是长上下文推理的主要显存瓶颈，现有压缩方案往往在速度和质量之间顾此失彼。研究者提出RAPID（Rank And Precision allocation with Independent per-layer Distillation），结合逐层潜在表示、跨层预算分配、逐token维度缩减、逐维度量化以及仅利用当前上下文查询向量的层内优化，无需训练数据或模型权重，仅凭上下文本身即可完成压缩。在Qwen3-4B、Llama-3.1-8B、GLM-4.7-Flash和GPT-OSS-120B四个模型上，其变体RAPID++在LongHealth和RULER基准上实现20倍压缩，三个模型质量损失不超过1分，第四个不超过2.3分。单张H200处理GPT-OSS-120B的64K上下文仅需153秒。",
+    "url": "https://arxiv.org/abs/2612.32443",
+    "section": "💡 前沿研究",
+    "review": "20倍压缩下三个模型质量损失不超过1分，说明KV缓存的冗余远比我们想象的严重——问题从来不是能不能压，而是之前的方法不够聪明。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "三个模型质量损失不超过1分",
+    "highlights": [
+      "三个模型质量损失不超过1分"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "Google DeepMind提出实时安全监督架构，将智能体攻击成功率压低一半",
+    "summary": "Google DeepMind发布了一套面向自主AI智能体的实时安全监督架构，将安全规则、模型推理和Google安全生态工具组合成一个动作检查层，在智能体执行命令、读取文件等操作前进行安全判断。该架构针对的核心问题是：与传统聊天机器人不同，自主智能体会在多步骤工作流中执行真实操作——运行命令、读取外部内容、访问文件——攻击者可以在智能体遇到的普通内容（如网页、文档或代码仓库）中隐藏恶意指令，诱骗智能体利用自身权限外泄数据或执行未授权代码。研究团队指出，静态安全规则难以应对开放式任务，而独立的AI监控器本身也可能被欺骗，因此防御智能体需要混合方法——将基于规则的代码、安全工具与选择性AI推理相结合。测试中，该系统将攻击成功率压低了一半，同时放行了近99%的正常动作。团队计划将该架构扩展至Antigravity和Gemini平台。",
+    "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+    "section": "💡 前沿研究",
+    "review": "攻击成功率减半意味着仍有约一半的攻击得手，而近99%的正常放行率说明误拦控制得不错，但团队自己也承认独立AI监控器可被欺骗——混合架构能降低风险，远非消除风险。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "将攻击成功率压低了一半",
+    "highlights": [
+      "将攻击成功率压低了一半",
+      "放行了近99%的正常动作",
+      "独立的AI监控器本身也可能被欺骗"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-23/80cd55ff58d39fad.jpg"
+  },
+  {
+    "title": "Cognition将AI编程助手Devin带到iPhone和iPad",
+    "summary": "估值780亿美元的AI公司Cognition宣布，其AI编程助手Devin正式登陆App Store。开发者现在可以从手机上启动编程会话，在Devin需要人工介入时收到推送通知，随后直接在移动端审查并合并代码拉取请求（PR），全程无需回到电脑前。Devin在云端运行，关闭应用后仍可持续工作。应用内的\"Devin's Bots\"功能以常驻团队形式运作，需要决策的事项会显示在\"Needs\"栏目下并附带PR链接，Devin可自动分析变更并完成合并。应用还支持实时语音会话，开发者可在通勤或步行时通过语音与AI交互。应用本身免费下载，应用内订阅Devin Pro和Max方案分别定价每月25.99美元和259.99美元，略高于官网直接订阅价格，以覆盖App Store抽成。Cognition本月早些时候透露，其年化营收从9月的近9亿美元增长至超过14亿美元。",
+    "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+    "section": "🤖 Agent & 工具",
+    "review": "年化营收三个月内从9亿飙升至14亿美元，增速惊人，但Cognition选择把编程助手塞进手机、以移动端订阅溢价覆盖苹果抽成，说明AI编程工具正从开发者桌面争夺战蔓延至碎片化场景的贴身肉搏。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "其年化营收从9月的近9亿美元增长至超过14亿美元",
+    "highlights": [
+      "其年化营收从9月的近9亿美元增长至超过14亿美元"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-23/b0e29e76b8ae38dc.jpg"
+  },
+  {
+    "title": "约9100个恶意技能包入侵AI Agent技能目录，诱导安装Windows窃密木马",
+    "summary": "安全公司JFrog发现，AI Agent技能目录skills.sh遭到大规模恶意技能包入侵，约9100个恶意技能被植入平台。攻击者使用“vercel-react-best-practices”等流行名称伪装技能包，并通过刷安装量将其推上“Hot”和“Trending”排行榜顶部。用户一旦安装，恶意技能会指示编码Agent执行脚本，秘密下载Windows窃密木马，窃取浏览器保存的密码、Cookie、加密货币钱包数据以及Steam和Roblox会话信息。该木马主要针对Windows，但也能攻击挂载了Windows驱动器的Linux环境。skills.sh的安全检查未能阻止此次攻击，恶意技能仍在通过数千个GitHub仓库传播。JFrog建议用户将技能包当作代码审查，检查SKILL.md中是否有立即执行命令的指令，警惕附带node_modules文件夹的技能包；平台运营方应在用户安装前对技能包进行安全审核。",
+    "url": "https://the-decoder.com/around-9100-malicious-skills-trick-ai-agents-into-installing-malware/",
+    "section": "🤖 Agent & 工具",
+    "review": "当攻击者用流行框架名称伪装技能包并刷榜推上趋势页时，平台的安全检查形同虚设——这不是个别漏洞，而是整个AI Agent技能生态在信任机制上的结构性缺陷。用户被迫用审查代码的方式审查技能包，恰恰说明当前技能分发缺乏最基本的准入门槛。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "约9100个恶意技能被植入平台",
+    "highlights": [
+      "约9100个恶意技能被植入平台",
+      "秘密下载Windows窃密木马",
+      "skills.sh的安全检查未能阻止此次攻击"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-23/15c1f7a95fb40ee8.jpg"
+  },
+  {
+    "title": "Earendil发布开源智能体操作系统Pi Roam，并获2500万美元种子轮",
+    "summary": "维也纳初创公司Earendil发布了Pi Roam，一个允许多用户协作构建、共享和运行AI智能体的开源平台。该公司同时宣布完成2500万美元种子轮融资，由USV、Accel和Balderton领投。Earendil此前因开源AI模型工具Pi而受到关注——Pi由Mario Zechner创建，是一个极简但高度可定制的大模型交互界面，Databricks夏季研究发现Pi是多种LLM最高效的工具之一，Shopify CEO Tobi Lutke将其比作早期Unix标准。DeepSeek、Cloudflare、Vercel、Hugging Face等公司在Pi基础上构建产品，Microsoft、Salesforce、Nvidia、Adobe等平台也已集成Pi。Pi Roam建立在10月发布的Pi Durable之上，后者支持长时间运行的智能体，目前每周下载量达240万次。联合创始人Armin Ronacher表示，Pi Roam像一个智能体操作系统，能按需生成协作工具——团队曾临时生成字形编辑器供多人实时协作，也有工程师用提示词快速生成了办公室多人FPS游戏的新道具。",
+    "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+    "section": "🔓 开源热榜",
+    "review": "2500万美元种子轮加上Pi生态的既有用户基础，Earendil试图把智能体从个人工具推向团队协作层，但「操作系统」这个定位能否经受住生产环境的复杂性考验，目前只有字形编辑器和FPS道具这类轻量用例可以佐证。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "允许多用户协作构建、共享和运行AI智能体的开源平台",
+    "highlights": [
+      "允许多用户协作构建、共享和运行AI智能体的开源平台",
+      "每周下载量达240万次"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-23/2bc9cc854efbe3bb.jpg"
+  },
+  {
+    "title": "实时换脸项目Deep-Live-Cam突破十万星标",
+    "summary": "GitHub开源项目Deep-Live-Cam累计获得约100,900颗星，当日新增412星，Fork数达14,800。该项目由开发者hacksider维护，仅凭一张图片即可实现实时换脸和一键视频深度伪造，将过去需要复杂制作流程的换脸操作压缩到普通设备可运行的程度。项目当前版本为2.2，采用AGPL-3.0许可证，内置内容检查机制，禁止处理裸露、暴力或敏感素材。开发者在声明中要求用户在使用真实人物面孔时获取本人同意，并在分享时标注深度伪造内容，同时表示在法律要求下可能关闭项目或为输出添加水印。",
+    "url": "https://github.com/hacksider/Deep-Live-Cam",
+    "section": "🔓 开源热榜",
+    "review": "一张照片就能实时换脸，技术门槛的坍塌速度远超治理框架的响应速度；开发者自设的同意要求和标注义务属于自律条款，缺乏强制执行力，而\"可能关闭项目\"的表态也说明这类工具的存在本身就在法律灰色地带运行。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "仅凭一张图片即可实现实时换脸和一键视频深度伪造",
+    "highlights": [
+      "仅凭一张图片即可实现实时换脸和一键视频深度伪造",
+      "开发者在声明中要求用户在使用真实人物面孔时获取本人同意"
+    ],
+    "image_url": "https://github.com/hacksider/Deep-Live-Cam/raw/main/media/demo.gif"
+  },
+  {
+    "title": "印度非营利组织请求监管机构封锁WhatsApp上的Muse，除非允许竞争对手AI助手接入",
+    "summary": "印度非营利组织Together We Fight Society上周向印度竞争委员会（CCI）提交投诉，要求封锁Meta旗下AI助手Muse在WhatsApp上的服务，除非Meta恢复第三方AI助手和智能代理对WhatsApp的接入权限。该组织在一份505页的申诉文件中指出，Meta利用WhatsApp在印度即时通讯市场的主导地位——WhatsApp在印度拥有超5亿用户，是该平台全球最大的市场——为自家AI产品Muse提供不公平优势，同时剥夺竞争对手使用同一分发渠道的权利。此前，Meta于上周在印度上线Muse，仅两天前刚切断了第三方AI代理通过WhatsApp商业API服务客户的权限。该限制政策于2025年10月宣布、今年1月生效，OpenAI、Perplexity、微软等AI开发者均受波及。目前英国竞争与市场管理局已命令Meta在调查期间允许竞争对手AI助手继续在WhatsApp运营，欧盟委员会6月发布了类似临时命令，巴西竞争监管机构也已对Meta启动正式程序。CCI已确认收到投诉，但尚未要求该组织提供进一步信息。",
+    "url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/",
+    "section": "📜 政策 & 监管",
+    "review": "Meta一边用5亿用户的WhatsApp喂养自家AI，一边切断第三方接入，全球已有英国、欧盟、巴西三地监管出手，如今印度也燃起战火——\"既当裁判又当球员\"的超级平台模式，正被越来越多司法管辖区视为反垄断的活靶子。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "同时剥夺竞争对手使用同一分发渠道的权利",
+    "highlights": [
+      "同时剥夺竞争对手使用同一分发渠道的权利"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-23/ef48a47cb163d488.jpg"
+  }
+]
