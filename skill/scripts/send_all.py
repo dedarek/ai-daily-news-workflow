@@ -11,10 +11,12 @@ import sys
 import time
 from datetime import datetime, timezone
 from email.message import EmailMessage
+from email.mime.image import MIMEImage
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.policy import SMTP
 from pathlib import Path
+from uuid import uuid4
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 TMP = Path('/tmp')
@@ -291,6 +293,51 @@ def read_recipients(audience: str) -> list[str]:
     return validated
 
 
+HOSTED_IMAGE_PATH_RE = re.compile(
+    r'/images/(\d{4}-\d{2}-\d{2})/([^/\\?#\"\'<>]+?\.jpg)(?=$|[?#])',
+    flags=re.IGNORECASE,
+)
+IMG_SRC_RE = re.compile(r'(<img\b[^>]*?\bsrc\s*=\s*)([\"\'])(.*?)\2', flags=re.IGNORECASE | re.DOTALL)
+
+
+def inline_hosted_images(html_content: str, artifact_dir: Path) -> tuple[str, list[MIMEImage]]:
+    image_parts: list[MIMEImage] = []
+    image_cids: dict[str, str | None] = {}
+
+    def replace_src(match: re.Match[str]) -> str:
+        src = match.group(3)
+        hosted_path = HOSTED_IMAGE_PATH_RE.search(src)
+        if hosted_path is None:
+            return match.group(0)
+
+        image_date, filename = hosted_path.groups()
+        relative_path = f'{image_date}/{filename}'
+        if relative_path not in image_cids:
+            image_path = artifact_dir / 'images' / image_date / filename
+            try:
+                image_data = image_path.read_bytes()
+            except OSError as exc:
+                image_cids[relative_path] = None
+                warning = str(exc).replace('\\r', ' ').replace('\\n', ' ')
+                print(f'WARN inline_image_unavailable path={image_path} error={warning}', file=sys.stderr, flush=True)
+                return match.group(0)
+
+            cid = f'ai-daily-image-{uuid4().hex}@ai-daily-news'
+            image_part = MIMEImage(image_data, _subtype='jpeg', policy=SMTP)
+            image_part.add_header('Content-ID', f'<{cid}>')
+            image_part.add_header('Content-Disposition', 'inline')
+            image_parts.append(image_part)
+            image_cids[relative_path] = cid
+
+        cid = image_cids[relative_path]
+        if cid is None:
+            return match.group(0)
+        rewritten_src = f'cid:{cid}'
+        return f'{match.group(1)}{match.group(2)}{rewritten_src}{match.group(2)}'
+
+    return IMG_SRC_RE.sub(replace_src, html_content), image_parts
+
+
 def build_message(
     date_str: str,
     sender: str,
@@ -298,7 +345,12 @@ def build_message(
     html_content: str,
     media_path: Path | None,
     media_kind: str,
+    artifact_dir: Path | None = None,
 ) -> MIMEMultipart:
+    inline_images: list[MIMEImage] = []
+    if artifact_dir is not None:
+        html_content, inline_images = inline_hosted_images(html_content, artifact_dir)
+
     message = MIMEMultipart('mixed', policy=SMTP)
     message['Subject'] = f'每日AI热点新闻— {date_str}'
     message['From'] = sender
@@ -309,7 +361,14 @@ def build_message(
     plain = re.sub(r'\s+', ' ', plain).strip()
     alternative.attach(MIMEText(plain, 'plain', 'utf-8'))
     alternative.attach(MIMEText(html_content, 'html', 'utf-8'))
-    message.attach(alternative)
+    if inline_images:
+        related = MIMEMultipart('related', policy=SMTP)
+        related.attach(alternative)
+        for image_part in inline_images:
+            related.attach(image_part)
+        message.attach(related)
+    else:
+        message.attach(alternative)
     if media_path is None:
         return message
 
@@ -424,7 +483,9 @@ def main() -> int:
 
         def deliver(batch):
             label = batch[0] if len(batch) == 1 else 'undisclosed-recipients:;'
-            message = build_message(args.date, sender, label, html_content, media_path, media_kind)
+            message = build_message(
+                args.date, sender, label, html_content, media_path, media_kind, artifact_dir=artifact_dir
+            )
             return send_batch(host, port, sender, password, batch, message)
 
         def between(index):
