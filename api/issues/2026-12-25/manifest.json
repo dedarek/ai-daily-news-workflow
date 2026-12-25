@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-25",
+  "status": "ready",
+  "created_at": "2026-12-25T06:09:47.559111+00:00",
+  "quality": {
+    "deterministic": "pass",
+    "agent_review": "not_run"
+  },
+  "pipeline_report": {
+    "issue_date": "2026-12-25",
+    "content_date": "2026-12-25",
+    "tts_mode": "text-only",
+    "article_count": 12,
+    "candidate_count": 34,
+    "podcast_turns": 22,
+    "voice_turns": 0,
+    "html_bytes": 84785,
+    "podcast_bytes": 0,
+    "video_bytes": 0,
+    "digest_summary": "AI能力扩张正同时加速攻防两端的军备竞赛：攻击者借助AI工具发起的求助量激增3000%，安全企业以收购补位；OpenAI CEO则呼吁设立联邦机构为最强系统设限。开源侧，腾讯闪电模型与物理仿真基础模型分别瞄准办公提效和工业落地，但千万行AI代码引发数学家联署抵制，暴露出AI生成内容可信度的现实困境。",
+    "brief": [
+      {
+        "article_id": 1,
+        "section": "🔥 今日焦点",
+        "headline": "腾讯开源混元闪电模型，强化办公、编程与电脑操作能力",
+        "detail": "公测反馈显示推理速度提升25%、Token消耗减少30%以上，API输入价格维持每百万Token 0.5元不变。"
+      },
+      {
+        "article_id": 2,
+        "section": "📜 政策 & 监管",
+        "headline": "OpenAI CEO呼吁美国设立联邦机构监管最强AI系统",
+        "detail": "该机构将仅监管少数开发最先进AI系统的公司，权限限于可能引发灾难性危害的系统，要求企业在突破能力上限前证明安全性。"
+      },
+      {
+        "article_id": 3,
+        "section": "🚀 产品发布",
+        "headline": "ChatGPT新增音频生成功能，可用文字描述生成视频和游戏的立体声音轨",
+        "detail": "付费用户在网页端或桌面端的Work模式下描述所需声音即可生成音效和环境音，暂不支持API和完整歌曲。"
+      },
+      {
+        "article_id": 5,
+        "section": "💰 商业&融资",
+        "headline": "Palo Alto Networks收购Terra Security，加强AI驱动网络威胁防御",
+        "detail": "据Calcalist报道交易价约5.5亿美元，Terra用AI智能体和人工渗透测试帮助企业提前发现安全漏洞。"
+      },
+      {
+        "article_id": 6,
+        "section": "💼 行业动态",
+        "headline": "Cloudflare网络攻击求助量12月激增3000%，攻击者开始用AI工具发起攻击",
+        "detail": "求助激增源于攻击者用AI自动迭代攻击手段、遍历凭据列表突破防线，且优先瞄准防护薄弱的非生产环境。"
+      },
+      {
+        "article_id": 7,
+        "section": "💡 前沿研究",
+        "headline": "547位数学家联署抵制Anthropic研究员，称其千万行AI代码为\"Lean垃圾\"",
+        "detail": "该研究员声称用AI证明了abc猜想等未解问题，但发布的1458万行代码全部以随机字符串命名，批评者认为是在故意混淆以保护未发布的模型信息。"
+      },
+      {
+        "article_id": 10,
+        "section": "🔓 开源热榜",
+        "headline": "开源项目t3code让用户从手机远程操控本地AI编码代理",
+        "detail": "只要电脑已配好Claude Code、Codex等代理，t3code即可接管，支持在桌面开任务、手机审批下一步，或中途切换模型继续处理。"
+      },
+      {
+        "article_id": 12,
+        "section": "🇨🇳 国内 AI",
+        "headline": "物原科技发布通用物理基础模型，工业仿真速度约为传统求解器的千倍",
+        "detail": "该模型在12个领域30项仿真任务中达到工业级精度，不同工程任务仅需少量专用数据即可适配。"
+      }
+    ]
+  },
+  "published_artifacts": {
+    "index": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-25/index.json",
+    "candidate_articles": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-25/candidate-news.json",
+    "articles": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-25/articles.json",
+    "podcast_script": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-25/podcast-script.json",
+    "podcast_script_text": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-25/podcast-script.txt",
+    "podcast_dialogue_text": "https://dedarek.github.io/ai-daily-news-workflow/podcast-dialogue/2026-12-25.txt",
+    "podcast_moss_input": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-25/podcast-moss-input.txt",
+    "voice": null,
+    "voice_timeline": null,
+    "html": "https://dedarek.github.io/ai-daily-news-workflow/html/2026-12-25.html",
+    "audio": null,
+    "video": null,
+    "pipeline_report": "https://dedarek.github.io/ai-daily-news-workflow/api/issues/2026-12-25/pipeline-report.json"
+  }
+}
