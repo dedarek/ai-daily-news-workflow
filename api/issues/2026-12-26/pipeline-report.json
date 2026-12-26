@@ -1,0 +1,63 @@
+{
+  "issue_date": "2026-12-26",
+  "content_date": "2026-12-26",
+  "tts_mode": "text-only",
+  "article_count": 12,
+  "candidate_count": 30,
+  "podcast_turns": 21,
+  "voice_turns": 0,
+  "html_bytes": 82545,
+  "podcast_bytes": 0,
+  "video_bytes": 0,
+  "digest_summary": "AI正从单一模型能力竞赛转向\"落地可用性\"的比拼。抗体结构预测刷新纪录、机器人抓取成功率突破90%，表明垂直场景的性能指标正快速逼近实用门槛；与此同时，Agent工具链加速开源，无需训练即可操控电脑、用代码生成3D场景等方案降低了部署成本。但荷兰法院对Meta智能眼镜的禁令也敲响了警钟——产品越贴近日常生活，隐私合规风险越不可回避。",
+  "brief": [
+    {
+      "article_id": 1,
+      "section": "🔥 今日焦点",
+      "headline": "分子之心MMFold抗体结构预测首选成功率达82%，刷新全球公开模型纪录",
+      "detail": "在FoldBench全部172个抗体-抗原界面上，MMFold首选预测成功率82%，其中43.6%达到高质量标准，领先同类模型8至14个百分点。"
+    },
+    {
+      "article_id": 2,
+      "section": "🚀 产品发布",
+      "headline": "卡内基梅隆大学发布开源工具FlashCUA，让开放模型实时操控电脑",
+      "detail": "过去开放模型操控电脑需要专门训练，FlashCUA无需训练即可将现有视觉语言模型转化为实时操控电脑的智能体。"
+    },
+    {
+      "article_id": 3,
+      "section": "📜 政策 & 监管",
+      "headline": "荷兰法院责令Meta立即停售AI智能眼镜，违规面临最高1000万欧元罚款",
+      "detail": "法院认为眼镜外观低调、录制指示灯不足，容易让旁人不知情被拍，认定Meta违反GDPR。"
+    },
+    {
+      "article_id": 4,
+      "section": "🤖 Agent & 工具",
+      "headline": "Nvidia开源nano-code2video智能体，用代码直接生成可在Blender中编辑的3D场景",
+      "detail": "团队演示了AI在Blender中搭建拉力赛车模型并模拟轮胎物理效果，代码和模型已在GitHub开源。"
+    },
+    {
+      "article_id": 5,
+      "section": "💡 前沿研究",
+      "headline": "MoRA-World用少量人类示范合成训练数据，机器人真机成功率从18%升至66%",
+      "detail": "团队让编程智能体把一次人类示范拆成可重复执行的任务程序，再由混合模拟器渲染逼真画面，批量生成训练数据。"
+    },
+    {
+      "article_id": 7,
+      "section": "💼 行业动态",
+      "headline": "Anthropic用数千个Claude智能体批量生成生物猜想，270项候选仅4项自行验证",
+      "detail": "绝大多数猜想尚未经实验确认，Anthropic将提供最高1亿美元资助推动外部实验室完成验证。"
+    },
+    {
+      "article_id": 9,
+      "section": "🔓 开源热榜",
+      "headline": "潜界发布Versal具身模型，真机抓取成功率93.3%",
+      "detail": "在30次指定物体抓取测试中成功28次，提供三种参数规模，9B版本推理中位耗时68.9毫秒。"
+    },
+    {
+      "article_id": 11,
+      "section": "🇨🇳 国内 AI",
+      "headline": "北大系团队推出Fili科研助手，可主动追踪论文并调度实验设备",
+      "detail": "与被动等待提问的传统工具不同，Fili会持续追踪论文、结合讨论历史主动提醒，并能调用软件、发起计算和实验任务。"
+    }
+  ]
+}
