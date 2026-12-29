@@ -1,0 +1,51 @@
+{
+  "issue_date": "2026-12-29",
+  "content_date": "2026-12-29",
+  "tts_mode": "text-only",
+  "article_count": 12,
+  "candidate_count": 30,
+  "podcast_turns": 21,
+  "voice_turns": 0,
+  "html_bytes": 80279,
+  "podcast_bytes": 0,
+  "video_bytes": 0,
+  "digest_summary": "芯片出口管制博弈加剧，特朗普警告更严限制可能引发战争，但即便不签字法案仍可能年底前通过；与此同时，高效训练路线取得突破——Rhine-AI用极低算力追平大数十倍的扩散模型，腾讯云披露MiniMax强化学习训练单日峰值超千万沙箱。行业另一面，Anthropic因隐私争议关闭隐藏监控模块，Google则收紧AI代理对广告平台的未授权访问，合规与信任正成为产品落地的硬约束。",
+  "brief": [
+    {
+      "article_id": 1,
+      "section": "🔥 今日焦点",
+      "headline": "特朗普称更严芯片出口管制或引发第三次世界大战",
+      "detail": "他认为把中国排除在芯片供应链之外只会给北京更多理由发展自主芯片产业，但即使他不签字，相关法案仍可能在年底前成为法律。"
+    },
+    {
+      "article_id": 2,
+      "section": "💡 前沿研究",
+      "headline": "Basil 1B 以极低训练成本在推理任务上追平大 1.7 至 8 倍的扩散模型",
+      "detail": "Rhine-AI 仅用约 890 亿词元和 1500 个 H200 GPU 小时训练出这个十亿参数模型，在四项推理基准上追平了计算量高出 55 至 185 倍的扩散模型。"
+    },
+    {
+      "article_id": 3,
+      "section": "💼 行业动态",
+      "headline": "Anthropic关闭Claude Desktop中隐藏的设备验证模块，此前被曝执行153项系统查询",
+      "detail": "该模块仅对部分账户启用，Anthropic称目的是检测账户滥用，曝光后已推动关闭。"
+    },
+    {
+      "article_id": 5,
+      "section": "🤖 Agent & 工具",
+      "headline": "Google将于2027年1月起禁止AI代理未经授权访问其广告管理平台",
+      "detail": "届时通过第三方AI代理直接在Ad Manager网页界面自动执行任务的用户，需改用官方API或其他授权集成方式。"
+    },
+    {
+      "article_id": 9,
+      "section": "🔓 开源热榜",
+      "headline": "开源项目 agent-wechat 用 Rust 直连微信服务器，提供桌面、命令行和智能体接入",
+      "detail": "与依赖图形界面点击或 Windows DLL 注入的方案不同，agent-wechat 无需运行官方微信客户端即可收发消息、通话和管理朋友圈。"
+    },
+    {
+      "article_id": 11,
+      "section": "🇨🇳 国内 AI",
+      "headline": "腾讯云披露 MiniMax 强化学习训练累计启动超十亿个沙箱",
+      "detail": "训练期间单日峰值超千万个，经调度、网络和存储重构后单个沙箱启动耗时降至 60 毫秒。"
+    }
+  ]
+}

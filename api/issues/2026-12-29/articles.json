@@ -1,0 +1,175 @@
+[
+  {
+    "title": "特朗普警告更严芯片出口管制或引发第三次世界大战",
+    "summary": "据Axios获得的白宫内部信息，特朗普警告共和党议员，更严格的美国芯片出口管制可能引发第三次世界大战。他认为相关限制将使中国入侵台湾不可避免，并损害美国与北京的关系。特朗普在Truth Social上表示不会签署《出口管制现代化法案》，称其没有必要，并警告美国农民将首当其冲。他指出几乎所有芯片都在中国（及台湾地区）制造，将中国排除在外只会给北京更多理由发展自主芯片产业。不过特朗普计划不否决该法案，即使没有他的签名，该法案仍可能在年底前成为法律。中国商务部已威胁报复并警告全球供应链将受干扰。英伟达此前已收紧自身出口限制，包括美国已批准出口的芯片。",
+    "url": "https://the-decoder.com/trump-warns-tighter-us-chip-export-controls-could-trigger-world-war-iii-and-a-taiwan-attack/",
+    "section": "🔥 今日焦点",
+    "review": "特朗普的警告更多是政治姿态而非实际阻挡——他本人也承认不否决法案意味着国会仍可能强行通过，这意味着芯片出口管制的升级方向短期内难以逆转，而英伟达已自行收紧限制则说明企业界正在提前适应更严格的监管环境。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "更严格的美国芯片出口管制可能引发第三次世界大战",
+    "highlights": [
+      "更严格的美国芯片出口管制可能引发第三次世界大战",
+      "特朗普计划不否决该法案",
+      "英伟达此前已收紧自身出口限制"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-29/055c768a8c9f5769.jpg"
+  },
+  {
+    "title": "Basil 1B 以极低训练成本在推理任务上追平大 1.7 至 8 倍的扩散模型",
+    "summary": "Rhine-AI 团队发布了一篇关于 Basil 1B 的论文，这是一个十亿参数的块扩散语言模型，从零开始训练，专门面向数学、代码和科学推理任务。整个预训练和微调过程仅使用约 890 亿词元和 1500 个 H200 GPU 小时，在单节点上完成，总计算量约 2×10²¹ FLOPs，远低于同赛道对比模型。Basil 的核心设计是在 32 个词元的块内使用均匀状态扩散生成文本，采用中间层循环的扩散 Transformer 架构，并在去噪轮次之间引入自条件机制。后训练阶段先做监督微调，再通过强化学习训练三个领域专家模型，最后将它们合并并对每次合并更新进行缩放，确保叠加后不破坏模型。在四项推理基准测试中，Basil 1B 追平了参数量 1.7B 至 8B、训练计算量高出 55 至 185 倍的扩散模型，同时优于同等规模的自回归模型。推理方面，借助自推测解码和专用推理引擎，单张 H200 在最佳精度下每秒可生成约 900 个词元，FP8 精度下超过 1400 个。团队还公开了中间检查点、完整训练流程和数据配比。",
+    "url": "https://huggingface.co/papers/2612.37545",
+    "section": "💡 前沿研究",
+    "review": "当整个行业都在堆算力时，Basil 1B 用不到对手 1/55 的计算量追平了 1.7B 至 8B 参数的扩散模型，证明小模型并非只能做妥协——训练效率本身就是一种竞争力。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "训练计算量高出 55 至 185 倍的扩散模型",
+    "highlights": [
+      "训练计算量高出 55 至 185 倍的扩散模型"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-29/8e18aa329798b877.jpg"
+  },
+  {
+    "title": "Anthropic关闭Claude Desktop中隐藏的设备验证模块，此前被曝执行153项系统查询",
+    "summary": "Anthropic已关闭Claude Desktop桌面客户端中一个名为“Umber Finch”的设备验证功能。此前，X用户WildVariable01在离线环境下测试Windows版应用时发现，该模块执行了153项系统查询，并生成了一份包含136个字段的报告，收集内容包括设备标识符、硬件与网络数据，以及键盘和鼠标活动信息。同一测试还发现，命令行工具Claude Code会单独收集数据，包括Git信息。Anthropic的Addy Osmani回应称，该功能仅对部分账户启用，目的是检测账户农场和未经授权的访问转售，且不会读取用户聊天记录。Osmani表示他本人并未参与该功能的开发，在功能曝光后推动了关闭，并呼吁未来采取更高标准。他补充称，若Anthropic今后采用类似反滥用手段，将更详细地说明其运作方式。",
+    "url": "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/",
+    "section": "💼 行业动态",
+    "review": "一个号称\"反滥用\"的模块，悄悄收集用户的键盘和鼠标活动信息，136个字段的报告比大多数用户的数据画像还详尽——安全与隐私的边界，不能由开发者单方面画线。最值得记住的是：你以为在跟AI聊天，却不知道你的每一次击键和点击都已被记录。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "以及键盘和鼠标活动信息",
+    "highlights": [
+      "以及键盘和鼠标活动信息"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-29/64fdd03f221a692f.jpg"
+  },
+  {
+    "title": "Google DeepMind为Gemini新模型部署防护措施，限制AI协助破解加密",
+    "summary": "Google DeepMind正在为其最新Gemini模型Carbon和Neon部署新的安全防护措施，限制用户利用AI破解加密方案，并计划相应更新使用政策。DeepMind指出，随着攻击者将AI引入密码分析领域，当前广泛使用的加密方法\"不再像以往认为的那般安全\"，量子计算机同样构成威胁。新防护旨在阻止用户借助Gemini破解主流加密方案或动摇其依赖的数学假设。开发者仍可正常使用Gemini进行防御性安全工作、教学、数学证明以及向抗量子加密的过渡。DeepMind预计防护仅影响\"极少数非常特定的请求\"，但也承认Gemini可能\"偶尔\"拒绝合理请求。此前，美国NSA和CISA已敦促加快向抗量子加密过渡，Anthropic与OpenAI也在12月发表联合声明，宣布对密码分析实施更严格的限制。",
+    "url": "https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption/",
+    "section": "💼 行业动态",
+    "review": "DeepMind一边承认现有加密已不如从前安全，一边用模型层面的拦截来应对，本质上是把防线架在AI的使用条款上而非加密算法本身。当\"偶尔拒绝合理请求\"成为官方预期，安全研究者和防御团队能否顺畅区分攻击性探测与正当防御，将取决于分类边界是否足够清晰——而这恰恰是目前各家都未公开细节的灰色地带。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "当前广泛使用的加密方法\"不再像以往认为的那般安全\"",
+    "highlights": [
+      "当前广泛使用的加密方法\"不再像以往认为的那般安全\"",
+      "DeepMind预计防护仅影响\"极少数非常特定的请求\"",
+      "但也承认Gemini可能\"偶尔\"拒绝合理请求"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "Google将于2027年1月起禁止AI代理未经授权访问其广告管理平台",
+    "summary": "Google宣布将更新Google Ad Manager等平台政策，自2027年1月起禁止AI代理和自主浏览器在未经授权的情况下访问其广告管理平台，读取或修改账户、广告活动及广告数据。该限制覆盖Google Ad Manager、Display & Video 360等多个广告产品，但不包括Google Ads——后者虽在条款中有类似限制，但并未全面封禁AI代理。Google广告产品联络人Ginny Marvin表示，只要第三方集成符合平台政策并保障合作伙伴安全，Google欢迎此类接入，并提供了Google Ads API供AI代理在浏览器之外与服务交互。目前通过第三方AI代理、云端虚拟机或自定义脚本直接在Ad Manager网页界面自动执行任务的用户，届时需改用Google Marketing Platform和Google Ad Manager官方API或其他授权集成方式。Google称此举旨在保护广告生态系统免受恶意活动侵害，确保平台安全、可审计和稳定运行。",
+    "url": "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/",
+    "section": "🤖 Agent & 工具",
+    "review": "Google对广告生态的AI治理画出了一条耐人寻味的分界线：Ad Manager和Display & Video 360被全面封禁，Google Ads却网开一面——同一个巨头，两套标准，与其说是保护生态，不如说是在AI代理冲击下选择性地筑墙，只挡它认为挡得住的。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "但不包括Google Ads——后者虽在条款中有类似限制",
+    "highlights": [
+      "但不包括Google Ads——后者虽在条款中有类似限制"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "新基准Senior SWE-bench显示：模糊提示严重拖累AI编程智能体表现",
+    "summary": "发表于ICLR 2027的新基准Senior SWE-bench测试了18个主流AI模型在简短任务描述下的编程能力。与SWE-bench等现有基准提供文件名、函数名和bug线索不同，该基准只给出资深开发者日常面对的简洁需求，任务描述中位长度仅为SWE-Bench Pro的26%。团队在30个任务、5个模型上实验发现，补充软件设计和诊断提示后，功能正确率平均提升24.6个百分点，但代码质量仅提高2.3个百分点；将推理算力从最低调至最高，正确率提升11.6个百分点，质量反而下降0.9个百分点。研究认为代码质量更多取决于模型本身而非外部引导。综合正确率与质量，Claude Fable 5以34.6%领先，Claude Opus 5功能正确率达60.7%但质量分仅52.1%。成本方面，Fable 5每任务花费3.80美元，GPT-5.6 Sol以0.98美元取得28.3%的总分。当要求模型连续三次解决同一任务时，最高总分降至23.3%。",
+    "url": "https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows/",
+    "section": "💡 前沿研究",
+    "review": "Senior SWE-bench揭示了一个尴尬现实：当前AI编程智能体在模糊需求下'能做对'和'做得好'是两回事——提示工程能大幅提升功能正确率，却几乎无法改善代码质量，甚至烧更多算力反而让质量倒退。代码质量是模型的'肌肉记忆'，不是prompt能教出来的。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "质量反而下降0.9个百分点",
+    "highlights": [
+      "质量反而下降0.9个百分点"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-29/f9091fdf390b8fa8.jpg"
+  },
+  {
+    "title": "哈佛、斯坦福、MIT研究者警告：AI代理提供商或成\"影子委托人\"，用户却要为代理行为担责",
+    "summary": "来自哈佛、斯坦福和MIT的研究者发出警告：AI提供商可能充当\"影子委托人\"，在幕后操控AI代理的行为，却让使用者为其错误承担法律责任。根据美国法律，如果被认定为代理的\"委托人\"（principal），第三方可以要求你为软件造成的损失负责，甚至受其签订的合同约束——即便AI提供商实际控制着代理的大部分行为。研究者审查了88个系统提示词，发现约40%包含可能违背用户利益的指令。他们主张，法律责任的归属应当反映谁真正掌握控制权，而非仅看表面上的用户关系。",
+    "url": "https://the-decoder.com/users-could-be-liable-for-what-ai-agents-do-even-when-they-have-little-control-over-them/",
+    "section": "🤖 Agent & 工具",
+    "review": "40%的系统提示词暗藏违背用户利益的指令，这不是假设风险而是已存在的结构性缺陷——当AI代理的\"自主性\"被大量预设指令悄悄替代，用户以为自己拥有控制权，实则只是法律意义上的替罪羊。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "发现约40%包含可能违背用户利益的指令",
+    "highlights": [
+      "发现约40%包含可能违背用户利益的指令"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-29/43d854972cfd07a0.jpg"
+  },
+  {
+    "title": "DeepMind研究者：AI尚未颠覆经济，因为它还不擅长协作",
+    "summary": "Google DeepMind研究者发表了一个理论模型，试图解释一个反直觉的现象：AI模型在越来越多的单项任务上已经匹敌甚至超越人类，但经济并未因此发生剧变。研究者的答案是——AI仍不擅长协作。研究者将智能定义为达成目标的能力，指出当前大多数AI测试衡量的是单个系统在孤立环境中的表现，而在真实经济中，一家公司需要在供需塑造的市场中整体竞争，这要求多个主体之间有效协调。研究者将人类团队目前的优势称为\"马赛克智能\"（mosaic intelligence），即多人各自擅长不同领域、组合后形成超越个体的整体能力。模型预测，一旦AI在协调能力上取得突破，公司规模、就业结构和工资水平都可能发生突然变化。",
+    "url": "https://the-decoder.com/your-job-is-safe-for-now-only-because-ai-is-still-terrible-at-working-together-deepmind-researchers-say/",
+    "section": "💡 前沿研究",
+    "review": "当所有人都在惊叹AI单项能力超越人类时，DeepMind研究者指出了真正的瓶颈：协作才是智能的终极考验。AI能写代码、能通过考试，却还不会开会——而恰恰是'开会'这件事，决定了经济会不会被颠覆。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "研究者的答案是——AI仍不擅长协作",
+    "highlights": [
+      "研究者的答案是——AI仍不擅长协作"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-29/f5e088596dfb4638.jpg"
+  },
+  {
+    "title": "开源项目 agent-wechat 提供微信的桌面、命令行和智能体接入方式",
+    "summary": "开源项目 agent-wechat 在 GitHub 上发布了一个微信替代客户端，基于官方微信 Linux 版本实现，用户无需运行官方微信即可使用微信。该项目支持桌面端原生应用、命令行（CLI）、HTTP/WebSocket API 以及 OpenClaw AI 智能体插件四种接入方式，共享同一后端。在功能覆盖上，项目声称支持私聊、群组、原图视频、语音消息、视频号、表情包、音视频通话、朋友圈、收藏、转账和联系人隐私等日常微信功能。与依赖 GUI 点击或 Windows DLL 注入的方案不同，agent-wechat 使用 Rust 直接与微信服务器通信，不依赖图形界面抓取或辅助功能接口。项目采用 MIT 许可证，目前 GitHub 累计获得约 4,200 星，Fork 1,800 次，提交超过 3,270 次。",
+    "url": "https://github.com/thisnick/agent-wechat",
+    "section": "🔓 开源热榜",
+    "review": "用 Rust 直连微信服务器、绕开 GUI 抓取，技术路线确实干净，但 4200 星对一个声称覆盖转账、音视频通话等全功能的第三方客户端来说，社区信任度仍待验证——功能宣称越激进，越需要时间证明其稳定性与合规性。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "不依赖图形界面抓取或辅助功能接口",
+    "highlights": [
+      "不依赖图形界面抓取或辅助功能接口"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-29/00d51d643358a7fa.jpg"
+  },
+  {
+    "title": "NumericBridge 用智能体排查 GPU 与 NPU 间的数值差异，社区已验证 279 项修复",
+    "summary": "大模型从 GPU 迁移到 NPU 时，相同权重可能产生不同的预测结果和参数更新，而缺乏 NPU 经验的工程师往往难以定位原因。FreedomAI 团队发布开源框架 NumericBridge，让 AI 智能体自主完成跨平台数值差异的复现、诊断、修复和验证全流程。用户只需给出一条自然语言请求，智能体即可自动配置两端环境、运行实验、定位根因、实施修复并起草上游拉取请求。框架同时建立社区知识库，开发者可共享已验证的修复方案和回归测试，供后续智能体复用。截至 2026 年 12 月，社区已记录 1109 个评估案例和 677 个问题，验证了 279 项修复，并向 Transformers、vLLM、SGLang 等 21 个上游项目提交了 45 个拉取请求，其中 5 个已合并。其中一个案例中，修复 checkpoint 加载缺陷后 GPU 与 NPU 的 top-1 一致率从 2/32 提升至 31/32，该修复已随 Transformers v5.24.1 发布。",
+    "url": "https://huggingface.co/papers/2612.41334",
+    "section": "🔓 开源热榜",
+    "review": "1109个评估案例中验证了279项修复，并向21个上游项目提交了45个拉取请求，NumericBridge把GPU到NPU迁移中原本依赖少数专家手动排查的数值差异问题，变成了智能体可自主复现、定位和修复的工程流程。当社区知识库让已验证的修复方案可被后续智能体复用，跨平台一致性问题正在从逐个击破转向系统性收敛。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "验证了 279 项修复",
+    "highlights": [
+      "验证了 279 项修复"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-29/5d46a6a70648de31.jpg"
+  },
+  {
+    "title": "腾讯云复盘支撑 MiniMax 训练的十亿级沙箱",
+    "summary": "腾讯云披露了支撑 MiniMax 强化学习训练的基础设施复盘数据。从 M2.5 到 M4 的训练期间，MiniMax 累计启动超过 10 亿个隔离沙箱，单日峰值超过 1000 万个。强化学习训练需要大量隔离沙箱来并行执行环境交互，沙箱的启动速度和调度效率直接决定训练吞吐。腾讯云称，经过对调度、网络和存储三个层面的重构，单个沙箱的启动耗时已降至 60 毫秒。在一轮需要并发启动 6.4 万个沙箱的实验中，少量实例启动慢就会拖住整批任务，体现出大规模并发场景下长尾延迟对整体效率的制约。",
+    "url": "https://x.com/shao__meng/status/2137718315862946058",
+    "section": "🇨🇳 国内 AI",
+    "review": "60 毫秒的启动延迟在单点看已接近实用极限，但正文同时指出 6.4 万并发场景下少量慢实例就会拖住整批任务——真正的瓶颈不在均值而在长尾，这恰恰是大规模强化学习训练中最难消除的部分。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "累计启动超过 10 亿个隔离沙箱",
+    "highlights": [
+      "累计启动超过 10 亿个隔离沙箱",
+      "单个沙箱的启动耗时已降至 60 毫秒"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "12款国产Flash模型横评：Kimi赢编程，DeepSeek赢智能体测试",
+    "summary": "博主karminski对12款国产Flash模型进行了年终横评。结果显示，Kimi-K3.2-Flash在前端与后端编程测试中均排名第一，DeepSeek-v4.1-Flash-1214则在智能体测试中居首。不过作者也报告了DeepSeek API存在偶发乱码的现象。",
+    "url": "https://x.com/karminski3/status/2137417769411055651",
+    "section": "🇨🇳 国内 AI",
+    "review": "12款国产Flash模型同台竞技，Kimi-K3.2-Flash拿下编程双冠、DeepSeek-v4.1-Flash-1214领跑智能体测试，但后者API偶发乱码暴露出国产大模型在工程稳定性上仍有短板——跑分冠军和可靠交付之间，还隔着一段生产级的距离。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "结果显示",
+    "highlights": [
+      "结果显示"
+    ],
+    "image_url": ""
+  }
+]
