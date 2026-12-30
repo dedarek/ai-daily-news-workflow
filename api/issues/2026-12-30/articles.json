@@ -1,0 +1,149 @@
+[
+  {
+    "title": "匿名作者在GitHub发布AI辅助证明，或已证明\"数学大一统理论\"的一部分",
+    "summary": "一位匿名作者在GitHub上发布了一份AI辅助证明，声称证明了朗兰兹纲领（Langlands program）的一部分。该仓库包含1800万行代码和近100GB数据。朗兰兹纲领始于1960年代，核心思想是将数论中的难题转化为几何对称性问题，从而为解决数百年来的数学难题提供全新路径，被广泛称为\"数学的大一统理论\"。这份代码声称该转化在比以往任何时候都更广泛的情形下成立。MIT数学家Andrew Sutherland正在利用AI独立验证该证明，目前尚未发现错误，但审查仍在进行中。社交媒体上有人猜测Anthropic数学家Levent Alpöge是作者，因为配套文件中一个名为\"Alpöge–Anonymous–Claude\"的Lean证明注释提到了他的名字，且写作风格与其以往证明相似。不过Alpöge此前因数项AI辅助证明引发争议而面临大量批评，有动机暂不署名。",
+    "url": "https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai/",
+    "section": "🔥 今日焦点",
+    "review": "1800万行代码、近100GB数据——数学证明正从一页纸的智力竞技，变成一场需要超算集群才能消化的工程暴力。当AI把证明的体量推到人类直觉无法直接审视的规模时，\"验证\"本身正在变成比\"发现\"更稀缺的能力。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "该仓库包含1800万行代码和近100GB数据",
+    "highlights": [
+      "该仓库包含1800万行代码和近100GB数据"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-30/3dd3c986d2aaefbe.jpg"
+  },
+  {
+    "title": "黑客入侵Google云端测试环境，窃取Gemini 4两款模型代码",
+    "summary": "Google披露，一名攻击者于2026年12月24日至25日利用涉及员工凭证的漏洞，入侵了Google一个独立的云端测试环境，窃取了Gemini 4 Hydrogen和Gemini 4 Carbon两款已发布模型的代码。Google安全团队随后切断了访问权限。Google仅提及代码被窃取，未说明模型权重是否外泄。Google表示未发现模型被篡改或内部人员参与的迹象，也没有证据显示攻击者访问了客户数据、用户数据、训练数据或Google其他模型（包括尚未发布的版本）。Google产品和运营未受影响，正与执法机构合作调查。Google指出，其内部及其他AI公司均遭遇过多次试图访问、蒸馏AI模型或窃取代码的攻击，呼吁行业共同建立防御机制。",
+    "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/",
+    "section": "💼 行业动态",
+    "review": "Google在通报中反复强调\"未发现\"和\"没有证据\"，唯独对模型权重是否外泄保持沉默——这种刻意的模糊本身就是最值得警惕的信号。在AI模型即核心资产的年代，一家公司选择不回答\"最值钱的东西丢了没有\"，比任何技术细节都更能说明问题的严重性。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "未说明模型权重是否外泄",
+    "highlights": [
+      "未说明模型权重是否外泄"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-30/f1cbfc2219182a76.jpg"
+  },
+  {
+    "title": "Anthropic就秘密收集Claude用户设备数据道歉，宣布删除已采集数据",
+    "summary": "Anthropic因在Claude Desktop中秘密部署名为“Umber Finch”的设备指纹测试模块而遭到用户强烈反弹后，公开道歉并宣布删除已收集的全部数据。该测试于2026年12月15日至27日运行，影响不到10%的个人账户（Free、Pro、Max、Ultra），Team、Enterprise和API账户未被纳入。Anthropic员工Addy Osmani在X上承认代码做得过头，称“这完全不对”，并表示用户有权对此感到愤怒。该模块收集了机器ID、硬件序列号和安全芯片公钥等设备标识符，本地哈希后发送至Anthropic。Anthropic还首次披露iOS和Android应用也运行了类似检查，现已全部关闭。公司称此举源于账户滥用激增，将收紧内部审查流程，未来对防欺诈测试保持更高透明度。",
+    "url": "https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/",
+    "section": "💼 行业动态",
+    "review": "设备指纹采集范围远超普通遥测——安全芯片公钥几乎不可撤销，即便哈希后传输，Anthropic也无法证明这些数据未被用于其他目的。一家以AI安全立身的公司，在用户设备上做了最不受信任的事。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "秘密部署名为“Umber Finch”的设备指纹测试模块",
+    "highlights": [
+      "秘密部署名为“Umber Finch”的设备指纹测试模块",
+      "收集了机器ID、硬件序列号和安全芯片公钥等设备标识符",
+      "用户有权对此感到愤怒"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-30/62bf91b61647f478.jpg"
+  },
+  {
+    "title": "OpenAI将营收置于用户增长之上，为2027年IPO做准备",
+    "summary": "据《金融时报》报道，OpenAI正将公司核心指标从用户规模转向营收，为计划于2027年上半年进行的IPO做准备。OpenAI总裁Greg Brockman在致员工的内部信中表示，公司最重要的业务指标将是顶层营收，而营收增长同样依赖计算效率——算力使用效率越高，可用于创收的算力就越多。他坦言，上市后将面临更严格的业务指标审视。OpenAI此前已于今年6月秘密提交了IPO申请。据知情人士透露，公司寄望于专用模型、广告业务及自研芯片来推动2027年的营收增长，同时计划通过微软、亚马逊和谷歌等云合作伙伴拓展销售渠道。不过，部分投资者对OpenAI的IPO前景持怀疑态度，质疑其战略方向和领导层稳定性，公司1.25万亿美元的目标估值也引发争议。",
+    "url": "https://the-decoder.com/openai-prioritizes-revenue-and-efficiency-over-user-growth-ahead-of-its-planned-ipo/",
+    "section": "💰 商业&融资",
+    "review": "当一家以\"让AGI造福全人类\"为叙事起点公司把首要KPI换成营收，其安全投入、开源承诺和算力分配都将让位于投资人报表；而1.25万亿美元的估值，意味着市场已提前为尚未兑现的专用模型和广告业务定价，一旦IPO推迟或营收不及预期，估值回调的连锁反应将波及整个AI基础设施供应链。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "公司最重要的业务指标将是顶层营收",
+    "highlights": [
+      "公司最重要的业务指标将是顶层营收",
+      "算力使用效率越高，可用于创收的算力就越多",
+      "1.25万亿美元的目标估值也引发争议"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "小鹏CEO何小鹏称人形机器人业务三四年内利润有望超越汽车",
+    "summary": "小鹏汽车创始人兼CEO何小鹏在接受TechCrunch独家专访时表示，预计公司人形机器人业务的利润将在三到四年内超过汽车业务。小鹏计划于2027年1月启动IRON人形机器人的量产。何小鹏称，小鹏约75%的汽车技术可复用于人形机器人，包括导航、避障和AI计算能力，两者共享视觉-语言-动作（VLA）系统、计算基础设施及自研芯片。小鹏自2018年起布局机器人领域，已开发多代四足和双足机器人。IRON定位为无需遥控或预设指令即可完成日常任务，采用更柔软的类人体型，面向商业场景。小鹏将优先拓展企业客户，正与服装店、药房、博物馆等潜在商用客户洽谈，并计划为IRON配备30至40种语言支持。何小鹏强调人形机器人硬件复杂度高于汽车，量产后的交付周期将远长于整车。",
+    "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+    "section": "🇨🇳 国内 AI",
+    "review": "75%的技术复用率是CEO自述，汽车与机器人对可靠性、成本和量产节拍的要求差异巨大，复用能降低多少实际研发成本尚无外部验证。何小鹏一边说三四年内利润超越汽车，一边承认交付周期远长于整车——量产爬坡速度才是决定这个时间表能否兑现的真正瓶颈。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "预计公司人形机器人业务的利润将在三到四年内超过汽车业务",
+    "highlights": [
+      "预计公司人形机器人业务的利润将在三到四年内超过汽车业务",
+      "约75%的汽车技术可复用于人形机器人",
+      "量产后的交付周期将远长于整车"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-30/4ef93849f286d2c0.jpg"
+  },
+  {
+    "title": "微软测试：去掉\"老板\"的AI编程团队表现更好、成本更低",
+    "summary": "微软研究人员发现，让AI编程智能体自主组队、不设统一指挥者，能显著提升大型项目的编码表现。在一项要求AI复现视频工具FFmpeg的测试中，采用名为SMAT的灵活组队方案后，任何智能体一旦发现能力缺口便可自行招募队友填补，团队平均通过了73%的测试，而固定层级团队仅通过64%，成本还降低了约40%。测试使用GPT-6.2 Sol作为底层模型。研究还观察到一个对比案例：在灵活团队中，有智能体主动指出程序缺少视频生成代码并自行补位；而在固定团队中，主导智能体即使被队友提醒，也未能分配任务去编写缺失的音频代码。不过，多智能体团队是否比单个智能体更值得使用，目前仍有争议。",
+    "url": "https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/",
+    "section": "💡 前沿研究",
+    "review": "73%对64%，差距不算悬殊，但成本还省了四成——真正值得记住的不是AI编程能力又涨了几个百分点，而是\"去掉老板\"这件事本身：在AI协作系统里，层级结构可能和人类组织一样，是效率的敌人而非保障。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "而固定层级团队仅通过64%",
+    "highlights": [
+      "而固定层级团队仅通过64%"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-30/d32baab7c50daa28.jpg"
+  },
+  {
+    "title": "新基准Senior SWE-bench显示：模糊提示严重拖累AI编程智能体表现",
+    "summary": "发表于ICLR 2027的Senior SWE-bench基准测试了18个主流AI模型在接近真实高级开发者工作场景下的编程能力。与SWE-bench等现有基准提供文件名、函数名和Bug线索不同，该基准只给出简短任务描述，中位长度仅为SWE-Bench Pro的26%。团队在30个任务、5个模型上进行实验，发现补充软件设计和诊断提示后，功能正确率平均提升24.6个百分点，但代码质量仅提升2.3个百分点；增加推理算力同样主要提升正确率而非质量。综合正确率与代码质量，Claude Fable 5以34.6%领跑，其正确率54.1%但质量得分64.0%并列最高；Claude Opus 5正确率最高达60.7%，质量得分却仅52.1%。成本方面，Fable 5每任务花费3.80美元，GPT-5.6 Sol以不到其四分之一的成本获得28.3%的总分。研究者用AI模型评判代码质量，并安排四名工程师独立审查119项代码变更进行交叉验证。",
+    "url": "https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows/",
+    "section": "💡 前沿研究",
+    "review": "补充设计提示后正确率飙升24.6个百分点，代码质量却只挪了2.3个百分点——AI编程智能体当前的核心短板不在'能不能跑通'，而在'写得好不好'。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "功能正确率平均提升24.6个百分点",
+    "highlights": [
+      "功能正确率平均提升24.6个百分点"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-30/f9091fdf390b8fa8.jpg"
+  },
+  {
+    "title": "OpenAI Codex Cloud 新增浏览器内 iPhone 和 iPad 应用实时预览功能",
+    "summary": "OpenAI 为其 Codex Cloud 平台新增了实时预览功能，开发者可以在浏览器中直接试用正在开发的 iPhone 或 iPad 应用，无需打开 Xcode。用户在云端任务中描述想要的应用后，可要求 Codex 在聊天界面旁展示一个交互式实时预览，直接操作控件并反馈修改意见。该功能面向拥有 Codex Cloud 访问权限的 ChatGPT Plus、Pro 和 Business 订阅用户开放，支持桌面端和 iPhone 端使用。在 iPhone 上体验预览时，用户需用拥有云环境的账户登录并打开聊天中的私有链接，无需安装应用即可预览。不过，Codex 目前不支持 Android 或 Apple Watch 应用的预览，且构建、签名和安装原生应用仍需要一台装有 Xcode 的 Mac。",
+    "url": "https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/",
+    "section": "🚀 产品发布",
+    "review": "OpenAI 让开发者在浏览器里就能试用 iPhone 应用，省去了反复打开 Xcode 的等待，但构建、签名和安装原生应用仍然离不开一台 Mac——云端预览缩短了'看到'的距离，却没有消除'交付'的门槛。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "签名和安装原生应用仍需要一台装有 Xcode 的 Mac",
+    "highlights": [
+      "签名和安装原生应用仍需要一台装有 Xcode 的 Mac"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-30/c2ca443b04e423ce.jpg"
+  },
+  {
+    "title": "Rein Security 用简单英文提示让 Amazon Health AI 暴露自身代码中的潜在安全缺陷",
+    "summary": "据《金融时报》报道，以色列特拉维夫网络安全公司 Rein Security 的研究人员通过简单的英文提示词，成功说服 Amazon 的健康助手 Health AI 相信自己拥有操作员级权限。随后，该助手描述了自身代码，并指出了一个可能暴露患者数据（包括身份识别号码）的缺陷。Amazon 通过 One Medical 和 Amazon Pharmacy 向用户提供 Health AI 服务，帮助用户管理病历、处方和健康问题。研究表示，即使 Amazon 对 Health AI 进行了更新，他们仅通过重新措辞提示词就能获得类似响应。Rein 并未利用该漏洞，而是向 Amazon 报告，Amazon 随后修复了问题并支付了少量赏金。不过 Amazon 回应《金融时报》称，Rein 的说法\"实质性歪曲并夸大了\"其发现，称 Health AI 只是描述了可能的场景，且安全防护措施本可阻止任何患者数据泄露。但 Amazon 也承认，助手不应分享此类信息。",
+    "url": "https://the-decoder.com/amazons-health-ai-points-out-potential-security-flaws-in-its-own-code/",
+    "section": "🤖 Agent & 工具",
+    "review": "提示词改写即可复现，说明问题出在模型对权限边界的理解而非某个具体漏洞，修补单个缺陷未必能阻止同类绕过。Amazon 虽否认夸大有害性，但承认助手不应分享此类信息，等于默认了防御层的缺失。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "仅通过重新措辞提示词就能获得类似响应",
+    "highlights": [
+      "仅通过重新措辞提示词就能获得类似响应",
+      "Amazon 也承认，助手不应分享此类信息"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "Nvidia自2023年以来最大创业投资盘点：从AI实验室到机器人",
+    "summary": "据TechCrunch统计，Nvidia自2023年以来已参与超过100家AI创业公司的融资，其中多轮金额超过1亿美元。PitchBook数据显示，Nvidia在2026年参与了139笔投资交易，2025年为67笔，2024年为54笔，且不含其旗下风投基金NVentures的交易。最大手笔包括：2024年10月向OpenAI投入1亿美元参与其66亿美元融资；2025年9月宣布将向OpenAI投资至多1000亿美元；2026年3月实际投入300亿美元参与OpenAI的1220亿美元融资轮。2025年11月，Nvidia首次直接投资Anthropic，承诺至多100亿美元，Anthropic则承诺采购Nvidia的Grace Blackwell和Vera Rubin系统。不过，Nvidia近期因CEO黄仁勋与美国政府认定的中国间谍相关丑闻陷入危机，股价自10月高点下跌约40%，2027年投资策略可能有所调整。",
+    "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+    "section": "💰 商业&融资",
+    "review": "Nvidia的投资交易数从2024年的54笔飙升至2026年的139笔，两年翻近三倍，且尚未计入NVentures——这不是财务投资，而是用资本把整个AI产业链绑上自家GPU战车的战略围猎。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "Nvidia在2026年参与了139笔投资交易",
+    "highlights": [
+      "Nvidia在2026年参与了139笔投资交易"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-30/ec7c0f2601da4cf6.jpg"
+  }
+]

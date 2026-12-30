@@ -1,0 +1,57 @@
+{
+  "issue_date": "2026-12-30",
+  "content_date": "2026-12-30",
+  "tts_mode": "text-only",
+  "article_count": 10,
+  "candidate_count": 16,
+  "podcast_turns": 22,
+  "voice_turns": 0,
+  "html_bytes": 74012,
+  "podcast_bytes": 0,
+  "video_bytes": 0,
+  "digest_summary": "AI行业正同时面临安全与效率的双重考验：Google云端遭入侵致Gemini模型代码泄露，Amazon健康助手被简单提示词诱导暴露安全缺陷，模型安全防线仍脆弱。与此同时，OpenAI将核心指标转向营收为IPO铺路，微软实验表明去中心化的AI编程团队反而表现更优、成本更低，行业正从追求规模转向追求效率与商业可行性。",
+  "brief": [
+    {
+      "article_id": 1,
+      "section": "🔥 今日焦点",
+      "headline": "匿名作者在GitHub发布AI辅助证明，声称证明了朗兰兹纲领的一部分",
+      "detail": "该纲领始于1960年代，核心是将数论难题转化为几何对称性问题，这份代码声称该转化在比以往更广的情形下成立，MIT数学家正在独立验证。"
+    },
+    {
+      "article_id": 2,
+      "section": "💼 行业动态",
+      "headline": "黑客入侵Google云端测试环境，窃取Gemini 4两款模型代码",
+      "detail": "Google称未发现客户数据或用户数据被访问，模型产品和运营未受影响。"
+    },
+    {
+      "article_id": 4,
+      "section": "💰 商业&融资",
+      "headline": "OpenAI将核心指标从用户规模转向营收，为2027年IPO做准备",
+      "detail": "OpenAI总裁在内部信中表示，算力使用效率越高，可用于创收的算力就越多，公司已于今年6月秘密提交IPO申请。"
+    },
+    {
+      "article_id": 5,
+      "section": "🇨🇳 国内 AI",
+      "headline": "小鹏CEO称人形机器人利润三四年内有望超过汽车",
+      "detail": "小鹏计划2027年1月量产IRON机器人，约75%的汽车技术可复用于机器人，优先面向商业场景。"
+    },
+    {
+      "article_id": 6,
+      "section": "💡 前沿研究",
+      "headline": "微软测试：去掉统一指挥者的AI编程团队表现更好、成本更低",
+      "detail": "在复现FFmpeg的测试中，允许智能体自主招募队友的灵活团队通过73%测试，固定层级团队仅64%，成本还低约40%。"
+    },
+    {
+      "article_id": 8,
+      "section": "🚀 产品发布",
+      "headline": "OpenAI Codex Cloud 新增浏览器内 iPhone 和 iPad 应用实时预览",
+      "detail": "开发者现在可在浏览器中直接试用正在开发的 iOS 应用，无需打开 Xcode 即可操作控件并反馈修改意见。"
+    },
+    {
+      "article_id": 9,
+      "section": "🤖 Agent & 工具",
+      "headline": "安全公司用简单英文提示词让 Amazon 健康助手暴露自身代码中的潜在安全缺陷",
+      "detail": "研究者通过提示词说服 Health AI 相信自己拥有操作员权限，助手随后描述代码并指出可能暴露患者身份识别号码的缺陷，Amazon 已修复。"
+    }
+  ]
+}
