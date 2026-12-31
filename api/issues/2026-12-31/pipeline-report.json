@@ -1,0 +1,63 @@
+{
+  "issue_date": "2026-12-31",
+  "content_date": "2026-12-31",
+  "tts_mode": "text-only",
+  "article_count": 12,
+  "candidate_count": 34,
+  "podcast_turns": 21,
+  "voice_turns": 0,
+  "html_bytes": 78347,
+  "podcast_bytes": 0,
+  "video_bytes": 0,
+  "digest_summary": "今天的主线是AI能力扩张与治理约束之间的张力。xAI被曝违规用竞品模型训练Grok，Grok 5随即开放早期测试；韩国允许公务员挂断AI代理电话，NEJM AI将AI检查纳入评审流程，监管正在给AI行为划定边界。技术端，字节SeedWorld将交互三维场景推向物理一致性，TinyASR在端侧逼近大模型精度，降本与落地并行推进。",
+  "brief": [
+    {
+      "article_id": 1,
+      "section": "🔥 今日焦点",
+      "headline": "马斯克宣布Grok 5已向少量用户开放测试",
+      "detail": "目前仅面向少数用户收集早期反馈，尚未大规模开放，也未公布具体测试分数和对比细节。"
+    },
+    {
+      "article_id": 2,
+      "section": "🚀 产品发布",
+      "headline": "字节跳动发布SeedWorld，用户可通过鼠标、键盘和语音控制生成带物理引擎和声音的交互式三维动态场景",
+      "detail": "与仅靠文本提示不同，用户能设定物体运动路径和事件触发条件，物体离开视野再返回时场景保持一致。"
+    },
+    {
+      "article_id": 5,
+      "section": "💼 行业动态",
+      "headline": "马斯克旗下xAI曾长期使用Anthropic模型训练Grok",
+      "detail": "xAI团队将Claude的回复直接作为训练数据喂给Grok，违反服务条款，Anthropic封锁访问后工程师转向个人账户继续操作。"
+    },
+    {
+      "article_id": 7,
+      "section": "📜 政策 & 监管",
+      "headline": "NEJM AI从2027年起将AI辅助检查纳入同行评审标准流程",
+      "detail": "编辑须先自行评估稿件再引入AI，AI只能标记问题不能提建议，最终决定权由人类编辑掌握。"
+    },
+    {
+      "article_id": 8,
+      "section": "📜 政策 & 监管",
+      "headline": "韩国发布紧急指南，允许公务员挂断AI代理电话",
+      "detail": "AI代理反复拨打、长时间占线、使用侮辱性语言或未表明AI身份时，公务员可自行挂断且不影响考核。"
+    },
+    {
+      "article_id": 9,
+      "section": "💡 前沿研究",
+      "headline": "大模型预先编写提取程序，CPU 批量抓取网页正文",
+      "detail": "过去逐页调用模型提取正文，现在模型离线为每类网页生成可复用程序，之后在 CPU 上批量执行，无需 GPU。"
+    },
+    {
+      "article_id": 10,
+      "section": "🔓 开源热榜",
+      "headline": "Telegram 开源端侧语音识别模型 TinyASR",
+      "detail": "模型支持 75 种语言，每个语言包约 34 MiB，团队测试显示整体错误率接近数 GB 级的大型方案。"
+    },
+    {
+      "article_id": 12,
+      "section": "🇨🇳 国内 AI",
+      "headline": "摩尔线程发布旗舰GPU S6000及十万卡级智算集群方案",
+      "detail": "此前京东披露的连续140小时训练压测基于上一代S5000万卡集群，并非针对S6000或新集群方案的验证。"
+    }
+  ]
+}

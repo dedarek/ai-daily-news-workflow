@@ -1,0 +1,177 @@
+[
+  {
+    "title": "马斯克宣布Grok 5已向少量用户开放测试",
+    "summary": "马斯克在社交平台发帖称，xAI旗下大模型Grok 5已开始向少量用户开放测试，目的是收集早期使用反馈。马斯克表示，在特斯拉和SpaceX的部分工程测试中，Grok 5的表现超过了已公开发布的前沿模型，但他未公布具体的测试分数和对比细节。目前测试仅面向少数用户，尚未大规模开放。",
+    "url": "https://x.com/elonmusk/status/2138440381725319215",
+    "section": "🔥 今日焦点",
+    "review": "马斯克称Grok 5在内部工程测试中超越已发布的前沿模型，但未给出任何可验证的基准分数，这种「自家裁判、自家打分」的优越性声明在缺乏第三方评测的情况下难以证伪。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "Grok 5的表现超过了已公开发布的前沿模型",
+    "highlights": [
+      "Grok 5的表现超过了已公开发布的前沿模型"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "字节跳动发布SeedWorld\"可编程世界模型\"，可生成带物理引擎和声音的交互式4D世界",
+    "summary": "字节跳动推出SeedWorld，一个被称为\"可编程世界模型\"的系统，能够生成包含物理模拟、长期记忆和声音的三维动态场景，用户可通过鼠标、键盘和语音指令对场景进行精确控制。与仅依赖文本提示的模型不同，SeedWorld允许用户设定物体运动路径、指定相机视角、定义事件触发条件，从而构建一个随时间变化的4D世界。模型能区分前景与背景、估算距离，将静态图像转化为可探索的三维空间；给定视频和相机路径后，还能生成原始素材中不可见角度的画面，甚至实现子弹时间效果。在物理模拟方面，用户只需指定初始动作，SeedWorld会自动处理重力、惯性和碰撞反应。模型还具备长期记忆能力——物体离开视野后再返回时，场景保持一致。SeedWorld同时生成环境音、对话和音乐，唇形与表情可随镜头切换保持同步。字节跳动表示，团队已用SeedWorld的修改版本模拟咖啡制作等机器人任务，早期实验中训练后的模型在真实世界的任务完成率有所提升。目前SeedWorld 1.0 Preview仅通过邀请向企业合作伙伴开放，公众可加入等待名单。",
+    "url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/",
+    "section": "🚀 产品发布",
+    "review": "长期记忆是区分SeedWorld与一次性场景生成工具的关键能力，但1.0 Preview仅邀请制开放，短期内外界难以独立验证其物理模拟和记忆一致性的实际表现。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "物体离开视野后再返回时，场景保持一致",
+    "highlights": [
+      "物体离开视野后再返回时，场景保持一致",
+      "仅通过邀请向企业合作伙伴开放"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-31/40c678966e1c10bf.jpg"
+  },
+  {
+    "title": "小米机器人连续自主作业20小时，Xiaomi-Robotics-2可执行200余项任务",
+    "summary": "小米发布新一代机器人模型Xiaomi-Robotics-2。据小米介绍，该模型使用同一套权重，可在训练中未见过的环境里根据自然语言指令完成200多项任务，无需针对每个新场景重新训练。在六项复杂操作测试中，新模型平均只用上代五分之一的微调数据，就追平了上代的平均成功率，意味着适配新任务所需的数据量大幅减少。在小米汽车超级工厂，机器人已连续自主作业20小时，完成3294个料箱的折叠。",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzUxMDQxMDMyNg==&mid=2247521168&idx=1&sn=2254148a0ad4e6cd61a9a70883a54492",
+    "section": "🚀 产品发布",
+    "review": "五分之一微调数据追平上代成功率，说明小米这代模型的核心突破不在'能做更多事'，而在'学得更省力'——泛化效率才是具身智能从实验室走向工厂的真正门槛。20小时连续自主作业3294个料箱的工厂实测，恰好为这一判断提供了最硬的注脚。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "新模型平均只用上代五分之一的微调数据",
+    "highlights": [
+      "新模型平均只用上代五分之一的微调数据"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "阿里发布Qwen-Image-3.5：可在数百次连续编辑中保持像素级细节",
+    "summary": "阿里巴巴ATH发布图像生成与编辑模型Qwen-Image-3.5，核心改进是长序列编辑中的细节保持能力。据Qwen团队介绍，该模型可在超过100次连续编辑中维持像素级精度。演示中，蒙娜丽莎在500次换装中保持微笑和交叉双手不变；一封手写信件在158步中逐字添加，开头内容始终未变；推箱子游戏Sokoban的42步演示则要求模型在每次移动后准确追踪箱子位置。模型支持每次请求输入最多10张参考图，可混合不同人物、服饰、道具和场景，同时保持比例、透视和光照一致。Qwen-Image-3.5可直接生成带透明通道的RGBA图像，无需额外抠图，玻璃茶壶透光、猫耳细毛等半透明细节均可保留。模型还能在图像中渲染数十种语言文字，并根据场景材质和光照调整字体风格。",
+    "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
+    "section": "🚀 产品发布",
+    "review": "演示案例选的是蒙娜丽莎这类特征极其鲜明、冗余度极高的图像，像素级保持能力在低纹理或细节稀疏的真实场景中能否同样稳定，目前缺少对照信息。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "可在超过100次连续编辑中维持像素级精度",
+    "highlights": [
+      "可在超过100次连续编辑中维持像素级精度",
+      "蒙娜丽莎在500次换装中保持微笑和交叉双手不变"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-31/79e63b123c4f69e9.jpg"
+  },
+  {
+    "title": "《纽约时报》：马斯克旗下xAI曾长期使用Anthropic模型训练Grok",
+    "summary": "据《纽约时报》报道，马斯克旗下xAI（SpaceXSI）在一年多时间里秘密使用Anthropic的AI模型来训练自家聊天机器人Grok。该报采访了十余名现任和前任员工并查阅了内部备忘录。xAI团队持续将Grok的回答与Anthropic模型的输出进行对比，有时直接将Claude的回复作为训练数据喂给Grok——这一做法违反了Anthropic的服务条款。当Anthropic封锁访问后，xAI工程师转向个人账户和第三方提供商继续操作。Anthropic高管投诉后，xAI最终切断了访问并关闭了涉及数百人的训练项目。负责训练Grok的团队被永久锁定，但特斯拉员工和部分其他工程师几天后恢复了访问权限。Anthropic现在还可以审计xAI对其模型的使用方式。这场争议未演变为公开冲突，一个可能原因是Anthropic每月需向马斯克的数据中心支付30亿美元算力费用。",
+    "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/",
+    "section": "💼 行业动态",
+    "review": "xAI工程师在被封锁后转向个人账户和第三方提供商继续操作，这种\"换条路接着偷\"的操作手法，与其说是技术团队的无奈之举，不如说是马斯克式\"规则就是用来绕过的\"企业文化的缩影。而这场争议之所以没有公开化，最讽刺的原因竟是Anthropic每月还要向马斯克的数据中心支付30亿美元算力费用——被蒸馏了模型，还得给房东交租。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "xAI工程师转向个人账户和第三方提供商继续操作",
+    "highlights": [
+      "xAI工程师转向个人账户和第三方提供商继续操作"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "Alphabet称Gemini代码被盗事件\"重大\"，但未确认模型权重是否也被窃取",
+    "summary": "Alphabet在提交给美国证券交易委员会的文件中将Gemini代码被盗事件描述为\"重大\"事件，FBI已介入调查。据Google披露，一名攻击者于2026年12月24日至25日利用员工凭证漏洞入侵了Google云端的独立测试环境，窃取了Gemini 4 Hydrogen和Gemini 4 Carbon两款模型的代码。Google仅提及代码被盗，未说明模型权重是否同时被窃取。据知情人士向《金融时报》透露，仅凭被盗代码很难复现这两个模型。Google表示未发现模型被篡改或内部人员参与的迹象，也没有证据显示攻击者访问了客户数据、用户数据或训练数据。Google指出业界已多次出现针对AI模型的访问、蒸馏或代码窃取尝试，呼吁行业共同建立防御机制。",
+    "url": "https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too/",
+    "section": "💼 行业动态",
+    "review": "Alphabet刻意区分\"代码被盗\"与\"权重被盗\"，措辞精确到可以规避SEC对核心资产损失的披露义务，但公众无法判断Gemini 4 Hydrogen和Carbon的竞争力是否因此受损。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "仅凭被盗代码很难复现这两个模型",
+    "highlights": [
+      "仅凭被盗代码很难复现这两个模型",
+      "未说明模型权重是否同时被窃取"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-31/f1cbfc2219182a76.jpg"
+  },
+  {
+    "title": "NEJM AI从2027年起将AI辅助检查纳入同行评审标准流程",
+    "summary": "专注于临床AI的医学期刊NEJM AI宣布，从2027年起将把AI辅助编辑检查作为同行评审的标准环节，同时将外部审稿人的最低数量从两人减至一人。该刊隶属《新英格兰医学杂志》出版集团，创办三年，目前面临投稿量激增而审稿专家不足的困境。新政策下，每篇送审稿件将至少由一位外部专家审阅，部分稿件还会增加统计学审稿人。负责稿件的编辑将使用AI工具检查统计错误、被忽略的混杂因素等问题。为保护作者隐私，编辑只能使用获得授权的企业级AI工具，且服务商在合同中被禁止存储未发表稿件或将其用于模型训练。NEJM AI强调，编辑必须先自行评估稿件再引入AI，并需咨询多个AI系统以避免单一模型的偏差。AI工具仅可标记问题，不得提出建议，最终决定权完全由人类编辑掌握，每篇录用论文还须经主编签字确认。",
+    "url": "https://the-decoder.com/medical-journal-nejm-ai-makes-ai-checks-a-standard-part-of-peer-review/",
+    "section": "📜 政策 & 监管",
+    "review": "用AI缓解审稿人短缺的同时，\"先人后机\"和\"只标记不建议\"两道防线能否真正落地，取决于编辑是否会在截止日期压力下跳过自行评估直接依赖AI标记——而期刊目前并未说明将如何监督这一顺序。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "从2027年起将把AI辅助编辑检查作为同行评审的标准环节",
+    "highlights": [
+      "从2027年起将把AI辅助编辑检查作为同行评审的标准环节",
+      "编辑必须先自行评估稿件再引入AI",
+      "AI工具仅可标记问题，不得提出建议"
+    ],
+    "image_url": "https://cdn.jsdelivr.net/gh/dedarek/ai-daily-news-workflow@gh-pages/images/2026-12-31/29fdf0befbe0788c.jpg"
+  },
+  {
+    "title": "韩国发布紧急指南，允许公务员挂断AI代理电话",
+    "summary": "韩国政府发布紧急指南，授权公共机构工作人员在特定情况下自行挂断AI代理的来电，且不影响绩效考核或来电满意度评分。可挂断的情形包括：AI代理反复拨打、长时间占用线路、使用侮辱性语言，或未表明自身AI身份。这一政策出台的背景是，AI代理正大量涌入政府热线。以AI代理应用Pickle为例，截至12月初其周活跃用户约117万，较10月底增长约50倍。指南同时要求，需要身份验证的事项应由市民本人致电；但若涉及生命安全，工作人员须立即接听并转接，不得先行验证身份。韩国政府尚未考虑全面禁止AI来电，但敦促服务商明确标识AI身份并部署防滥用过滤机制。明年计划推出更广泛措施，涵盖AI代理的法律地位及行为责任归属。",
+    "url": "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/",
+    "section": "📜 政策 & 监管",
+    "review": "当AI代理的拨打量在两个月内膨胀50倍，公务员获得\"挂断权\"与其说是技术治理创新，不如说是基础设施被冲击后的应急止血——真正的难题在于，指南允许挂断的前提是AI代理\"未表明自身AI身份\"，但谁来审计服务商是否真的部署了身份标识和防滥用过滤？",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "授权公共机构工作人员在特定情况下自行挂断AI代理的来电",
+    "highlights": [
+      "授权公共机构工作人员在特定情况下自行挂断AI代理的来电",
+      "较10月底增长约50倍"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "大模型预先编写程序，CPU 批量提取网页正文",
+    "summary": "大语言模型在网页正文提取上质量出色，但逐页调用推理面对数十亿网页时计算量难以承受。一支研究团队提出名为 NSR（Neural-to-Symbolic Reasoning）的方法，核心思路是让大模型从\"在线推理引擎\"转变为\"离线程序合成器\"：不再逐页调用模型，而是预先为每类网页生成可复用的符号提取程序，之后在 CPU 上以极低开销批量执行。具体流程分两步。首先，系统按页面结构将网页聚类，使版式相似的页面共享同一个解码程序。随后进入\"智能体搜索\"阶段，大模型自主生成、评估并迭代候选符号程序，最终为每个聚类合成一个专家级解码器。这些解码器是可解释、确定性的程序，执行时不再依赖 GPU。论文称，NSR 在多个基准上达到当前最优提取质量，同时为 LLM 预训练和网页问答生成了更高质量的语料。该系统已部署在生产搜索引擎中，处理超过 500 亿个网页，将 GPU 计算量降低了数个数量级。",
+    "url": "https://arxiv.org/abs/2612.46084",
+    "section": "💡 前沿研究",
+    "review": "当所有人都在卷更大的GPU集群时，这篇工作的思路是干脆让大模型退居幕后写好程序，再把脏活累活交给CPU——处理500亿网页还把GPU计算量砍掉数个数量级，这才是真正从工程角度回应了'AI太贵'的质疑。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "将 GPU 计算量降低了数个数量级",
+    "highlights": [
+      "将 GPU 计算量降低了数个数量级"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "Telegram 开源端侧语音识别模型 TinyASR",
+    "summary": "Telegram 公布了端侧语音识别模型 TinyASR 的完整权重、训练脚本和 Rust 推理库。该模型支持 75 种语言，分布在 38 个语言包中，平均每包体积约 34 MiB。据团队基准测试，TinyASR 整体错误率接近部分数 GB 级的方案，在保持轻量体积的同时达到了与大型模型相近的识别精度。",
+    "url": "https://x.com/shao__meng/status/2138223849942692114",
+    "section": "🔓 开源热榜",
+    "review": "34 MiB 的包体积意味着可以按语言按需加载而非全量部署，对端侧存储受限的设备友好；但\"接近\"大型模型精度的说法来自团队自测基准，与 Whisper 等主流方案在真实噪声、口音场景下的差距仍需第三方验证。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "支持 75 种语言，分布在 38 个语言包中",
+    "highlights": [
+      "支持 75 种语言，分布在 38 个语言包中",
+      "平均每包体积约 34 MiB"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "营销技能库 marketingskills 把文案、SEO 和转化优化整理成 AI 智能体可复用的流程",
+    "summary": "GitHub 用户 coreyhaines31 创建的开源项目 marketingskills 将营销任务拆解为 AI 智能体可直接调用的技能模块，涵盖转化率优化（CRO）、文案撰写、搜索引擎优化（SEO）、数据分析和增长工程。该项目面向技术型营销人员和创业者，目标是让 AI 编程智能体协助完成营销工作。目前支持 Claude Code、OpenAI Codex、Cursor、Windsurf 以及任何兼容 Agent Skills 规范的智能体工具。仓库采用 MIT 许可证，累计获得约 70,100 星和 10,500 次 Fork，提交记录达 1,944 次。项目由 Corey Haines 维护，社区可通过 Pull Request 贡献新技能或改进现有流程。",
+    "url": "https://github.com/coreyhaines31/marketingskills",
+    "section": "🔓 开源热榜",
+    "review": "70,000 星、1,900 多次提交，说明\"让 AI 编程智能体帮你做营销\"不是空想，而是已经有人在认真落地的方向。但技能模块再全，营销的核心判断力——洞察用户、定义价值主张——仍然是人的活，AI 目前更像一个不知疲倦的执行层。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "目标是让 AI 编程智能体协助完成营销工作",
+    "highlights": [
+      "目标是让 AI 编程智能体协助完成营销工作"
+    ],
+    "image_url": ""
+  },
+  {
+    "title": "摩尔线程发布旗舰GPU S6000及十万卡级智算集群方案",
+    "summary": "摩尔线程展示了全国产晶圆，并发布旗舰GPU S6000及十万卡级智算集群方案。需要注意的是，京东此前披露的连续140小时训练压测使用的是上一代S5000组成的万卡级集群，并非针对S6000或新集群方案的部署验证。",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247974299&idx=1&sn=ff7b8d7dd3cbdc2882dbbf8fb8609901",
+    "section": "🇨🇳 国内 AI",
+    "review": "摩尔线程高调发布S6000旗舰GPU和十万卡集群方案，但京东此前140小时压测验证的是上一代S5000万卡集群，而非新品——国产GPU的\"发布力\"跑在\"验证力\"前面，这恰恰是当前行业最该警惕的惯性。",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "并非针对S6000或新集群方案的部署验证",
+    "highlights": [
+      "并非针对S6000或新集群方案的部署验证"
+    ],
+    "image_url": ""
+  }
+]
