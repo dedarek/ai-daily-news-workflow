@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Frontier Radar #6: Thinking in the age of its technological reproducibility",
+    "summary": "Anthropic mathematician Levent Alpöge proved the Riemann hypothesis with Claude, yet he describes the achievement as \"a loss of a principal guiding light.\" After art and code, mathematical proofs are now just a prompt away. Frontier Radar #6 explores why this breakthrough is triggering a crisis of purpose and who will still be able to afford the time to think.",
+    "url": "https://the-decoder.com/thinking-in-the-age-of-its-technological-reproducibility/",
+    "section": "🤖 Agent & 工具",
+    "review": "",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "",
+    "highlights": [],
+    "image_url": ""
+  },
+  {
+    "title": "AI is coming up with math that even experts find strange",
+    "summary": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
+    "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "",
+    "highlights": [],
+    "image_url": ""
+  },
+  {
+    "title": "Claude made a biology problem more complicated than it needed to be, critics say",
+    "summary": "Experts are questioning another \"Claude Conjecture,\" an AI-generated hypothesis from a $100 million research funding program. They say Claude ignored biological and spatial constraints and drew on a series of questionable analogies to build a highly speculative case. The criticism raises broader questions about the use of generative AI in science.",
+    "url": "https://the-decoder.com/claude-made-a-biology-problem-more-complicated-than-it-needed-to-be-critics-say/",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "",
+    "highlights": [],
+    "image_url": ""
+  },
+  {
+    "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+    "summary": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
+    "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "",
+    "highlights": [],
+    "image_url": ""
+  },
+  {
+    "title": "Changing one word flips AI detector Pangram's verdict from 100 percent AI to fully human",
+    "summary": "Replacing \"Claude\" with \"Chrome\" in one post flipped AI detector Pangram's verdict from 100 percent AI to 100 percent human. CEO Max Spero says improvements are in the works, but Pangram remains a black box even to its own team.",
+    "url": "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "",
+    "highlights": [],
+    "image_url": ""
+  },
+  {
+    "title": "Anthropic fends off hackers as CEO Dario Amodei pledges to make security its \"top priority\"",
+    "summary": "Unlike Google, Anthropic kept hackers out this week, but CEO Dario Amodei says luck can play a big role. The company has moved some of its best developers into security roles and will make security its \"top priority\" next year. Amodei says there's no point in democracies maintaining a lead in AI if they can't protect their models from theft.",
+    "url": "https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "",
+    "highlights": [],
+    "image_url": ""
+  },
+  {
+    "title": "Washington's latest encryption warning names the algorithms companies should replace first",
+    "summary": "Five US agencies, including the NSA, CISA, and NIST, have named the cryptographic algorithms companies should replace first as they move to post-quantum cryptography. Alongside particularly vulnerable algorithms like DSA, the agencies want companies to phase out P-256 and Ed25519 quickly. Mathematical research by Anthropic and OpenAI helped prompt the warnings, but the agencies haven't disclosed the specific vulnerabilities.",
+    "url": "https://the-decoder.com/washingtons-latest-encryption-warning-names-the-algorithms-companies-should-replace-first/",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "",
+    "highlights": [],
+    "image_url": ""
+  },
+  {
+    "title": "Medical journal NEJM AI makes AI checks a standard part of peer review",
+    "summary": "Starting in 2027, NEJM AI will require just one outside review instead of two and make AI-assisted editorial checks a standard part of peer review. The change comes as the journal struggles to find enough reviewers to keep up with a surge in submissions. Under the new policy, AI tools may flag errors but not make recommendations. Human editors will still make every decision.",
+    "url": "https://the-decoder.com/medical-journal-nejm-ai-makes-ai-checks-a-standard-part-of-peer-review/",
+    "section": "💡 前沿研究",
+    "review": "",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "",
+    "highlights": [],
+    "image_url": ""
+  },
+  {
+    "title": "Elon Musk's SpaceXSI reportedly trained Grok on Claude's answers",
+    "summary": "For more than a year, SpaceX secretly used Anthropic's models to train Grok, according to The New York Times. When Anthropic cut off access, SpaceX engineers turned to personal accounts and third-party providers. After Anthropic complained, SpaceX eventually shut down training projects involving hundreds of people.",
+    "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/",
+    "section": "💼 行业动态",
+    "review": "",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "",
+    "highlights": [],
+    "image_url": ""
+  },
+  {
+    "title": "When AI agents call, South Korea says it's OK to hang up",
+    "summary": "South Korea has issued emergency guidelines giving government employees discretion to hang up on AI agents. In less than two months, the number of people using one such app each week has grown roughly 50-fold to about 1.17 million.",
+    "url": "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/",
+    "section": "🤖 Agent & 工具",
+    "review": "",
+    "source_text": "",
+    "source_text_status": "",
+    "highlight": "",
+    "highlights": [],
+    "image_url": ""
+  }
+]

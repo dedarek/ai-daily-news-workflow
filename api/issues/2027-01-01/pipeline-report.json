@@ -1,0 +1,45 @@
+{
+  "issue_date": "2027-01-01",
+  "content_date": "2027-01-01",
+  "tts_mode": "text-only",
+  "article_count": 7,
+  "candidate_count": 10,
+  "podcast_turns": 21,
+  "voice_turns": 0,
+  "html_bytes": 53129,
+  "podcast_bytes": 0,
+  "video_bytes": 0,
+  "digest_summary": "今天几条新闻共同指向一个矛盾：AI能力扩张的速度正在跑过配套的规则和质量保障。xAI被曝用竞品模型的秘密输出训练自家模型，暴露出头部机构在数据获取上的灰色操作；AI文本检测工具被一个词翻转结论，说明当前鉴别手段仍不可靠；AI生成的科学假说被批脱离实际约束，则提醒业界——模型输出离可信还有距离。与此同时，韩国公务员获准挂断AI代理来电，政策端开始为AI过度骚扰兜底。竞争压力、技术瓶颈和监管滞后同时存在，行业的基础设施远未跟上应用扩张的节奏。",
+  "brief": [
+    {
+      "article_id": 1,
+      "section": "🔥 今日焦点",
+      "headline": "马斯克旗下xAI团队被曝秘密使用Anthropic的Claude训练Grok超一年",
+      "detail": "据纽约时报报道，xAI工程师将Claude的回复直接作为训练数据喂给Grok，违反服务条款，被封锁后转向个人账户继续获取。"
+    },
+    {
+      "article_id": 2,
+      "section": "💡 前沿研究",
+      "headline": "AI生成的生物学假说被批忽略关键约束、人为复杂化问题",
+      "detail": "批评者指出，Claude在推理中忽略了两种蛋白质在细胞内的定位等关键约束，将本可更简单解释的问题复杂化了。"
+    },
+    {
+      "article_id": 4,
+      "section": "💼 行业动态",
+      "headline": "AI文本检测工具Pangram被一个词翻转判定结果",
+      "detail": "同一篇帖子里仅把两处产品名换成另一个词，Pangram的判定就从100% AI翻转为100%人类，说明其结果高度依赖个别用词。"
+    },
+    {
+      "article_id": 5,
+      "section": "📜 政策 & 监管",
+      "headline": "美国五部门联合警告：点名企业应优先替换的加密算法",
+      "detail": "微软已将关键产品切换至抗量子加密的期限从2029年提前至2027年底，Google将从2027年3月起在Chrome中停止信任部分加密证书。"
+    },
+    {
+      "article_id": 7,
+      "section": "🤖 Agent & 工具",
+      "headline": "韩国发布紧急指南，允许公务员挂断AI代理来电",
+      "detail": "过去公务员挂断电话会影响绩效考核，新指南规定在AI反复拨打、占用线路等情形下挂断不再扣分。"
+    }
+  ]
+}
