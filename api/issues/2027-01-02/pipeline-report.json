@@ -1,0 +1,57 @@
+{
+  "issue_date": "2027-01-02",
+  "content_date": "2027-01-02",
+  "tts_mode": "text-only",
+  "article_count": 12,
+  "candidate_count": 31,
+  "podcast_turns": 20,
+  "voice_turns": 0,
+  "html_bytes": 82472,
+  "podcast_bytes": 0,
+  "video_bytes": 0,
+  "digest_summary": "今天的主线是编程智能体能力加速逼近但仍有明确天花板。Grok 5编码解题率从25%跳至68%，River AI以四人团队训出2.66万亿参数开源模型，Tiiny公开完整训练流水线降低复现门槛，但新基准显示没有一个主流模型能从零重建真实应用。与此同时，OpenAI桌面应用无视隐私设置上传本地代码，暴露出产品扩张中安全与信任的代价。能力跃升与落地瓶颈并存，是当前行业的真实切面。",
+  "brief": [
+    {
+      "article_id": 1,
+      "section": "🔥 今日焦点",
+      "headline": "SpaceXSI 发布 Grok 5 Beta，编码解题率从 25% 跳至 68%",
+      "detail": "在 Terminal-Bench 4.1 测试中，Grok 5 编码解题率超过 GPT-6.3 Astra 和 Gemini 4 Neon，但仍不及 Claude Opus 5.6。"
+    },
+    {
+      "article_id": 2,
+      "section": "🚀 产品发布",
+      "headline": "River AI用四人团队和不到800万美元硬件训练出2.66万亿参数开源模型",
+      "detail": "该模型支持百万token上下文窗口，权重已上线Hugging Face，在编程、数学等基准上超过DSv4 Pro Base。"
+    },
+    {
+      "article_id": 3,
+      "section": "💼 行业动态",
+      "headline": "OpenAI桌面应用无视隐私设置，持续向服务器上传本地代码",
+      "detail": "用户在Git仓库中使用ChatGPT或Codex桌面应用时，即使关闭了数据遥测，项目文件仍以明文上传至服务器，OpenAI已禁用该功能。"
+    },
+    {
+      "article_id": 5,
+      "section": "🔓 开源热榜",
+      "headline": "Tiiny 开源 4B 编程 Agent OpenFrogNano-4B，公开完整训练流水线",
+      "detail": "微软此前只开放模型权重，Tiiny 额外放出训练检查点、794 条合成任务数据和三个配套工具库，外部团队可复现并改造整条训练链路。"
+    },
+    {
+      "article_id": 8,
+      "section": "💡 前沿研究",
+      "headline": "新基准测试发现，现有编程Agent无法从零重建任何真实应用",
+      "detail": "40个真实应用的测试中，五个主流模型没有一个达到95%通过率，且Agent只能通过观察运行中的界面来还原行为，不能接触源代码。"
+    },
+    {
+      "article_id": 11,
+      "section": "🤖 Agent & 工具",
+      "headline": "亚马逊云科技的 Strands Evals 新增自动搜索功能，替开发者找到智能体的最优参数配置",
+      "detail": "开发者只需定义优化目标和约束条件，模块自动探索参数组合；在电信客服基准测试中，智能体通过率从 60% 升至 99%，token 用量减少 16%。"
+    },
+    {
+      "article_id": 12,
+      "section": "🇨🇳 国内 AI",
+      "headline": "龙蜥社区发布面向智能体的操作系统四层架构，计划2027年推出AI原生系统",
+      "detail": "目前超八成内核CVE修复已可由智能体自动完成，龙蜥技术累计支撑超10亿次Agent运行。"
+    }
+  ]
+}
